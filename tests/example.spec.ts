@@ -21,8 +21,11 @@ test('get started link', async ({ page }) => {
 });
 
 
+
+// VS Code Counter: 10 code lines (01/12/2026)
+
+
+
 // 'has title' è il nome del test che verifica il titolo del sito Playwright.
-
 // 'get started link' è il nome del test che verifica il link "Get started" del sito Playwright.
-
 // I nomi dei test sono importanti perché ti aiutano a capire rapidamente cosa verifica ciascun test.

@@ -14,6 +14,7 @@ No
 Install Playwright browsers?
 Yes
 
+
 - Verifica i file creati
 
 project-root
@@ -25,7 +26,9 @@ project-root
 │
 └── package.json
 
+
 - Verifica gli script nel package.json
+
 {
   "scripts": {
     "test:e2e": "playwright test",
@@ -33,6 +36,7 @@ project-root
     "test:e2e:headed": "playwright test --headed"
   }
 }
+
 
 - Configurazione dell'URL dell'app
 import { defineConfig } from '@playwright/test';
@@ -54,7 +58,6 @@ Playwright Test for VS Code
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
 # COMANDI DI PLAYWRIGHT
 
 - npm run test:e2e è il comando (definito nel package.json) per eseguire i test end-to-end con Playwright.
@@ -65,6 +68,9 @@ Playwright Test for VS Code
 
 Quindi nell'ui, io interagisco con l'applicazione e Playwright genera automaticamente il codice del test corrispondente (molto utile per creare test rapidamente).
 
-- npx playwright test --headed è il comando per eseguire i test con Playwright in modalità visibile (non headless) cioè il browser si apre visibilmente e potrò vedere le azioni del test in tempo reale
+- npx playwright test --headed è il comando per eseguire i test con Playwright in modalità visibile (non headless) cioè il browser si apre visibilmente e potrò vedere le azioni del test in tempo reale.
 
-- npx playwright test path/to/your/test/file è il comando per eseguire un singolo file di test E2E con Playwright
+- npx playwright test path/to/your/test/file è il comando per eseguire un singolo file di test E2E con Playwright.
+
+
+- RICORDA: prima di lanciare il test, assicurarsi di lanciare ng serve per avviare l'applicazione Angular, altrimenti il test non troverà l'app in esecuzione.
