@@ -4,14 +4,16 @@ import { AuthService } from '../services/auth.service';
 
 export const authGuard: CanActivateFn = () => {
 
+  /** INIETTA I SERVIZI NECESSARI */
   const authService = inject(AuthService);
   const router = inject(Router);
 
-
+  /** VERIFICA SE L'UTENTE È LOGGATO */
   if (authService.isLoggedIn()) {
     return true;
   }
 
+  /** REINDIRIZZA L'UTENTE ALLA PAGINA DI LOGIN SE NON È LOGGATO */
   return router.createUrlTree(['/login']);
 
 };

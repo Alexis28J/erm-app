@@ -103,29 +103,32 @@ describe('NewRequestFacade', () => {
   // Non basta verificare la chiamata al servizio, bisogna anche controllare lo status della richiesta
   it('should create draft request with DRAFT status', () => {
 
-    // Esecuzione dell'azione (Act)
+    // 1. Esecuzione dell'azione (Act)
     facade.saveDraft()  // chiama il metodo sulla Facade (il livello intermedio che gestisce la logica di stato/chiamate in Angular).
       .subscribe(); // fondamentale in RxJS/Angular. Poiché gli Observable sono lazy (pigri), senza .subscribe() il flusso non partirebbe e la chiamata al servizio sottostante non verrebbe mai eseguita.
 
 
-    // // Cattura dell'argomento inviato (Spy)
-    // // Durante l'esecuzione di saveDraft(), la Facade chiama internamente refundRequestService.createRequest(payload).
-    // // Essendo createRequest una funzione simulata (mockata con vi.fn()), Vitest registra tutto ciò che le viene passato.
-    // // .mock.calls[0][0]: estrae il primo argomento (indice [0]) della prima chiamata (indice [0]). 
-    // // In pratica, cattura l'oggetto payload (i dati della richiesta) che la Facade ha costruito e passato al servizio, salvandolo nella costante request.
-    // const request = refundRequestServiceMock
-    //   .createRequest
-    //   .mock.calls[0][0];
+    /** 2. Cattura dell'argomento inviato (Spy)
+    * Durante l'esecuzione di saveDraft(), la Facade chiama internamente refundRequestService.createRequest(payload).
+    * Essendo createRequest una funzione simulata (mockata con vi.fn()), Vitest registra tutto ciò che le viene passato.
+    * .mock.calls[0][0]: estrae il primo argomento (indice [0]) della prima chiamata (indice [0]). 
+    * In pratica, cattura l'oggetto payload (i dati della richiesta) che la Facade ha costruito e passato al servizio, 
+    * salvandolo nella costante request.
+    * const request = refundRequestServiceMock
+    *                 .createRequest
+    *                 .mock.calls[0][0];
+    */
+
+    /** 3. Verifica del risultato (Assert)
+    * Controlla che all'interno dell'oggetto request appena intercettato, 
+    * la proprietà .status sia esattamente uguale al valore dell'enum RequestStatus.DRAFT.  
+    * Se la Facade ha costruito correttamente l'oggetto con quello stato, il test passa (verde); altrimenti fallisce (rosso).
+    * expect(request.status)
+    *   .toBe(RequestStatus.DRAFT)
+    */
 
 
-    // // Verifica del risultato (Assert)
-    // // Controlla che all'interno dell'oggetto request appena intercettato, 
-    // // la proprietà .status sia esattamente uguale al valore dell'enum RequestStatus.DRAFT.  
-    // // Se la Facade ha costruito correttamente l'oggetto con quello stato, il test passa (verde); altrimenti fallisce (rosso).
-    // expect(request.status)
-    //   .toBe(RequestStatus.DRAFT)
-
-    // FORMA ALTERNATIVA: invece di catturare l'argomento e verificarne lo status, 
+    // 2. FORMA ALTERNATIVA: invece di catturare l'argomento e verificarne lo status, 
     // si può usare toHaveBeenCalledWith con expect.objectContaining per controllare direttamente 
     // che il servizio sia stato chiamato con un oggetto contenente lo status DRAFT.
     //Questo approccio evita di dover catturare manualmente l'argomento e rende il test più leggibile e diretto.
@@ -144,20 +147,21 @@ describe('NewRequestFacade', () => {
   ///// TEST PER METODO "INVIARE RICHIESTA" /////
   it('should submit request with PENDING status', () => {
 
-    // Esecuzione dell'azione (Act)
+    // 1. Esecuzione dell'azione (Act)
     facade.submitRequest()
       .subscribe();
 
-    // // Cattura dell'argomento inviato (Spy)
-    // const request = refundRequestServiceMock
-    //   .createRequest
-    //   .mock.calls[0][0];
+    /** 2\. Cattura dell'argomento inviato (Spy)
+     * const request = refundRequestServiceMock
+     *   .createRequest
+     *   .mock.calls[0][0];
+     *
+     * 3. Verifica del risultato (Assert)
+     * expect(request.status)
+     *   .toBe(RequestStatus.PENDING);
+     */
 
-    // // Verifica del risultato (Assert)
-    // expect(request.status)
-    //   .toBe(RequestStatus.PENDING);
-
-    // FORMA ALTERNATIVA: invece di catturare l'argomento e verificarne lo status, 
+    // 2. FORMA ALTERNATIVA: invece di catturare l'argomento e verificarne lo status, 
     // si può usare toHaveBeenCalledWith con expect.objectContaining per controllare direttamente 
     // che il servizio sia stato chiamato con un oggetto contenente lo status PENDING.
     expect(

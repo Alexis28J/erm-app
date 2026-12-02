@@ -8,12 +8,12 @@ import { config } from 'rxjs';
 
 describe('ConfigService', () => {
 
-  // Variabili per il servizio e il mock HTTP
+  /** Variabili per il servizio e il mock HTTP */
   let service: ConfigService;
   let httpMock: HttpTestingController;
 
 
-  // OGGETTO DI CONFIGURAZIONE MOCK
+  /** OGGETTO DI CONFIGURAZIONE MOCK */
   const mockConfig: AppConfig = {
 
     id: "config",
@@ -34,7 +34,7 @@ describe('ConfigService', () => {
 
   }
 
-  // beforeEach: configurazione del modulo di test e inizializzazione dei servizi
+  /** beforeEach: configurazione del modulo di test e inizializzazione dei servizi */
   beforeEach(() => {
 
     TestBed.configureTestingModule({
@@ -45,25 +45,25 @@ describe('ConfigService', () => {
       ]
     });
 
-    // Inizializzazione del servizio e del mock HTTP
+    /** Inizializzazione del servizio e del mock HTTP */
     service = TestBed.inject(ConfigService);
     httpMock = TestBed.inject(HttpTestingController);
 
   });
 
-  // afterEach: verifica che non ci siano richieste HTTP pendenti
+  /** afterEach: verifica che non ci siano richieste HTTP pendenti */
   afterEach(() => {
     httpMock.verify();
   });
 
 
-  // TEST PER IMPOSTARE LA CONFIGURAZIONE DEGLI EXPENSE LIMITS
+  /** TEST PER IMPOSTARE LA CONFIGURAZIONE DEGLI EXPENSE LIMITS */
   it('should set config signal', () => {
 
-    // Arrange: prepara il test impostando la configurazione del servizio con il mockConfig
+    /** Arrange: prepara il test impostando la configurazione del servizio con il mockConfig */
     service.setConfig(mockConfig);
 
-    // Act: recupera la configurazione corrente del servizio tramite il signal config()
+    /** Act: recupera la configurazione corrente del servizio tramite il signal config() */
     expect(
       service.config()
     ).toEqual(mockConfig);
@@ -71,110 +71,110 @@ describe('ConfigService', () => {
   });
 
 
-  // TEST PER CARICARE LA CONFIGURAZIONE 
+  /** TEST PER CARICARE LA CONFIGURAZIONE */
   it('should load config using GET', () => {
 
-    // Act: chiama il metodo loadConfig per caricare la configurazione dal server mock
+    /** Act: chiama il metodo loadConfig per caricare la configurazione dal server mock */
     service.loadConfig()
       .subscribe(config => {
 
-        // Assert: verifica che la configurazione caricata corrisponda al mockConfig
+        /** Assert: verifica che la configurazione caricata corrisponda al mockConfig */
         expect(config)
           .toEqual(mockConfig);
 
       });
 
-    // Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint
+    /** Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint */
     const req = httpMock.expectOne(
       service['apiUrl']
     );
 
-    // Assert: verifica che il metodo della richiesta HTTP sia 'GET' 
+    /** Assert: verifica che il metodo della richiesta HTTP sia 'GET' */
     expect(req.request.method)
       .toBe('GET');
 
-    // Assert: invia la risposta mock al server per completare la richiesta HTTP
+    /** Assert: invia la risposta mock al server per completare la richiesta HTTP */
     req.flush(mockConfig);
 
   });
 
 
-  // TEST PER AGGIORNARE LA CONFIGURAZIONE
+  /** TEST PER AGGIORNARE LA CONFIGURAZIONE */
   it('should update config using PUT', () => {
 
-    // Arrange: prepara il test con la configurazione mock da inviare al server
+    /** Arrange: prepara il test con la configurazione mock da inviare al server */
     service.updateConfig(mockConfig)
       .subscribe(config => {
 
-        // Assert: verifica che la configurazione ricevuta dal server corrisponda al mockConfig
+        /** Assert: verifica che la configurazione ricevuta dal server corrisponda al mockConfig */
         expect(config)
           .toEqual(mockConfig);
 
       });
 
-    // Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint
+    /** Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint */
     const req = httpMock.expectOne(
       service['apiUrl']
     );
 
-    // Assert: verifica che il metodo della richiesta HTTP sia 'PUT' 
+    /** Assert: verifica che il metodo della richiesta HTTP sia 'PUT' */
     expect(req.request.method)
       .toBe('PUT');
 
-    // Assert: verifica che il corpo della richiesta HTTP sia corretto
+    /** Assert: verifica che il corpo della richiesta HTTP sia corretto */
     expect(req.request.body)
       .toEqual(mockConfig);
 
-    // Assert: invia la risposta mock al server per completare la richiesta HTTP
+    /** Assert: invia la risposta mock al server per completare la richiesta HTTP */
     req.flush(mockConfig);
 
   });
 
 
-  // TEST PER CARICARE LA CONFIGURAZIONE CON L'ENDPOINT CORRETTO
+  /** TEST PER CARICARE LA CONFIGURAZIONE CON L'ENDPOINT CORRETTO */
   it('should call correct endpoint', () => {
 
-    // Act: chiama il metodo loadConfig per verificare l'endpoint utilizzato
+    /** Act: chiama il metodo loadConfig per verificare l'endpoint utilizzato */
     service.loadConfig().subscribe();
 
-    // Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint
+    /** Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint */
     const req = httpMock.expectOne(
       service['apiUrl']
     );
 
-    // Assert: verifica che l'URL della richiesta HTTP sia corretto
+    /** Assert: verifica che l'URL della richiesta HTTP sia corretto */
     expect(
       req.request.url
     ).toBe(
       service['apiUrl']
     );
 
-    // Assert: verifica che il metodo della richiesta HTTP sia 'GET'
+    /** Assert: verifica che il metodo della richiesta HTTP sia 'GET' */
     req.flush(mockConfig);
 
   });
 
 
-  // TEST PER AGGIORNARE LA CONFIGURAZIONE CON L'ENDPOINT CORRETTO
+  /** TEST PER AGGIORNARE LA CONFIGURAZIONE CON L'ENDPOINT CORRETTO */
   it('should call correct endpoint for update', () => {
 
-    // Act: chiama il metodo updateConfig per verificare l'endpoint utilizzato
-    service.updateConfig(mockConfig)  
-    .subscribe();  
+    /** Act: chiama il metodo updateConfig per verificare l'endpoint utilizzato */
+    service.updateConfig(mockConfig)
+      .subscribe();
 
-    // Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint
-    const req = httpMock.expectOne( 
-      service['apiUrl']  
+    /** Assert: verifica che sia stata effettuata una richiesta HTTP al corretto endpoint */
+    const req = httpMock.expectOne(
+      service['apiUrl']
     );
 
-    // Assert: verifica che l'URL della richiesta HTTP sia corretto
+    /** Assert: verifica che l'URL della richiesta HTTP sia corretto */
     expect(
-      req.request.url  
+      req.request.url
     ).toBe(
       service['apiUrl']
     );
 
-    req.flush(mockConfig);  
+    req.flush(mockConfig);
 
   });
 

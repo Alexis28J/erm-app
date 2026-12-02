@@ -12,7 +12,7 @@ describe('AttachmentService', () => {
   });
 
 
-  // VERIFICA DELLA CONVERSIONE CORRETTA DEL FILE
+  /** VERIFICA DELLA CONVERSIONE CORRETTA DEL FILE */
   it('should convert file to attachment', async () => {
 
     // Arrange
@@ -33,7 +33,7 @@ describe('AttachmentService', () => {
   });
 
 
-  // VERIFICA COMPLETA DEL MAPPING (fileName e fileType) 
+  /** VERIFICA COMPLETA DEL MAPPING (fileName e fileType) */
   it('should map files properties correctly', async () => {
 
     // Arrange
@@ -55,11 +55,11 @@ describe('AttachmentService', () => {
   });
 
 
-  // VERIFICA FILE VUOTO
+  /** VERIFICA FILE VUOTO */
   it('should handle empty file', async () => {
 
     // Arrange
-    const file = new File(  
+    const file = new File(
       [''],
       'empty.txt',
       {
@@ -71,8 +71,8 @@ describe('AttachmentService', () => {
     const attachment = await service.fileToAttachment(file);
 
     // Assert
-    expect(attachment.fileName).toBe('empty.txt'); 
-    expect(attachment.fileContent).toContain('data:text/plain;base64'); 
+    expect(attachment.fileName).toBe('empty.txt');
+    expect(attachment.fileContent).toContain('data:text/plain;base64');
 
   });
 

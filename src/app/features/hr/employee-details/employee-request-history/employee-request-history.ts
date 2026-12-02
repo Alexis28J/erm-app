@@ -30,20 +30,20 @@ export class EmployeeRequestHistory {
 
   constructor() {
 
-    // AFTER NEXT RENDER PER IMPOSTARE IL FOCUS SULLA CARD PRINCIPALE CUSTOM
+    /** AFTER NEXT RENDER PER IMPOSTARE IL FOCUS SULLA CARD PRINCIPALE CUSTOM */
     afterNextRender(() => {
       this.focusService.setCustomTarget(this.focusCard());
     })
 
 
-    // EFFECT PER AGGIORNARE I DATI DELLA TABELLA QUANDO LE RICHIESTE CAMBIANO
+    /** EFFECT PER AGGIORNARE I DATI DELLA TABELLA QUANDO LE RICHIESTE CAMBIANO */
     effect(() => {
 
-      // Ottiene le richieste correnti dal resource signal
+      /** Ottiene le richieste correnti dal resource signal */
       const currentRequests = this.requestsResource();
 
 
-      // Esclude le richieste con stato "DRAFT" e aggiorna il signal this.requests
+      /** Esclude le richieste con stato "DRAFT" e aggiorna il signal this.requests */
       this.requests.set(
         currentRequests.filter(
           r => r.status !== "DRAFT"
@@ -51,19 +51,19 @@ export class EmployeeRequestHistory {
       );
 
 
-      // Aggiorna il dataSource della tabella con le richieste filtrate
+      /** Aggiorna il dataSource della tabella con le richieste filtrate */
       this.dataSource.data = this.requests();
 
 
-      // Se non ci sono richieste filtrate, esce dall'effetto per evitare ulteriori operazioni
+      /** Se non ci sono richieste filtrate, esce dall'effetto per evitare ulteriori operazioni */
       if (!this.requests() || this.requests().length === 0) return;
 
 
-      // Forza il rilevamento delle modifiche per aggiornare la vista con i nuovi dati della tabella
+      /** Forza il rilevamento delle modifiche per aggiornare la vista con i nuovi dati della tabella */
       this.cdr.detectChanges();
 
 
-      // Imposta l'accessor per l'ordinamento dei dati nella tabella se non è già stato impostato
+      /** Imposta l'accessor per l'ordinamento dei dati nella tabella se non è già stato impostato */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor = (item, property) => {
           switch (property) {
@@ -78,7 +78,7 @@ export class EmployeeRequestHistory {
       }
 
 
-      // Imposta il componente di ordinamento della tabella se non è già stato impostato
+      /** Imposta il componente di ordinamento della tabella se non è già stato impostato */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
 
@@ -87,13 +87,13 @@ export class EmployeeRequestHistory {
       }
 
 
-      // Imposta il componente di paginazione della tabella se non è già stato impostato
+      /** Imposta il componente di paginazione della tabella se non è già stato impostato */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
 
-      // Applica l'ordinamento iniziale della tabella se il componente di ordinamento è presente
+      /** Applica l'ordinamento iniziale della tabella se il componente di ordinamento è presente */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: "creationDate", start: "desc", disableClear: false });
       }
@@ -102,7 +102,7 @@ export class EmployeeRequestHistory {
 
   }
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
   private requestService = inject(RefundRequestService);
@@ -113,20 +113,20 @@ export class EmployeeRequestHistory {
 
 
 
-  // REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)
+  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  // DATASOURCE PER LA TABELLA DELLE RICHIESTE
+  /** DATASOURCE PER LA TABELLA DELLE RICHIESTE */
   dataSource = new MatTableDataSource<RefundRequest>();
 
 
-  // SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (WRITABLE SIGNAL) (NON FILTRATE)
+  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (WRITABLE SIGNAL) (NON FILTRATE) */
   requests = signal<RefundRequest[]>([]);
 
 
-  // SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (READ-ONLY SIGNAL)
+  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (READ-ONLY SIGNAL) */
   requestsResource = toSignal(
     this.route.paramMap.pipe(
       switchMap(params =>
@@ -142,8 +142,8 @@ export class EmployeeRequestHistory {
     }
   );
 
-  
-  // COLONNE DA VISUALIZZARE NELLA TABELLA DELLE RICHIESTE
+
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DELLE RICHIESTE */
   displayedColumns = [
     'referenceMonth',
     'creationDate',
@@ -154,16 +154,16 @@ export class EmployeeRequestHistory {
   ]
 
 
-  // SEGNALE PER MEMORIZZARE GLI UTENTI
+  /** SEGNALE PER MEMORIZZARE GLI UTENTI */
   users = toSignal(
     this.userService.getUsers(),
     {
       initialValue: []
     }
-  )
+  );
 
 
-  // METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL
+  /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
   exportRequests(): void {
 
     this.excelExportService
@@ -172,7 +172,7 @@ export class EmployeeRequestHistory {
         this.users()
       );
 
-  }
+  };
 
 }
 

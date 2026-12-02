@@ -6,7 +6,7 @@ import { UserRole } from '../interfaces/enum';
 import { environment } from '../../../environments/environment.development';
 
 
-// MOCK EMPLOYEE USER
+/** MOCK EMPLOYEE USER */
 const employeeMock = {
   id: '1',
   name: 'Mario',
@@ -18,7 +18,7 @@ const employeeMock = {
 };
 
 
-// MOCK HR USER
+/** MOCK HR USER */
 const hrMock = {
   id: '2',
   name: 'Paolo',
@@ -30,14 +30,14 @@ const hrMock = {
 };
 
 
-// MOCK SYSTEM CONFIG USER
+/** MOCK SYSTEM CONFIG USER */
 const systemConfigUserMock = {
   id: 'config',
   systemConfig: true
 };
 
 
-// MOCK USERS ARRAY
+/** MOCK USERS ARRAY */
 const usersMock = [
   employeeMock,
   hrMock,
@@ -45,7 +45,7 @@ const usersMock = [
 ];
 
 
-// MOCK REQUEST
+/** MOCK REQUEST */
 const requestMock = {
   id: '12',
   userId: '1',
@@ -78,7 +78,7 @@ describe('UserService', () => {
   });
 
 
-  // PRENDERE TUTTI GLI UTENTI TRANNE SYSTEM CONFIG
+  /** PRENDERE TUTTI GLI UTENTI TRANNE SYSTEM CONFIG */
   it('should return users excluding systemConfig', () => {
 
     service.getUsers()
@@ -103,7 +103,7 @@ describe('UserService', () => {
   });
 
 
-  // PRENDERE UTENTE PER ID
+  /** PRENDERE UTENTE PER ID */
   it('should get user by id', () => {
 
     service.getUserById('1')
@@ -123,7 +123,7 @@ describe('UserService', () => {
   });
 
 
-  // PRENDERE UTENTE PER EMAIL
+  /** PRENDERE UTENTE PER EMAIL */
   it('should get user by email', () => {
 
     service.getUserByEmail(
@@ -143,7 +143,7 @@ describe('UserService', () => {
   });
 
 
-  // PRENDERE UTENTE PER EMAIL: CASO "UTENTE NON TROVATO"
+  /** PRENDERE UTENTE PER EMAIL: CASO "UTENTE NON TROVATO" */
   it('should return undefined when email is not found', () => {
 
     service.getUserByEmail(
@@ -161,7 +161,7 @@ describe('UserService', () => {
   });
 
 
-  // PRENDERE SOLO GLI EMPLOYEE
+  /** PRENDERE SOLO GLI EMPLOYEE */
   it('should return only employees', () => {
 
     service.getEmployees()
@@ -182,7 +182,7 @@ describe('UserService', () => {
   });
 
 
-  // AGGIORNA UTENTE
+  /** AGGIORNA UTENTE */
   it('should update user', () => {
 
     service.updateUser(
@@ -208,7 +208,7 @@ describe('UserService', () => {
   });
 
 
-  // PRENDERE I DETTAGLI DI UNA RICHIESTA CON L'UTENTE
+  /** PRENDERE I DETTAGLI DI UNA RICHIESTA CON L'UTENTE */
   it('should return request details with user', () => {
 
     service.getRequestDetails('12')
@@ -254,7 +254,7 @@ describe('UserService', () => {
 // 'should get user by email' (Prendere utente per email) (Avvenuto con successo)
 // 'should return undefined when email is not found'
 // (Prendere utente per email: caso "utente non trovato") (Avvenuto con successo)
-// 'should return only employees' (Prendere solo gli employee)
+// 'should return only employees' (Prendere solo gli employee)  (Avvenuto con successo)
 // 'should update user' (Aggiornare utente) (Avvenuto con successo)
 // 'should return request details with user' (Prendere i dettagli di una richiesta con l'utente)
 // (Avvenuto con successo)

@@ -20,12 +20,12 @@ import { EmployeeRequestHistory } from './employee-request-history/employee-requ
 })
 export class EmployeeDetails {
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
 
 
-  // SIGNAL PER L'ID DELL'IMPIEGATO
+  /** SIGNAL PER L'ID DELL'IMPIEGATO */
   employeeId = toSignal(
     this.route.paramMap.pipe(
       map(params => params.get('id') ?? '')
@@ -36,7 +36,7 @@ export class EmployeeDetails {
   );
 
 
-  // SIGNAL PER I DETTAGLI DELL'IMPIEGATO
+  /** SIGNAL PER I DETTAGLI DELL'IMPIEGATO */
   employee = toSignal(
     this.route.paramMap.pipe(
       switchMap(params =>

@@ -14,6 +14,8 @@ Senza questo file, la configurazione dei provider principali sarebbe dispersa in
 
 
 ```TYPESCRIPT
+
+/** CONFIGURAZIONE DELL'APPLICAZIONE */
 export const appConfig: ApplicationConfig = {
   providers: [
 

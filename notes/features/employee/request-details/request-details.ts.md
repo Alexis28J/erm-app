@@ -3,7 +3,7 @@
 ```TYPESCRIPT
 export class RequestDetails {
 
-  // COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L'EFFECT PER IL FOCUS DELLA CARD
+  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L'EFFECT PER IL FOCUS DELLA CARD */
   constructor() {
 
     // 2. L'effect monitora costantemente il Signal 'focusCard'
@@ -21,7 +21,7 @@ export class RequestDetails {
   }
 
 
-  // INIEZIONE DEI SERVIZI E RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO
+  /** INIEZIONE DEI SERVIZI E RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO */
   private route = inject(ActivatedRoute); // ActivatedRoute è un servizio che fornisce informazioni sulla route attiva, inclusi i parametri della route
   private refundRequestService = inject(RefundRequestService);  // Servizio per interagire con le richieste di rimborso
 
@@ -34,11 +34,13 @@ export class RequestDetails {
   // Poiché l'elemento HTML da focalizzare si trova dentro un @if, non posso forzare il focus immediatamente alla creazione del componente. 
   // Devo aspettare che il rendering successivo sia completato.
 
+
+  /** SIGNAL PER IL FOCUS DELLA CARD */
   // 1. Rimuovo .required() -> Ora restituisce ElementRef o undefined
   private focusCard = viewChild<ElementRef<HTMLElement>>('focusCard');
 
 
-  // CONVERSIONE DELL'OBSERVABLE IN SIGNAL
+  /** CONVERSIONE DELL'OBSERVABLE IN SIGNAL */
   request = toSignal<RefundRequest | null>(  // Converte l'Observable restituito dal servizio in un Signal, che è una rappresentazione reattiva dello stato della richiesta di rimborso
     // <RefundRequest | null> indica il tipo di valore che il Signal conterrà, in questo caso una richiesta di rimborso o null se non esiste
     this.refundRequestService   // Chiama il servizio per ottenere la richiesta di rimborso per l'ID specificato
@@ -49,7 +51,7 @@ export class RequestDetails {
   );
 
 
-  // SIGNAL PER LA CONFIGURAZIONE DELL'APPLICAZIONE
+  /** SIGNAL PER LA CONFIGURAZIONE DELL'APP */
   // Questo segnale contiene la configurazione dell'applicazione, risolta tramite il configResolver prima che la rotta venga attivata.
   // Utile per accedere ai limiti di spesa e altre impostazioni globali.
   config = signal<AppConfig>(  // <AppConfig> indica il tipo della configurazione dell'applicazione, cioè che this.config() restituirà un oggetto conforme all'interfaccia AppConfig.
@@ -61,8 +63,9 @@ export class RequestDetails {
   );
 
 
-  // COMPUTED DELLE CATEGORIE DI SPESA
+  /** SIGNAL PER LE CATEGORIE DI SPESE */
   // Questo computed restituisce le categorie di spesa definite nella configurazione dell'applicazione.
+  // Ricorda che computed è sempre un signal.
   expenseCategories = computed(
     () => this.config().expenseLimits
     // this.config(): otteniamo il valore corrente del segnale della configurazione dell'applicazione.
@@ -70,7 +73,7 @@ export class RequestDetails {
   );
 
 
-  // METODO PER OTTENERE L'IMPORTO MASSIMO CONSENTITO PER UNA CATEGORIA DI SPESA SPECIFICA
+  /** METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA */
   // Questo metodo restituisce l'importo massimo consentito per una determinata categoria di spesa.
   getMaxAmount(categoryName: string): number {
 
@@ -80,7 +83,7 @@ export class RequestDetails {
   }
 
 
-  // CALCOLO DELL'IMPORTO CONSENTITO TOTALE
+  /** CALCOLO DELL'IMPORTO CONSENTITO TOTALE */
   // Questo computed calcola l'importo consentito totale sommando gli importi massimi delle categorie delle spese della richiesta corrente.
   readonly totalAllowedAmount = computed(() => {
 
@@ -104,7 +107,7 @@ export class RequestDetails {
   });
 
 
-  // CALCOLO DELL'IMPORTO RICHIESTO TOTALE
+  /** CALCOLO DELL'IMPORTO RICHIESTO TOTALE */
   // Questo computed calcola l'importo richiesto totale sommando gli importi richiesti di tutte le spese della richiesta corrente.
   readonly totalRequestedAmount = computed(() => {
 

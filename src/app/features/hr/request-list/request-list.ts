@@ -30,21 +30,20 @@ export class RequestList {
 
   constructor() {
 
-    // DEFINIZIONE DEL FILTRO DI RICERCA PERSONALIZZATO PER LA TABELLA
+    /** DEFINIZIONE DEL FILTRO DI RICERCA PERSONALIZZATO PER LA TABELLA */
     this.dataSource.filterPredicate = (request, filter) => {
       const searchableText = [
         request.referenceMonth,
         request.creationDate,
         request.status,
         request.totalRequestedAmount,
-        // request.totalApprovedAmount ?? 0,
       ].join(' ').toLowerCase();
 
       return searchableText.includes(filter);
     };
 
 
-    // EFFECT PER AGGIORNARE LA TABELLA QUANDO LA RISORSA DELLE RICHIESTE DI RIMBORSO CAMBIA
+    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO LA RISORSA DELLE RICHIESTE DI RIMBORSO CAMBIA */
     effect(() => {
 
       const currentRequests = this.requestResource();
@@ -55,23 +54,23 @@ export class RequestList {
         ));
 
 
-      // Aggiorno i dati del dataSource con le richieste filtrate
+      /** Aggiorno i dati del dataSource con le richieste filtrate */
       this.dataSource.data = this.requests();
 
 
-      // Applico il filtro al dataSource
+      /** Applico il filtro al dataSource */
       this.dataSource.filter = this.filterValue().trim().toLowerCase();
 
 
-      // Se non ci sono richieste, esco dalla funzione
+      /** Se non ci sono richieste, esco dalla funzione */
       if (!this.requests() || this.requests().length === 0) return;
 
 
-      // Forzo il rilevamento (cioè il refresh) delle modifiche per aggiornare la vista della tabella
+      /** Forzo il rilevamento (cioè il refresh) delle modifiche per aggiornare la vista della tabella */
       this.cdr.detectChanges();
 
 
-      // Imposto l'accessor per l'ordinamento dei dati nella tabella
+      /** Imposto l'accessor per l'ordinamento dei dati nella tabella */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor = (item, property) => {
           switch (property) {
@@ -83,8 +82,9 @@ export class RequestList {
         };
       }
 
-      // Controllo se il componente di ordinamento è presente 
-      // e se il dataSource non ha ancora un ordinamento assegnato
+      /** Controllo se il componente di ordinamento è presente 
+       * e se il dataSource non ha ancora un ordinamento assegnato
+       */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
 
@@ -93,33 +93,36 @@ export class RequestList {
       }
 
 
-      // Controllo se il componente di paginazione è presente 
-      // e se il dataSource non ha ancora un paginatore assegnato
+      /** Controllo se il componente di paginazione è presente 
+       * e se il dataSource non ha ancora un paginatore assegnato
+       */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
 
-      // Controllo se il dataSource ha un ordinamento assegnato e, 
-      // in tal caso, applico l'ordinamento iniziale
+      /** Controllo se il dataSource ha un ordinamento assegnato e, 
+       * in tal caso, applico l'ordinamento iniziale
+       */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: "creationDate", start: "desc", disableClear: false });
       }
 
     });
 
-  }
+  };
+  
 
-  // Riferimenti classici (non più setter complessi)
+  /** RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  // FONTE DEI DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO
+  /** FONTE DEI DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO */
   dataSource = new MatTableDataSource<RefundRequest>();
 
 
-  // INIEZIONI DI SERVIZI
+  /** INIEZIONI DI SERVIZI */
   private refundRequestService = inject(RefundRequestService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
@@ -127,11 +130,11 @@ export class RequestList {
   private userService = inject(UserService);
 
 
-  // SEGNALE PER MEMORIZZARE LE RICHIESTE DI RIMBORSO 
+  /** SEGNALE PER MEMORIZZARE LE RICHIESTE DI RIMBORSO */
   requests = signal<RefundRequest[]>([]);
 
 
-  // SEGNALE PER MEMORIZZARE LA RISORSA DELLE RICHIESTE DI RIMBORSO 
+  /** SEGNALE PER MEMORIZZARE LA RISORSA DELLE RICHIESTE DI RIMBORSO */
   requestResource = toSignal(
     this.refundRequestService.getRequests(),
     {
@@ -140,7 +143,7 @@ export class RequestList {
   );
 
 
-  // METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO
+  /** METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO */
   viewDetails(id: string): void {
 
     this.router.navigate([
@@ -150,7 +153,7 @@ export class RequestList {
   }
 
 
-  // COLONNE DELLA TABELLA
+  /** COLONNE DELLA TABELLA */
   displayedColumns = [
     'referenceMonth',
     'creationDate',
@@ -160,11 +163,11 @@ export class RequestList {
   ];
 
 
-  // SEGNALE PER MEMORIZZARE IL VALORE DEL FILTRO DI RICERCA
+  /** SEGNALE PER MEMORIZZARE IL VALORE DEL FILTRO DI RICERCA */
   filterValue = signal('');
 
 
-  // METODO PER AGGIORNARE IL FILTRO DI RICERCA
+  /** METODO PER AGGIORNARE IL FILTRO DI RICERCA */
   updateFilter(event: Event): void {
 
     this.filterValue.set(
@@ -174,7 +177,7 @@ export class RequestList {
   }
 
 
-  // SEGNALE PER MEMORIZZARE GLI UTENTI
+  /** SEGNALE PER MEMORIZZARE GLI UTENTI */
   users = toSignal(
     this.userService.getUsers(),
     {
@@ -183,7 +186,7 @@ export class RequestList {
   )
 
 
-  // METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL
+  /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
   exportRequests(): void {
 
     this.excelExportService

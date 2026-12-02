@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 
+/** DESCRIZIONE DEL TEST: L'EMPLOYEE PUÒ CREARE E INVIARE UNA NUOVA RICHIESTA */
 test.describe('New Request Flow', () => {
 
     test('employee can create and submit a request', async ({ page }) => {
 
+        /** Timeout di 2 minuti */
         test.setTimeout(120000);
 
-        // Login
+
+        /** Login */
         await page.goto('/');
 
         await page.getByRole('button', { name: 'Login' }).click();
@@ -19,23 +22,23 @@ test.describe('New Request Flow', () => {
         await page.getByRole('button', { name: 'Login' }).click();
 
 
-        // Nuova richiesta
+        /** Nuova richiesta */
         await page.getByRole('button', { name: 'New Request' }).click();
 
 
-        // Mese di riferimento
+        /** Mese di riferimento */
         await page.getByRole('textbox', { name: 'Reference Month' }).fill('2026-11');
 
 
-        // Note del dipendente
+        /** Note del dipendente */
         await page.getByRole('textbox', { name: 'Employee Notes' }).fill('Employee notes for the request');
 
 
-        // Aggiungi una nuova spesa
+        /** Aggiungi una nuova spesa */
         await page.getByRole('button', { name: 'Add a new expense' }).click();
 
 
-        // Data della spesa
+        /** Data della spesa */
         await page.getByLabel('Select the date of the expense (Required)').click();
 
         await page.getByRole('button', { name: 'Go to previous month' }).click();
@@ -43,34 +46,34 @@ test.describe('New Request Flow', () => {
         await page.getByRole('button', { name: '19' }).click();
 
 
-        // Categoria
+        /** Categoria */
         await page.getByRole('combobox', { name: 'Category' }).click();
 
         await page.getByRole('option').nth(2).click();
 
 
-        // Descrizione della spesa
+        /** Descrizione della spesa */
         await page.getByRole('textbox', { name: 'Description' }).fill('Expense description');
 
 
-        // Importo
+        /** Importo */
         await page.getByRole('spinbutton', { name: 'Amount' }).fill('25');
         // spinbutton si riferisce a un campo di input numerico.
 
 
-        // Upload file
+        /** Upload file */
         await page.locator('input[type="file"]').setInputFiles('tests/fixtures/test.pdf')
 
 
-        // Verify file uploaded
+        /** Verify file uploaded */
         await expect(page.getByText('test.pdf')).toBeVisible();
 
 
-        // Click sul file caricato per eventuali azioni aggiuntive
+        /** Click sul file caricato per eventuali azioni aggiuntive */
         await page.getByRole('button', { name: 'test.pdf' }).click();
 
 
-        // Submit la richiesta
+        /** Submit la richiesta */
         await page.getByRole('button', { name: 'Submit the request' }).click();
 
     });

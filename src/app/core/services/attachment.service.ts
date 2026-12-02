@@ -7,7 +7,9 @@ import { ExpenseAttachment } from '../interfaces/expense';
 
 export class AttachmentService {
 
-    // METODO PER CONVERTIRE UN FILE IN UN OGGETTO ExpenseAttachment
+    /**
+     * METODO PER CONVERTIRE UN FILE IN UN OGGETTO ExpenseAttachment
+     */
     fileToAttachment(
         file: File
     ): Promise<ExpenseAttachment> {

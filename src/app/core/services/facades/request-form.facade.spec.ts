@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-// import { ActivatedRoute } from '@angular/router';
 import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { RequestFormFacade } from './request-form.facade';
 import { AttachmentService } from '../attachment.service';
@@ -7,44 +6,24 @@ import { ExpenseCategoryName } from '../../interfaces/enum';
 import { Expense } from '../../interfaces/expense';
 import { signal } from '@angular/core';
 import { ConfigService } from '../config-service';
-// import { config } from 'rxjs';
 
 describe('RequestFormFacade', () => {
 
+  /** FACADE DA TESTARE */
   let facade: RequestFormFacade;
 
 
-  // // Mock for ActivatedRoute
-  // const activatedRouteMock = {
-  //   snapshot: {
-  //     data: {
-  //       config: {
-  //         expenseLimits: [
-  //           {
-  //             name: 'MEAL',
-  //             maxAmount: 30
-  //           },
-  //           {
-  //             name: 'TRAIN',
-  //             maxAmount: 50
-  //           }
-
-  //         ]
-  //       }
-  //     }
-  //   }
-  // };
-
-
-  // Mock per Config
+  /** MOCK PER IL CONFIG SERVICE */
   const configServiceMock = {
     config: signal({
       expenseLimits: [
         {
+          /** Limite massimo per i pasti */
           name: ExpenseCategoryName.MEAL,
           maxAmount: 30
         },
         {
+          /** Limite massimo per i treni */
           name: ExpenseCategoryName.TRAIN,
           maxAmount: 50
         }
@@ -53,20 +32,15 @@ describe('RequestFormFacade', () => {
   };
 
 
-  // Mock per AttachmentService
+  /** MOCK PER L'ATTACHMENT SERVICE */
   const attachmentServiceMock = {
     fileToAttachment: vi.fn()
   };
 
 
-  // MODULO DI TEST E INIEZIONE DEL FACADE PRIMA DI OGNI TEST
+  /** MODULO DI TEST E INIEZIONE DEL FACADE PRIMA DI OGNI TEST */
   beforeEach(() => {
     TestBed.configureTestingModule({
-      // providers: [
-      //   RequestFormFacade,
-      //   { provide: ActivatedRoute, useValue: activatedRouteMock },
-      //   { provide: AttachmentService, useValue: attachmentServiceMock }
-      // ]
       providers: [
         RequestFormFacade,
         { provide: ConfigService, useValue: configServiceMock },
@@ -78,14 +52,14 @@ describe('RequestFormFacade', () => {
   });
 
 
-  // // TEST PER VERIFICARE L'AGGIUNTA DI UNA NUOVA SPESA (METODO ADD EXPENSE)
+  /** TEST PER VERIFICARE L'AGGIUNTA DI UNA NUOVA SPESA (METODO ADD EXPENSE) */
   it('should add expense', () => {
     facade.addExpense();
     expect(facade.expenses.length).toBe(1);
   });
 
 
-  // // TEST PER VERIFICARE LA RIMOZIONE DI UNA SPESA (METODO REMOVE EXPENSE)
+  /** TEST PER VERIFICARE LA RIMOZIONE DI UNA SPESA (METODO REMOVE EXPENSE) */
   it('should remove expense', () => {
     facade.addExpense();
     facade.removeExpense(0);
@@ -93,7 +67,7 @@ describe('RequestFormFacade', () => {
   });
 
 
-  // // TEST PER VERIFICARE LA POPOLAZIONE DELLE SPESE (METODO POPULATE EXPENSES)
+  /** TEST PER VERIFICARE LA POPOLAZIONE DELLE SPESE (METODO POPULATE EXPENSES) */
   it('should populate expenses', () => {
 
     const expenses: Expense[] = [
@@ -125,10 +99,11 @@ describe('RequestFormFacade', () => {
   })
 
 
-  // TEST PER VERIFICARE LA VALIDAZIONE DEL FORM (validateForm)
-  // Qui conviene fare più test per verificare la validazione del form
+  /** TEST PER VERIFICARE LA VALIDAZIONE DEL FORM (validateForm)
+   * Qui conviene fare più test per verificare la validazione del form
+   */
 
-  // Caso 1: form completamente vuoto
+  /** Caso 1: form completamente vuoto */
   it('should return error when form is invalid', () => {
 
     const result = facade.validateForm();
@@ -138,8 +113,9 @@ describe('RequestFormFacade', () => {
   });
 
 
-  // Caso 2: referenceMonth compilato ma nessuna spesa
-  // NOTA: Siccome referenceMonth è obbligatorio, il form sarà considerato invalido se non è compilato
+  /** Caso 2: referenceMonth compilato ma nessuna spesa
+   * NOTA: Siccome referenceMonth è obbligatorio, il form sarà considerato invalido se non è compilato
+   */
   it('should require at least one expense', () => {
 
     facade.requestForm.patchValue({
@@ -153,7 +129,7 @@ describe('RequestFormFacade', () => {
   });
 
 
-  // Caso 3: form valido
+  /** Caso 3: form valido */
   it('should return null when form is valid', () => {
 
     facade.requestForm.patchValue({
@@ -176,8 +152,9 @@ describe('RequestFormFacade', () => {
 
 
 
-  // TEST PER VERIFICARE LA SOMMA TOTALE DELLE SPESE RICHIESTE (totalRequestedAmount)
-  // totalRequestedAmount() è un computed
+  /** TEST PER VERIFICARE LA SOMMA TOTALE DELLE SPESE RICHIESTE (totalRequestedAmount)
+   * totalRequestedAmount() è un computed
+   */
   it('should calculate the total requested amount', () => {
 
     facade.populateExpenses([
@@ -205,9 +182,10 @@ describe('RequestFormFacade', () => {
   });
 
 
-  // TEST PER VERIFICARE LA SOMMA TOTALE DELLE SPESE AMMESSE (totalAllowedAmount)
-  // Per testare totalAllowedAmount() devo creare delle spese con i loro importi massimi consentiti
-  // perché il metodo usa: category.maxAmount.
+  /** TEST PER VERIFICARE LA SOMMA TOTALE DELLE SPESE AMMESSE (totalAllowedAmount)
+   * Per testare totalAllowedAmount() devo creare delle spese con i loro importi massimi consentiti
+   * perché il metodo usa: category.maxAmount.
+   */
   it('should calculate total allowed amount', () => {
     facade.populateExpenses([
       {
@@ -231,7 +209,7 @@ describe('RequestFormFacade', () => {
     ]);
 
     expect(facade.totalAllowedAmount()).toBe(80);
-  })
+  });
 
 
 });

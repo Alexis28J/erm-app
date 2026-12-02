@@ -9,7 +9,7 @@ import * as XLSX from 'xlsx';
 
 export class ExcelExportService {
 
-    // METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL
+    /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
     exportRequests(requests: RefundRequest[], users: User[]): void {
 
         const data = requests.map(request => {
@@ -38,14 +38,14 @@ export class ExcelExportService {
             }
         })
 
-        // 2. Creo un foglio di lavoro (worksheet) a partire dai dati 
+        /** 2. Creo un foglio di lavoro (worksheet) a partire dai dati */
         const worksheet = XLSX.utils.json_to_sheet(data);
 
-        // 2.1. Ottengo l'intervallo di celle del foglio di lavoro
+        /** 2.1. Ottengo l'intervallo di celle del foglio di lavoro */
         const range = XLSX.utils.decode_range(worksheet['!ref']!);
 
 
-        // Colonna D = RequestedAmount
+        /** Colonna D = RequestedAmount */
         for (let row = 1; row <= range.e.r; row++) {
             const cell = worksheet[XLSX.utils.encode_cell({ r: row, c: 3 })];
 
@@ -56,7 +56,7 @@ export class ExcelExportService {
         }
 
 
-        // Colonna E = ApprovedAmount 
+        /** Colonna E = ApprovedAmount */
         for (let row = 1; row <= range.e.r; row++) {
             const cell = worksheet[XLSX.utils.encode_cell({ r: row, c: 4 })];
 
@@ -66,8 +66,9 @@ export class ExcelExportService {
             }
         }
 
-        //In sintesi, nel punto 2.1 ottengo l'intervallo (range) di celle effettivamente utilizzate. 
-        // Questo mi permette di iterare sulle righe corrette e formattare le colonne D e E come numeri con due decimali e simbolo dell'euro.
+        /** In sintesi, nel punto 2.1 ottengo l'intervallo (range) di celle effettivamente utilizzate. 
+         * Questo mi permette di iterare sulle righe corrette e formattare le colonne D e E come numeri con due decimali e simbolo dell'euro.
+         */
 
 
         worksheet['!cols'] = [
@@ -80,10 +81,10 @@ export class ExcelExportService {
             { wch: 25 }
         ]
 
-        // 3. Creo un nuovo workbook (cartella di lavoro)
+        /** 3. Creo un nuovo workbook (cartella di lavoro) */
         const workbook = XLSX.utils.book_new();
 
-        // 4. Aggiungo il foglio di lavoro al workbook
+        /** 4. Aggiungo il foglio di lavoro al workbook */
         XLSX.utils.book_append_sheet(
             workbook,
             worksheet,
@@ -91,10 +92,10 @@ export class ExcelExportService {
         );
 
 
-        // 5. Creo il nome del file Excel basato sulla data corrente
+        /** 5. Creo il nome del file Excel basato sulla data corrente */
         const fileName = `refund-request-${new Date().toISOString().slice(0, 10)}.xlsx`;
 
-        // 6. Scrivo il workbook su un file Excel
+        /** 6. Scrivo il workbook su un file Excel */
         XLSX.writeFile(
             workbook,
             fileName
@@ -103,7 +104,7 @@ export class ExcelExportService {
     }
 
 
-    // METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL
+    /** METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL */
     exportEmployees(users: User[]): void {
         const data = users.map(user => ({
             Name: user.name,

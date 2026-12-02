@@ -14,11 +14,11 @@ export class ConfigService {
     private readonly http = inject(HttpClient);
 
 
-    // SIGNAL PER MEMORIZZARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** SIGNAL PER MEMORIZZARE LA CONFIGURAZIONE DEGLI UTENTI */
     readonly config = signal<AppConfig | null>(null);
 
 
-    // METODO PER AGGIORNARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** METODO PER AGGIORNARE LA CONFIGURAZIONE DEGLI UTENTI */
     updateConfig(config: AppConfig) {
         return this.http.put<AppConfig>(
             this.apiUrl,
@@ -27,13 +27,13 @@ export class ConfigService {
     }
 
 
-    // METODO PER CARICARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** METODO PER CARICARE LA CONFIGURAZIONE DEGLI UTENTI */
     loadConfig() {
         return this.http.get<AppConfig>(this.apiUrl);
     }
 
 
-    // METODO PER IMPOSTARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** METODO PER IMPOSTARE LA CONFIGURAZIONE DEGLI UTENTI */
     setConfig(config: AppConfig) {
         this.config.set(config);
     }

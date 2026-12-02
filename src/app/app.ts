@@ -14,32 +14,35 @@ import { filter } from 'rxjs';
 })
 export class App {
 
+  /** COSTRUTTORE DELL'APPLICAZIONE */
   constructor() {
 
+    /** INIETTAZIONE DEI SERVIZI NECESSARI */
     const navEnd = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd)));
 
+    /** EFFETTO PER RESETTARE IL TARGET DI FOCUS DOPO OGNI NAVIGAZIONE */
     effect(() => {
       if (navEnd()) {
         this.focusService.resetTarget();
       }
     });
 
-  }
+  };
 
-  // TITOLO DELL'APPLICAZIONE
+  /** TITOLO DELL'APPLICAZIONE */
   protected readonly title = signal('erm-app');
 
 
-  // RIFERIMENTO AL CONTENITORE PRINCIPALE DELLA PAGINA
+  /** RIFERIMENTO AL CONTENITORE PRINCIPALE DELLA PAGINA */
   private defaultMainContent = viewChild<ElementRef<HTMLElement>>('defaultMainContent');
 
 
-  // SERVIZI INIETTATI 
+  /** SERVIZI INIETTATI */
   private focusService = inject(FocusService);
   private router = inject(Router);
 
 
-  // METODO PER SALTARE AL CONTENUTO PRINCIPALE (DEFAULT O CUSTOM)
+  /** METODO PER SALTARE AL CONTENUTO PRINCIPALE (DEFAULT O CUSTOM) */
   jumpToTheContent() {
 
     const customTarget = this.focusService.getTarget();

@@ -11,15 +11,21 @@ import { MatDialogModule } from '@angular/material/dialog';
 })
 export class ConfirmAction {
 
+  /** RIFERIMENTO AL DIALOGO */
   readonly dialogRef = inject(MatDialogRef<ConfirmAction>);
+
+
+  /** DATI PASSATI AL DIALOGO */
   readonly data = inject(MAT_DIALOG_DATA);
 
-  // METODO PER CHIUDERE IL DIALOGO SENZA CONFERMA (CANCELLAZIONE)
+
+  /** METODO PER CHIUDERE IL DIALOGO SENZA CONFERMA (CANCELLAZIONE) */
   onCancel(): void {
     this.dialogRef.close(false);
   }
 
-  // METODO PER CHIUDERE IL DIALOGO CON CONFERMA
+  
+  /** METODO PER CHIUDERE IL DIALOGO CON CONFERMA */
   onConfirm(): void{
     this.dialogRef.close(true);
   }

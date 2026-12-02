@@ -9,6 +9,7 @@ In questo modo, solo gli utenti loggati possono accedere a determinate pagine.
 export const authGuard: CanActivateFn = () => {  // Non usa nessun parametro della route perché controlla solo se l'utente è loggato
 // CanActivateFn è una funzione che determina se una rotta può essere attivata o meno.
 
+  /** INIETTA I SERVIZI NECESSARI */
   const authService = inject(AuthService);
   // AuthService è un servizio personalizzato che gestisce l'autenticazione dell'utente.
 
@@ -16,10 +17,13 @@ export const authGuard: CanActivateFn = () => {  // Non usa nessun parametro del
   // Il Router è un servizio di Angular che permette la navigazione tra le diverse pagine dell'applicazione.
 
 
+  /** VERIFICA SE L'UTENTE È LOGGATO */
   if (authService.isLoggedIn()) {  // Se l'utente è loggato, permette l'accesso.
     return true;     
   }
 
+
+  /** REINDIRIZZA L'UTENTE ALLA PAGINA DI LOGIN SE NON È LOGGATO */
   return router.createUrlTree(['/login']);  // Se l'utente non è loggato, viene reindirizzato alla pagina di login.
 
   // Il metodo createUrlTree reindirizza l'utente alla pagina di login se non è autenticato.

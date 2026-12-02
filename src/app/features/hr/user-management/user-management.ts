@@ -38,27 +38,28 @@ export class UserManagement {
 
     this.loadUsers()
 
-    // Sottoscrizione ai cambiamenti del controllo di ricerca per aggiornare il filtro degli utenti in tempo reale
+    /** Sottoscrizione ai cambiamenti del controllo di ricerca 
+     * per aggiornare il filtro degli utenti in tempo reale */
     this.searchControl.valueChanges.subscribe(value => {
       this.search.set(value ?? '');
     })
 
 
-    // EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA
+    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA */
     effect(() => {
 
-      // Aggiorna i dati della tabella in base al filtro di ricerca corrente
+      /** Aggiorna i dati della tabella in base al filtro di ricerca corrente */
       this.dataSource.data = this.filteredEmployees();
 
-      // Se non ci sono risultati filtrati, esci dall'effetto
+      /** Se non ci sono risultati filtrati, esci dall'effetto */
       if (!this.filteredEmployees() || this.filteredEmployees().length === 0) {
         return;
       }
 
-      // Forza l'aggiornamento della vista per riflettere i cambiamenti nei dati della tabella
+      /** Forza l'aggiornamento della vista per riflettere i cambiamenti nei dati della tabella */
       this.cdr.detectChanges();
 
-      // Se il sortingDataAccessor non è ancora stato impostato, impostalo ora
+      /** Se il sortingDataAccessor non è ancora stato impostato, impostalo ora */
       if (!this.dataSource.sortingDataAccessor) {
 
         this.dataSource.sortingDataAccessor = (item, property) => {
@@ -72,45 +73,46 @@ export class UserManagement {
 
       }
 
-      // Imposta il sorting della tabella se non è già stato impostato
+      /** Imposta il sorting della tabella se non è già stato impostato */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
       }
 
-      // Imposta il paginatore della tabella se non è già stato impostato
+      /** Imposta il paginatore della tabella se non è già stato impostato */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
-      // Applica il sorting iniziale della tabella se il sorting è già stato impostato
+      /** Applica il sorting iniziale della tabella se il sorting è già stato impostato */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: "employeeCode", start: "asc", disableClear: false })
       }
 
     });
 
-  }
+  };
 
-  // REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)
+
+  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  // DATA SOURCE DELLA TABELLA
+  /** DATA SOURCE DELLA TABELLA */
   dataSource = new MatTableDataSource<User>();
 
 
-  // INIEZIONE DEI SERVIZI NECESSARI
+  /** INIEZIONE DEI SERVIZI NECESSARI */
   private readonly userService = inject(UserService);
   private readonly notification = inject(Notification);
   private cdr = inject(ChangeDetectorRef);
 
 
-  // SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI
+  /** SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI */
   users = signal<User[]>([]);
 
 
-  // SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO
+  /** SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO */
   usersResource = toSignal(
     this.userService.getUsers(),
     {
@@ -119,15 +121,15 @@ export class UserManagement {
   );
 
 
-  // CONTROLLO DI RICERCA
+  /** CONTROLLO DI RICERCA (CATTURA QUELLO CHE L'UTENTE DIGITA) */
   searchControl = new FormControl('');
 
 
-  // SEGNALE DI RICERCA
+  /** SEGNALE DI RICERCA (MEMORIZZA IL TERMINE DI RICERCA DIGITATO DALL'UTENTE) */
   search = signal('');
 
 
-  // COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA
+  /** COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA */
   filteredEmployees = computed(() => {
     const term = this.search().toLowerCase();
 
@@ -139,7 +141,7 @@ export class UserManagement {
   });
 
 
-  // METODO PER CARICARE GLI UTENTI DAL SERVIZIO
+  /** METODO PER CARICARE GLI UTENTI DAL SERVIZIO */
   loadUsers(): void {
 
     this.userService
@@ -153,7 +155,7 @@ export class UserManagement {
   }
 
 
-  // METODO PER ATTIVARE/DISATTIVARE GLI UTENTI
+  /** METODO PER ATTIVARE/DISATTIVARE GLI UTENTI */
   toggleUsers(user: User): void {
 
     const updateUser: User = {
@@ -176,7 +178,7 @@ export class UserManagement {
   }
 
 
-  // COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI */
   displayedColumns = [
     'employeeCode',
     'name',
@@ -185,8 +187,8 @@ export class UserManagement {
   ]
 
 
-  /// METODO PER IMPORTARE GLI UTENTI ATTIVI DA UN FILE EXCEL ///
-  // (VERSIONE CON forkJoin PER AGGIORNARE TUTTI GLI UTENTI INSIEME)
+  /** METODO PER IMPORTARE GLI UTENTI ATTIVI DA UN FILE EXCEL 
+  * (VERSIONE CON forkJoin PER AGGIORNARE TUTTI GLI UTENTI INSIEME) */
   importActiveUsers(event: Event): void {
 
     const file = (event.target as HTMLInputElement).files?.[0];
@@ -219,7 +221,7 @@ export class UserManagement {
         );
 
 
-        // CONVERSIONE: Trasforma i dati grezzi del foglio Excel in oggetti utente con proprietà specifiche
+        /** CONVERSIONE: Trasforma i dati grezzi del foglio Excel in oggetti utente con proprietà specifiche */
         const importedUsers = rawData.map(
           (row: any) => ({
 
@@ -230,7 +232,7 @@ export class UserManagement {
         );
 
 
-        // VALIDAZIONE: Controlla che tutti gli utenti importati abbiano codice dipendente e nome completo validi
+        /** VALIDAZIONE: Controlla che tutti gli utenti importati abbiano codice dipendente e nome completo validi */
         const hasInvalidRows = importedUsers.some(
           user =>
             !user.employeeCode ||
@@ -243,7 +245,7 @@ export class UserManagement {
         }
 
 
-        // VALIDAZIONE: Controlla che tutti gli utenti importati esistano già nel sistema
+        /** VALIDAZIONE: Controlla che tutti gli utenti importati esistano già nel sistema */
         const unknownEmployees = importedUsers.filter(
           imported => !this.users().some(
             existing => existing.employeeCode === imported.employeeCode &&
@@ -257,7 +259,7 @@ export class UserManagement {
         }
 
 
-        // MERGE: Aggiorna lo stato degli utenti esistenti con i dati importati
+        /** MERGE: Aggiorna lo stato degli utenti esistenti con i dati importati */
         const usersToUpdate = this.users()
           .map(existingUser => {
 
@@ -280,9 +282,10 @@ export class UserManagement {
           .filter(Boolean) as User[];
 
 
-        // CHIAMATE HTTP: Invia richieste di aggiornamento per gli utenti modificati
-        // PREPARAZIONE (updatedRequests): Crea un array di richieste HTTP per aggiornare gli utenti modificati
-        // updatedRequests conterrà le chiamate HTTP per aggiornare ciascun utente modificato
+        /** CHIAMATE HTTP: Invia richieste di aggiornamento per gli utenti modificati
+         * PREPARAZIONE (updatedRequests): Crea un array di richieste HTTP per aggiornare gli utenti modificati
+         * updatedRequests conterrà le chiamate HTTP per aggiornare ciascun utente modificato
+         */
         const updatedRequests = usersToUpdate.map(
           user =>
             this.userService.updateUser(
@@ -299,8 +302,9 @@ export class UserManagement {
         }
 
 
-        // ESECUZIONE: Invia tutte le richieste di aggiornamento in parallelo e gestisce il risultato
-        // forkJoin: Combina tutte le richieste HTTP in un'unica osservabile che emette quando tutte le richieste sono completate
+        /** ESECUZIONE: Invia tutte le richieste di aggiornamento in parallelo e gestisce il risultato
+         * forkJoin: Combina tutte le richieste HTTP in un'unica osservabile che emette quando tutte le richieste sono completate
+         */
         forkJoin(updatedRequests)
           .subscribe({
             next: () => {

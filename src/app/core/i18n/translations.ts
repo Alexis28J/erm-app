@@ -1,8 +1,8 @@
 export const translations = {
 
-    /////////////////////// ITALIANO //////////////////////////
+    /** ITALIANO */
     it: {
-        // HOME
+        /** HOME */
         home: {
             navbar: { personalArea: 'Area personale' },
             dashboard: {
@@ -14,14 +14,14 @@ export const translations = {
                 login: 'Accedi'
             }
         },
-        // LOGIN
+        /** LOGIN */
         login: {
             title: 'Accedi a',
             login: 'Accedi',
             back: 'Torna alla Home',
             resetPassword: 'Nuova password'
         },
-        // EMPLOYEE
+        /** EMPLOYEE */
         employee: {
             navbar: { exit: 'Esci' },
             menu: {
@@ -39,7 +39,7 @@ export const translations = {
                 myRequests: 'Le mie richieste'
             }
         },
-        // HR
+        /** HR */
         hr: {
             navbar: { exit: 'Esci' },
             menu: {
@@ -60,9 +60,9 @@ export const translations = {
         }
     },
 
-    //////////////////////// INGLESE /////////////////////////////
+    /** INGLESE */
     en: {
-        // HOME
+        /** HOME */
         home: {
             navbar: { personalArea: 'Personal Area' },
             dashboard: {
@@ -74,14 +74,14 @@ export const translations = {
                 login: 'Login'
             }
         },
-        // LOGIN
+        /** LOGIN */
         login: {
             title: 'Login to',
             login: 'Login',
             back: 'Back to Home',
             resetPassword: 'Reset Password'
         },
-        // EMPLOYEE
+        /** EMPLOYEE */
         employee: {
             navbar: { exit: 'Exit' },
             menu: {
@@ -99,7 +99,7 @@ export const translations = {
                 myRequests: 'My Requests'
             }
         },
-        // HR
+        /** HR */
         hr: {
             navbar: { exit: 'Exit' },
             menu: {

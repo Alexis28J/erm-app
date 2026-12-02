@@ -27,8 +27,10 @@ import { RefundRequest } from '../../core/interfaces/refund-request';
 })
 export class RequestDetailsCard {
 
+  /** INPUT PER IL FORM DELLA RICHIESTA DI RIMBORSO */
   form = input.required<FormGroup>();
 
+  /** INPUT PER LA RICHIESTA DI RIMBORSO */
   request = input<RefundRequest | null>(null);
 
 }

@@ -14,6 +14,8 @@ export class TranslatePipe implements PipeTransform {
 
   private readonly languageService = inject(LanguageService);
 
+
+  /** METODO PER TRADURRE UNA CHIAVE IN BASE AL DIZIONARIO DELLA LINGUA CORRENTE */
   // Il metodo transform prende una chiave come input e restituisce la traduzione corrispondente dal dizionario della lingua corrente. Se la chiave non è presente nel dizionario, viene restituita la chiave stessa.
   transform(key: string): string {  
 
@@ -32,7 +34,7 @@ export class TranslatePipe implements PipeTransform {
 
     return value ?? key;  // Se il valore non esiste nel dizionario, restituisci la chiave stessa come fallback.
 
-  }
+  };
 
-}
+};
 ```

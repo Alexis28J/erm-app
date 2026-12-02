@@ -17,11 +17,11 @@ import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
 })
 export class EmployeeDashboard {
 
-  // INIEZIONI DELLE DIPENDENZE
+  /** INIEZIONI DELLE DIPENDENZE */
   private authService = inject(AuthService);
 
 
-  // UTENTE CORRENTE
+  /** UTENTE CORRENTE */
   currentUser: User | null = this.authService.getCurrentUser();
 
 }

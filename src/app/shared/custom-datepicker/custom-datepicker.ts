@@ -20,22 +20,22 @@ export class CustomDatepicker implements ControlValueAccessor {
 
   constructor(private elementRef: ElementRef) { }
 
-  // VALORE INTERNO DEL DATEPICKER
+  /** VARIABILE INTERNA PER MEMORIZZARE IL VALORE DEL DATEPICKER */
   value = '';
 
   /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  /// METODI DI CONTROL VALUE ACCESSOR CHE SERVONO PER INTEGRARE IL MIO DATEPICKER CON ANGULAR FORMS
+  /** METODI DI CONTROL VALUE ACCESSOR CHE SERVONO PER INTEGRARE IL MIO DATEPICKER CON ANGULAR FORMS */
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  // FUNZIONE CHIAMATA QUANDO IL VALORE DEL DATEPICKER CAMBIA
+  /** FUNZIONE CHIAMATA QUANDO IL VALORE DEL DATEPICKER CAMBIA */
   onChange = (_: string) => { };
 
 
-  // FUNZIONE CHIAMATA QUANDO IL DATEPICKER VIENE TOCCATO (INTERAGITO)
+  /** FUNZIONE CHIAMATA QUANDO IL DATEPICKER VIENE TOCCATO (INTERAGITO) */
   onTouched = () => { };
 
 
-  // METODO CHIAMATO DA ANGULAR PER AGGIORNARE IL VALORE DEL DATEPICKER
+  /** METODO CHIAMATO DA ANGULAR PER AGGIORNARE IL VALORE DEL DATEPICKER */
   writeValue(value: string): void {
 
     this.value = value;
@@ -51,22 +51,22 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI CAMBIO VALORE
+  /** METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI CAMBIO VALORE */
   registerOnChange(fn: any): void {
     this.onChange = fn;
   }
 
 
-  // METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI TOUCH DEL DATEPICKER
+  /** METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI TOUCH DEL DATEPICKER */
   registerOnTouched(fn: any): void {
     this.onTouched = fn;
   }
 
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  ///
+  /// /** FINE METODI DI CONTROL VALUE ACCESSOR */
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  // METODO PER SELEZIONARE UNA DATA
+  /** METODO PER SELEZIONARE UNA DATA */
   selectDate(date: Date, event: Event): void {
 
     this.today.setHours(0, 0, 0, 0);
@@ -91,7 +91,7 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // METODO PER OTTENERE LA DATA FORMATTATA
+  /** METODO PER OTTENERE LA DATA FORMATTATA */
   formattedDate(): string {
 
     if (!this.value) {
@@ -104,15 +104,15 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // PROPRIETÀ PER LO STATO DEL CALENDARIO
+  /** PROPRIETÀ PER LO STATO DEL CALENDARIO */
   isOpen: boolean = false;
 
 
-  // PROPRIETÀ PER TRACCIARE LO STATO DEL BORDO ATTIVO DEL DIV
+  /** PROPRIETÀ PER TRACCIARE LO STATO DEL BORDO ATTIVO DEL DIV */
   isClicked: boolean = false;
 
 
-  // METODO PER TOGGLE DEL CALENDARIO
+  /** METODO PER TOGGLE DEL CALENDARIO */
   toggleCalendar(event: Event): void {
 
     event.stopPropagation();
@@ -125,7 +125,7 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // LISTENER PER I CLICK SUL DOCUMENTO, PER CHIUDERE IL CALENDARIO SE SI CLICCA FUORI
+  /** LISTENER PER I CLICK SUL DOCUMENTO, PER CHIUDERE IL CALENDARIO SE SI CLICCA FUORI */
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
 
@@ -139,25 +139,25 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // METODO PER ATTIVARE IL BORDO DEL DIV QUANDO VI SI CLICCA DENTRO
+  /** METODO PER ATTIVARE IL BORDO DEL DIV QUANDO VI SI CLICCA DENTRO */
   activateBorder(event: Event): void {
     this.isClicked = true;
   }
 
 
-  // SIGNAL CHE RAPPRESENTA LA DATA VISUALIZZATA NEL CALENDARIO
+  /** SIGNAL CHE RAPPRESENTA LA DATA VISUALIZZATA NEL CALENDARIO */
   viewDate = signal(new Date());
 
 
-  // DATA CORRENTE 
+  /** DATA CORRENTE */
   today = new Date();
 
 
-  // ARRAY DEI NOMI DEI MESI
+  /** ARRAY DEI NOMI DEI MESI */
   months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 
-  // METODO PER ANDARE AL MESE PRECEDENTE
+  /** METODO PER ANDARE AL MESE PRECEDENTE */
   goToPreviousMonth(): void {
     const current = this.viewDate();
 
@@ -173,7 +173,7 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // METODO PER ANDARE AL MESE SUCCESSIVO
+  /** METODO PER ANDARE AL MESE SUCCESSIVO */
   goToNextMonth(): void {
 
     const current = this.viewDate();
@@ -199,23 +199,23 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // METODO PER VERIFICARE SE IL MESE SUCCESSIVO È DISABILITATO
+  /** METODO PER VERIFICARE SE IL MESE SUCCESSIVO È DISABILITATO */
   isNextMonthDisabled() {
     return (this.viewDate().getFullYear() === this.today.getFullYear()
       && this.viewDate().getMonth() === this.today.getMonth());
   }
 
 
-  // METODO PER OTTENERE IL NOME DEL MESE CORRENTE
+  /** METODO PER OTTENERE IL NOME DEL MESE CORRENTE */
   currentMonthName(): string {
     return this.months[this.viewDate().getMonth()];
   }
 
 
-  // CALCOLO DINAMICO DEI GIORNI DEL MESE CORRENTE
+  /** CALCOLO DINAMICO DEI GIORNI DEL MESE CORRENTE */
   daysInMonth = computed(() => {
 
-    // Numero totale di giorni nel mese corrente
+    /** Numero totale di giorni nel mese corrente */
     const totalDays = new Date(
       this.viewDate().getFullYear(),
       this.viewDate().getMonth() + 1,
@@ -223,7 +223,7 @@ export class CustomDatepicker implements ControlValueAccessor {
     ).getDate();
 
 
-    // L'indice del primo giorno del mese corrente (0 = domenica, 6 = sabato)
+    /** L'indice del primo giorno del mese corrente (0 = domenica, 6 = sabato) */
     let firstDayIndex = new Date(
       this.viewDate().getFullYear(),
       this.viewDate().getMonth(),
@@ -231,11 +231,11 @@ export class CustomDatepicker implements ControlValueAccessor {
     ).getDay();
 
 
-    // Adattamento dell'indice del primo giorno del mese corrente (0 = lunedì, 6 = domenica)
+    /** Adattamento dell'indice del primo giorno del mese corrente (0 = lunedì, 6 = domenica) */
     firstDayIndex = firstDayIndex === 0 ? 6 : firstDayIndex - 1;
 
 
-    // L'ultimo giorno del mese precedente
+    /** L'ultimo giorno del mese precedente */
     const previousMonthLastDay =
       new Date(
         this.viewDate().getFullYear(),
@@ -244,7 +244,7 @@ export class CustomDatepicker implements ControlValueAccessor {
       ).getDate();
 
 
-    // Giorni del mese precedente
+    /** Giorni del mese precedente */
     const previousMonthDays = Array.from(
       { length: firstDayIndex },
       (_, i) =>
@@ -256,7 +256,7 @@ export class CustomDatepicker implements ControlValueAccessor {
     );
 
 
-    // Giorni del mese corrente
+    /** Giorni del mese corrente */
     const currentMonthDays = Array.from(
       { length: totalDays },
       (_, i) => new Date(
@@ -267,15 +267,15 @@ export class CustomDatepicker implements ControlValueAccessor {
     );
 
 
-    // Somma dei giorni del mese precedente e del mese corrente
+    /** Somma dei giorni del mese precedente e del mese corrente */
     const allDays = [...previousMonthDays, ...currentMonthDays];
 
 
-    // Numero di celle disponibili nella griglia del calendario (6 righe x 7 colonne = 42 celle)
+    /** Numero di celle disponibili nella griglia del calendario (6 righe x 7 colonne = 42 celle) */
     const remainingCells = 42 - allDays.length;
 
 
-    // Giorni del mese successivo
+    /** Giorni del mese successivo */
     const nextMonthDays = Array.from(
       { length: remainingCells },
       (_, i) => new Date(
@@ -286,12 +286,12 @@ export class CustomDatepicker implements ControlValueAccessor {
     );
 
 
-    // Restituzione dell'array completo dei giorni 
+    /** Restituzione dell'array completo dei giorni */
     return [...previousMonthDays, ...currentMonthDays, ...nextMonthDays];
   });
 
 
-  // METODO PER VERIFICARE SE UN GIORNO È SELEZIONATO
+  /** METODO PER VERIFICARE SE UN GIORNO È SELEZIONATO */
   isDaySelected(date: Date): boolean {
     if (!this.value) {
       return false;
@@ -307,7 +307,7 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // METODO PER VERIFICARE SE UN GIORNO APPARTIENE AL MESE CORRENTE
+  /** METODO PER VERIFICARE SE UN GIORNO APPARTIENE AL MESE CORRENTE */
   isCurrentMonth(date: Date): boolean {
     return (
       date.getMonth() === this.viewDate().getMonth() &&
@@ -316,17 +316,17 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  // METODO PER VERIFICARE SE è DOMENICA
+  /** METODO PER VERIFICARE SE è DOMENICA */
   isSunday(date: Date): boolean {
     return date.getDay() === 0;
   }
 
 
-  // VARIABILE DI STATO PER SIMULARE IL TOUCHED DEL FORM CONTROL
+  /** VARIABILE DI STATO PER SIMULARE IL TOUCHED DEL FORM CONTROL */
   isTouched = false;
 
 
-  // METODO PER ATTIVARE LO STATO TOUCHED
+  /** METODO PER ATTIVARE LO STATO TOUCHED */
   setTouched() {
 
     if (!this.isTouched) {

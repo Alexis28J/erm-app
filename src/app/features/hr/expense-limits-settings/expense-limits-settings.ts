@@ -31,7 +31,8 @@ export class ExpenseLimitsSettings {
 
   constructor() {
 
-    // EFFECT CHE OSSERVA IL SIGNAL DELLA CONFIGURAZIONE HR E AGGIORNA I LIMITI DI SPESA DI CONSEGUENZA
+    /** EFFECT CHE OSSERVA IL SIGNAL DELLA CONFIGURAZIONE HR 
+     * E AGGIORNA I LIMITI DI SPESA DI CONSEGUENZA */
     effect(() => {
 
       const config = this.config();
@@ -54,27 +55,27 @@ export class ExpenseLimitsSettings {
   }
 
 
-  // INIETTAZIONE DEL FORM BUILDER
+  /** INIETTAZIONE DEL FORM BUILDER */
   private readonly fb = inject(FormBuilder);
 
 
-  // INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR
+  /** INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR */
   private readonly configService = inject(ConfigService);
 
 
-  // INIETTAZIONE DEL SERVIZIO DI NOTIFICHE
+  /** INIETTAZIONE DEL SERVIZIO DI NOTIFICHE */
   private readonly notification = inject(Notification);
 
 
-  // INIETTAZIONE DEL ROUTER
+  /** INIETTAZIONE DEL ROUTER */
   private readonly router = inject(Router);
 
 
-  // INIETTAZIONE DEL CHANGE DETECTOR REF
+  /** INIETTAZIONE DEL CHANGE DETECTOR REF */
   private readonly cdr = inject(ChangeDetectorRef);
 
 
-  // COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE */
   displayedColumns = [
     'category',
     'maxAmount',
@@ -82,23 +83,23 @@ export class ExpenseLimitsSettings {
   ]
 
 
-  // SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR
+  /** SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR */
   readonly config = this.configService.config;
 
 
-  // INIZIALIZZAZIONE DEL FORM REATTIVO
+  /** INIZIALIZZAZIONE DEL FORM REATTIVO */
   form = this.fb.group({
     expenseLimits: this.fb.array([])
   });
 
 
-  // GETTER PER L'ARRAY REATTIVO DEI LIMITI DI SPESE
+  /** GETTER PER L'ARRAY REATTIVO DEI LIMITI DI SPESE */
   get expenseLimits(): FormArray<any> {
     return this.form.controls.expenseLimits;
   }
 
 
-  // METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR
+  /** METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR */
   save(): void {
 
     const currentConfig = this.config();
@@ -128,7 +129,7 @@ export class ExpenseLimitsSettings {
   }
 
 
-  // METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL
+  /** METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL */
   importExpenseLimits(
     event: Event
   ): void {
@@ -148,7 +149,7 @@ export class ExpenseLimitsSettings {
     }
 
 
-    // LETTURA DEL FILE EXCEL
+    /** Lettura del file Excel */
     const reader = new FileReader();
 
     reader.onload = (e) => {
@@ -164,7 +165,7 @@ export class ExpenseLimitsSettings {
         const rawData = XLSX.utils.sheet_to_json(worksheet);
 
 
-        // CONVERSIONE DEI DATI RAW IN OGGETTI DI TIPO ExpenseLimit
+        /** Conversione dei dati raw in oggetti di tipo ExpenseLimit */
         const limits: ExpenseLimit[] =
           rawData.map((row: any) => {
 
@@ -183,7 +184,7 @@ export class ExpenseLimitsSettings {
           });
 
 
-        // VALIDAZIONE DEI LIMITI DI SPESE IMPORTATI
+        /** Validazione dei limiti di spese importati */
         const hasInvalidRows = limits.some(limit => !limit.name || isNaN(limit.maxAmount) ||
           limit.maxAmount < 0);
 
@@ -193,7 +194,7 @@ export class ExpenseLimitsSettings {
         }
 
 
-        // AGGIORNAMENTO CONFIG 
+        /** Aggiornamento config */
         const mergedLimits = config.expenseLimits.map(
 
           existingLimit => {
@@ -218,7 +219,7 @@ export class ExpenseLimitsSettings {
         );
 
 
-        // CREAZIONE CONFIG AGGIORNATA
+        /** Creazione config aggiornata */
         const updatedConfig: AppConfig = {
           ...config,
           expenseLimits: mergedLimits
@@ -246,10 +247,10 @@ export class ExpenseLimitsSettings {
     };
 
     reader.readAsArrayBuffer(file);
-  }
+  };
 
 
-  // METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA
+  /** METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA */
   private buildExpenseLimitForm(
     limits: ExpenseLimit[]
   ): FormArray {
@@ -263,7 +264,7 @@ export class ExpenseLimitsSettings {
         })
       )
     );
-  }
+  };
 
 }
 

@@ -12,16 +12,16 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class AttachmentList {
 
-  // Input per memorizzare la lista degli allegati da visualizzare
+  /** INPUT PER MEMORIZZARE LA LISTA DEGLI ALLEGATI DA VISUALIZZARE */
   attachments =
     input<ExpenseAttachment[]>([]);
 
 
-  // Input per gestire la lunghezza del taglio (0 significa nessun taglio)
+  /** INPUT PER GESTIRE LA LUNGHEZZA DEL TAGLIO (0 SIGNIFICA NESSUN TAGLIO) */
   truncateLength = input<number>(0);
 
 
-  // Metodo per aprire un allegato in una nuova finestra del browser (scheda separata)
+  /** METODO PER APRIRE UN ALLEGATO IN UNA NUOVA FINESTRA DEL BROWSER (SCHEDA SEPARATA) */
   openAttachment(attachment: ExpenseAttachment): void {
     window.open(attachment.fileContent, '_blank');
   }

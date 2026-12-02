@@ -13,13 +13,13 @@ import { ConfigService } from '../config-service';
 
 export class RequestFormFacade {
 
-    // INIEZIONE DELLE DIPENDENZE
+    /** INIEZIONE DELLE DIPENDENZE */
     private fb = inject(FormBuilder);
     private configService = inject(ConfigService);
     private attachmentService = inject(AttachmentService);
 
 
-    // Variabile che rappresenta il form reattivo per la richiesta di rimborso.
+    /** VARIABILE CHE RAPPRESENTA IL FORM REATTIVO PER LA RICHIESTA DI RIMBORSO */
     readonly requestForm = this.fb.group({
         referenceMonth: ['', Validators.required],
         noteEmployee: [''],
@@ -27,13 +27,13 @@ export class RequestFormFacade {
     });
 
 
-    // GETTER PER L'ARRAY DELLE SPESE DEL FORM
+    /** GETTER PER L'ARRAY DELLE SPESE DEL FORM */
     get expenses(): FormArray {
         return this.requestForm.controls.expenses;
     }
 
 
-    // METODO PRIVATO PER CREARE UN FORM GROUP PER UNA SINGOLA SPESA
+    /** METODO PRIVATO PER CREARE UN FORM GROUP PER UNA SINGOLA SPESA */
     private createExpenseForm(
         expense?: Partial<Expense>
     ) {
@@ -49,7 +49,7 @@ export class RequestFormFacade {
     }
 
 
-    // METODO PER AGGIUNGERE UNA NUOVA SPESA AL FORM
+    /** METODO PER AGGIUNGERE UNA NUOVA SPESA AL FORM */
     addExpense(): void {
         this.expenses.push(
             this.createExpenseForm()
@@ -57,13 +57,13 @@ export class RequestFormFacade {
     }
 
 
-    // METODO PER RIMUOVERE UNA SPESA DAL FORM
+    /** METODO PER RIMUOVERE UNA SPESA DAL FORM */
     removeExpense(index: number) {
         this.expenses.removeAt(index);
     }
 
 
-    // METODO PER POPOLARE LE SPESE NEL FORM
+    /** METODO PER POPOLARE LE SPESE NEL FORM */
     populateExpenses(
         expenses: Expense[]
     ): void {
@@ -80,7 +80,7 @@ export class RequestFormFacade {
     }
 
 
-    // SIGNAL PER TENERE TRACCIA DEI VALORI DELLE SPESE (IMPORTO RICHIESTO, CATEGORIA, ETC.)
+    /** SIGNAL PER TENERE TRACCIA DEI VALORI DELLE SPESE (IMPORTO RICHIESTO, CATEGORIA, ETC.) */
     readonly expensesValue = toSignal(
         this.expenses.valueChanges.pipe(
             startWith(this.expenses.getRawValue())
@@ -91,17 +91,17 @@ export class RequestFormFacade {
     );
 
 
-    // SIGNAL PER LA CONFIGURAZIONE DELL'APPLICAZIONE
+    /** SIGNAL PER LA CONFIGURAZIONE DELL'APPLICAZIONE */
     readonly config = this.configService.config;
 
 
-    // COMPUTED DELLE CATEGORIE DI SPESA 
+    /** COMPUTED DELLE CATEGORIE DI SPESA */
     readonly expenseCategories = computed(
         () => this.config()?.expenseLimits ?? []
     );
 
 
-    // COMPUTED PER OTTENERE I DATI DI PROGRESSO DELLE SPESE (CATEGORIA E IMPORTO RICHIESTO)
+    /** COMPUTED PER OTTENERE I DATI DI PROGRESSO DELLE SPESE (CATEGORIA E IMPORTO RICHIESTO) */
     readonly expenseProgressData = computed(
         () =>
             this.expensesValue().map(
@@ -113,7 +113,7 @@ export class RequestFormFacade {
     );
 
 
-    // COMPUTED PER OTTENERE L'IMPORTO TOTALE RICHIESTO PER LE SPESE
+    /** COMPUTED PER OTTENERE L'IMPORTO TOTALE RICHIESTO PER LE SPESE */
     readonly totalRequestedAmount = computed(
         () => {
             const expenses = this.expensesValue();
@@ -127,8 +127,9 @@ export class RequestFormFacade {
     );
 
 
-    // COMPUTED PER OTTENERE L'IMPORTO MASSIMO CONSENTITO PER LE SPESE 
-    // (SOMMA DEI MASSIMI PER CATEGORIA O TOTALE MASSIMO CONSENTITO)
+    /** COMPUTED PER OTTENERE L'IMPORTO MASSIMO CONSENTITO PER LE SPESE 
+     * (SOMMA DEI MASSIMI PER CATEGORIA O TOTALE MASSIMO CONSENTITO)
+     */
     readonly totalAllowedAmount = computed(
         () => {
             const expenses = this.expensesValue();
@@ -146,7 +147,7 @@ export class RequestFormFacade {
     );
 
 
-    // METODO PER VALIDARE IL FORM (CONTROLLA CHE TUTTI I CAMPI RICHIESTI SIANO COMPILATI E CHE CI SIA ALMENO UNA SPESA)
+    /** METODO PER VALIDARE IL FORM (CONTROLLA CHE TUTTI I CAMPI RICHIESTI SIANO COMPILATI E CHE CI SIA ALMENO UNA SPESA) */
     validateForm(): string | null {
 
         if (this.requestForm.invalid) {
@@ -163,7 +164,7 @@ export class RequestFormFacade {
     }
 
 
-    // METODO PER GESTIRE LA SELEZIONE DEI FILE ALLEGATI PER LE SPESE
+    /** METODO PER GESTIRE LA SELEZIONE DEI FILE ALLEGATI PER LE SPESE */
     async onFilesSelected(
         event: Event,
         expendeIndex: number
@@ -192,7 +193,7 @@ export class RequestFormFacade {
     }
 
 
-    // METODO PER RIMUOVERE UN FILE ALLEGATO (PER OGNI SINGOLA SPESA)
+    /** METODO PER RIMUOVERE UN FILE ALLEGATO (PER OGNI SINGOLA SPESA) */
     removeAttachment(
         expenseIndex: number,
         attachmentIndex: number

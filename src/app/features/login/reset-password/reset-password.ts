@@ -25,19 +25,19 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class ResetPassword {
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private readonly fb = inject(FormBuilder);
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
   private readonly notification = inject(Notification);
 
 
-  // STATI REATTIVI
+  /** STATI REATTIVI */
   readonly loading = signal(false);
   readonly errorMessage = signal('');
 
 
-  // FORM REATTIVO PER IL RESET DELLA PASSWORD
+  /** FORM REATTIVO PER IL RESET DELLA PASSWORD */
   readonly form = this.fb.nonNullable.group({
     email: [
       '',
@@ -62,7 +62,7 @@ export class ResetPassword {
   });
 
 
-  // METODO PER IL RESET DELLA PASSWORD
+  /** METODO PER IL RESET DELLA PASSWORD */
   onSubmit(): void {
 
     if (this.form.invalid) {
@@ -92,7 +92,7 @@ export class ResetPassword {
 
         next: user => {
 
-          // Controllo se l'utente esiste
+          /** Controllo se l'utente esiste */
           if (!user) {
             this.loading.set(false);
 
@@ -105,7 +105,7 @@ export class ResetPassword {
           }
 
 
-          // Controllo se l'utente è attivo
+          /** Controllo se l'utente è attivo */
           if (user.active === false) {
 
             this.loading.set(false);
@@ -118,7 +118,7 @@ export class ResetPassword {
           }
 
 
-          // Aggiorno la password dell'utente
+          /** Aggiorno la password dell'utente */
           this.userService
             .updateUser(
               user.id,
@@ -151,7 +151,7 @@ export class ResetPassword {
   }
 
 
-  // METODO PER MOSTRARE/NASCONDERE LA PASSWORD
+  /** METODO PER MOSTRARE/NASCONDERE LA PASSWORD */
   hidePassword = true;
 
   togglePasswordVisibility(): void {

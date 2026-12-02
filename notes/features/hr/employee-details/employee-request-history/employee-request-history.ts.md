@@ -5,25 +5,34 @@ export class EmployeeDetails {
 
   constructor() {
 
-    // EFFECT PER AGGIORNARE I DATI DELLA TABELLA QUANDO LE RICHIESTE CAMBIANO
+    /** AFTER NEXT RENDER PER IMPOSTARE IL FOCUS SULLA CARD PRINCIPALE CUSTOM */
+    afterNextRender(() => {
+      this.focusService.setCustomTarget(this.focusCard());
+    })
+
+
+    /** EFFECT PER AGGIORNARE I DATI DELLA TABELLA QUANDO LE RICHIESTE CAMBIANO */
     effect(() => {
 
-      const currentRequests = this.requestsResource();  // Ottiene le richieste correnti dal resource signal
+      // Ottiene le richieste correnti dal resource signal
+      const currentRequests = this.requestsResource();  
 
-
-      // Sia il metodo set che il metodo filter non possono essere usati direttamente sulle osservabili 
-      // requestsResource è un observable convertito in signal tramite toSignal 
-      // Il metodo set non può essere usato su requestsResource direttamente perché è un signal derivato da un observable, 
-      // abbiamo quindi bisogno di un signal separato (this.requests) che possa essere aggiornato direttamente per memorizzare le richieste filtrate.
+      // Sia il metodo set che il metodo filter non possono essere usati direttamente sulle osservabili.
+      // requestsResource è un observable convertito in signal tramite toSignal .
+      // Il metodo set non può essere usato su requestsResource direttamente perché è un signal derivato da un observable, abbiamo quindi bisogno di un signal separato (this.requests) che possa essere aggiornato direttamente per memorizzare le richieste filtrate.
       // requestsResource contiene tutte le richieste, mentre this.requests conterrà solo quelle filtrate.
-      this.requests.set(   // Esclude le richieste con stato "DRAFT"
+
+      // Esclude le richieste con stato "DRAFT"
+      this.requests.set(   
         currentRequests.filter(  // Il metodo set aggiorna il signal con le richieste filtrate
           r => r.status !== "DRAFT" 
         )
       );
 
+
       // Aggiorna il dataSource della tabella con le richieste filtrate
       this.dataSource.data = this.requests();
+
 
       // Se non ci sono richieste filtrate, esce dall'effetto per evitare ulteriori operazioni
       if (!this.requests() || this.requests().length === 0) return;
@@ -31,6 +40,7 @@ export class EmployeeDetails {
 
       // Forza il rilevamento delle modifiche per aggiornare la vista con i nuovi dati della tabella
       this.cdr.detectChanges();
+
 
       // Imposta l'accessor per l'ordinamento dei dati nella tabella se non è già stato impostato
       // Il sortingDataAccessor definisce come i dati devono essere ordinati in base alle proprietà specificate.
@@ -63,75 +73,49 @@ export class EmployeeDetails {
       }
 
 
-      // Applica l'ordinamento iniziale della tabella se il componente di ordinamento è presente
-      // Se prima abbiamo impostato il componente di ordinamento, perché dobbiamo scrivere doppio codice? 
-      // Risposta: perché l'impostazione del componente di ordinamento non applica automaticamente l'ordinamento iniziale, quindi dobbiamo farlo manualmente.
+      // Applica l'ordinamento iniziale della tabella se il componente di ordinamento è presente.
+      // Se prima abbiamo impostato il componente di ordinamento, perché dobbiamo scrivere doppio codice? Perché l'impostazione del componente di ordinamento non applica automaticamente l'ordinamento iniziale, quindi dobbiamo farlo manualmente.
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: "creationDate", start: "desc", disableClear: false });
       }  // Il primo .sort indica il componente di ordinamento della tabella, mentre il secondo .sort applica l'ordinamento iniziale.
-
 
     });
 
   }
 
-  // CHANGE DETECTOR REF PER AGGIORNARE LA VISTA QUANDO NECESSARIO
+  /** CHANGE DETECTOR REF PER AGGIORNARE LA VISTA QUANDO NECESSARIO */
   private cdr = inject(ChangeDetectorRef);
 
 
-  // REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)
+  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  // DATASOURCE PER LA TABELLA DELLE RICHIESTE
+  /** DATASOURCE PER LA TABELLA DELLE RICHIESTE */
   dataSource = new MatTableDataSource<RefundRequest>(); // Fonte dei dati per la tabella delle richieste di rimborso
 
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
   private requestService = inject(RefundRequestService);
 
 
-  // SIGNAL PER L'ID DELL'IMPIEGATO
-  employeeId = toSignal(
-    this.route.paramMap.pipe(   // Ottieni i parametri della route corrente
-      map(params => params.get('id') ?? '') // Estrai l'ID dell'impiegato dai parametri della route. Lascia una stringa vuota se non è presente.
-    ),
-    {
-      initialValue: ''  // Valore iniziale per l'ID dell'impiegato
-    }
-  );
-
-
-  // SIGNAL PER I DETTAGLI DELL'IMPIEGATO
-  employee = toSignal(
-    this.route.paramMap.pipe(  // Ottieni i parametri della route corrente per caricare i dettagli dell'impiegato
-      switchMap(params =>
-        this.userService.getUserById(params.get('id')!) // Carica i dettagli dell'impiegato utilizzando l'ID estratto dai parametri della route
-      )
-    ),
-    {
-      initialValue: undefined  // Valore iniziale per i dettagli dell'impiegato. undefined e non una stringa vuota, perché i dettagli sono un oggetto.
-    }
-  );
-
-
-  //   Nel modello di Angular, i Signal si dividono in due categorie principali:
+  // Nel modello di Angular, i Signal si dividono in due categorie principali:
   // 1. Writable Signals (creati con signal()): rappresentano uno stato locale che puoi modificare direttamente usando .set(), .update(), o .asReadonly().
   // 2. Read-Only Signals (restituiti da computed() o toSignal()): rappresentano un valore che dipende da qualcos'altro. 
   // Non puoi forzarne il valore a mano, perché il loro compito è riflettere fedelmente la loro sorgente (in questo caso, il flusso del tuo Observable).
 
 
-  // SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (WRITABLE SIGNAL) (NON FILTRATE)
+  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (WRITABLE SIGNAL) (NON FILTRATE) */
   // A differenza di requestsResource, questo signal può essere modificato direttamente nel codice.
   // Ad esempio, è possibile aggiornare direttamente questo signal quando si aggiunge una nuova richiesta di rimborso.
   // Non è read-only, quindi può essere modificato direttamente.
   requests = signal<RefundRequest[]>([]);
 
 
-  // SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO  (READ-ONLY SIGNAL)
+  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (READ-ONLY SIGNAL) */
   // Questo signal è utilizzato per ottenere le richieste di rimborso dell'impiegato in modo reattivo
   // Ma è read-only cioè non può essere modificato direttamente tramite il codice, viene aggiornato solo quando i dati sottostanti cambiano
   // Ad esempio, quando vengono aggiornate le richieste di rimborso nel backend, questo signal rifletterà automaticamente tali cambiamenti.
@@ -154,6 +138,30 @@ export class EmployeeDetails {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 // TRASFERITO AL SOTTOCOMPONENTE "EMPLOYEE STATISTICS"
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  // // SIGNAL PER L'ID DELL'IMPIEGATO
+  // employeeId = toSignal(
+  //   this.route.paramMap.pipe(   // Ottieni i parametri della route corrente
+  //     map(params => params.get('id') ?? '') // Estrai l'ID dell'impiegato dai parametri della route. Lascia una stringa vuota se non è presente.
+  //   ),
+  //   {
+  //     initialValue: ''  // Valore iniziale per l'ID dell'impiegato
+  //   }
+  // );
+
+
+  // // SIGNAL PER I DETTAGLI DELL'IMPIEGATO
+  // employee = toSignal(
+  //   this.route.paramMap.pipe(  // Ottieni i parametri della route corrente per caricare i dettagli dell'impiegato
+  //     switchMap(params =>
+  //       this.userService.getUserById(params.get('id')!) // Carica i dettagli dell'impiegato utilizzando l'ID estratto dai parametri della route
+  //     )
+  //   ),
+  //   {
+  //     initialValue: undefined  // Valore iniziale per i dettagli dell'impiegato. undefined e non una stringa vuota, perché i dettagli sono un oggetto.
+  //   }
+  // );
+
 
   // // COMPUTED PER IL NUMERO TOTALE DI RICHIESTE
   // totalRequests = computed(
@@ -207,7 +215,7 @@ export class EmployeeDetails {
 // 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  // COLONNE DA VISUALIZZARE NELLA TABELLA DELLE RICHIESTE
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DELLE RICHIESTE */
   displayedColumns = [
     'referenceMonth',
     'creationDate',
@@ -215,7 +223,28 @@ export class EmployeeDetails {
     'requestedAmount',
     'approvedAmount',
     'actions'
-  ]
+  ];
+
+  
+  /** SEGNALE PER MEMORIZZARE GLI UTENTI */
+  users = toSignal(
+    this.userService.getUsers(),
+    {
+      initialValue: []
+    }
+  );
+
+
+  /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
+  exportRequests(): void {
+
+    this.excelExportService
+      .exportRequests(
+        this.requests(),
+        this.users()
+      );
+
+  };
 
 }
 ```

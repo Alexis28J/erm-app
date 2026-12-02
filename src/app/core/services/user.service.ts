@@ -18,7 +18,7 @@ export class UserService {
   constructor(private http: HttpClient) { }
 
 
-  // METODO PER OTTENERE TUTTI GLI UTENTI
+  /** METODO PER OTTENERE TUTTI GLI UTENTI */
   getUsers(): Observable<User[]> {
     return this.http.get<User[]>(this.apiUrl).pipe(
       map(users => users.filter(user => !user.systemConfig))
@@ -26,13 +26,13 @@ export class UserService {
   }
 
 
-  // METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL'ID
+  /** METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL'ID */
   getUserById(id: string): Observable<User> {
     return this.http.get<User>(`${this.apiUrl}/${id}`);
   }
 
 
-  // METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL'EMAIL
+  /** METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL'EMAIL */
   getUserByEmail(email: string): Observable<User | undefined> {
     return this.http
       .get<User[]>(`${this.apiUrl}?email=${email}`)
@@ -40,7 +40,7 @@ export class UserService {
   }
 
 
-  // METODO PER OTTENERE I DIPENDENTI (EMPLOYEES)
+  /** METODO PER OTTENERE I DIPENDENTI (EMPLOYEES) */
   getEmployees(): Observable<User[]> {
     return this.getUsers().pipe(
       map(users =>
@@ -50,7 +50,7 @@ export class UserService {
   }
 
 
-  // METODO PER AGGIORNARE UN UTENTE
+  /** METODO PER AGGIORNARE UN UTENTE */
   updateUser(id: string, user: User): Observable<User> {
     return this.http.put<User>(
       `${this.apiUrl}/${id}`,
@@ -59,7 +59,7 @@ export class UserService {
   }
 
 
-  // METODO PER OTTENERE I DETTAGLI DI UNA RICHIESTA CON I DATI DELL'UTENTE ASSOCIATO
+  /** METODO PER OTTENERE I DETTAGLI DI UNA RICHIESTA CON I DATI DELL'UTENTE ASSOCIATO */
   getRequestDetails(requestId: string): Observable<RequestWithUser> {
 
     return this.http.get<RefundRequest>(`${environment.apiUrl}/refundRequests/${requestId}`).pipe(

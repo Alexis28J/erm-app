@@ -22,7 +22,7 @@ export class ProgressBar {
 
   // Quindi uso dei signal con input.required():
 
-// SIGNALS PER GLI INPUT DELLA CATEGORIA E DELL'IMPORTO
+  /** SIGNALS PER GLI INPUT DELLA CATEGORIA E DELL'IMPORTO */
   category = input.required<string>(); 
   amount = input.required<number>(); 
 
@@ -45,7 +45,7 @@ export class ProgressBar {
   maxAmount = input.required<number>();
 
 
-  // COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL'IMPORTO MASSIMO DI UNA CATEGORIA DI SPESA
+  /** COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL'IMPORTO MASSIMO DI UNA CATEGORIA DI SPESA */
   readonly percentage = computed(() => {
     const max = this.maxAmount();
     const amount = Number(this.amount() || 0);
@@ -68,7 +68,7 @@ export class ProgressBar {
   // Ma viene comunque mantenuto il controllo su max all'interno della funzione per sicurezza.
   
 
-  // COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE
+  /** COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE */
   readonly progressClass = computed(() => {
     const percent = this.percentage();
 

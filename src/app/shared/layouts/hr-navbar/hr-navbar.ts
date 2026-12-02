@@ -25,7 +25,7 @@ import { TranslatePipe } from '../../pipes/translate-pipe';
 })
 export class HrNavbar {
 
-  // INIEZIONI DI DIPENDENZE
+  /** INIEZIONI DI DIPENDENZE */
   private authService = inject(AuthService);
   private router = inject(Router);
   private notificationService = inject(Notification);
@@ -33,13 +33,14 @@ export class HrNavbar {
   protected languageService = inject(LanguageService);
 
 
-  // VARIABILE CHE CONTIENE L'UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) 
+  /** VARIABILE CHE CONTIENE L'UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) */
   currentUser: User | null = this.authService.getCurrentUser();
 
 
-  // METODO PER EFFETTUARE IL LOGOUT DELL'UTENTE CORRENTE
+  /** METODO PER EFFETTUARE IL LOGOUT DELL'UTENTE CORRENTE */
   logout(): void {
 
+    /** Apertura del dialogo di conferma per il logout */
     const dialogRef = this.dialog.open(ConfirmAction, {
       autoFocus: false,
       data: {
@@ -49,8 +50,13 @@ export class HrNavbar {
       width: '400px'
     });
 
+
+    /** Gestione del risultato del dialogo di conferma */
     dialogRef.afterClosed().subscribe(result => {
 
+
+      /** Se l'utente conferma il logout, eseguo il logout 
+       * e mostro una notifica */
       if (result === true) {
         this.authService.logout();
         this.router.navigate(['/login']);
@@ -59,14 +65,15 @@ export class HrNavbar {
 
     });
 
-  }
-}
+  };
+
+};
 
 
 /////////////////////////////////////////////////////////////////////
 
 // COMMENTI:
-// QUESTO COMPONENTE DEFINISCE LA NAVBAR PER LE PAGINE DELL'HR, 
+// QUESTO COMPONENTE DEFINISCE LA NAVBAR PER LE PAGINE DELL'HR,
 // INCLUDENDO LE FUNZIONALITÀ DI LOGOUT E NOTIFICHE.
 
 /////////////////////////////////////////////////////////////////////

@@ -36,7 +36,7 @@ import { A11yModule } from '@angular/cdk/a11y';
 })
 export class ExpenseList {
 
-  // COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FOCUS SULLA CARD
+  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FOCUS SULLA CARD */
   constructor() {
 
     afterNextRender(() => {
@@ -46,15 +46,15 @@ export class ExpenseList {
   }
 
 
-  // RIFERIMENTO ALLA FOCUS CARD (ELEMENTO DEL DOM)
+  /** RIFERIMENTO ALLA FOCUS CARD (ELEMENTO DEL DOM) */
   private focusCard = viewChild.required<ElementRef<HTMLElement>>('focusCard');
 
 
-  // INIEZIONE SERVIZIO FOCUS
+  /** INIEZIONE SERVIZIO FOCUS */
   private focusService = inject(FocusService);
 
 
-  // INPUTS
+  /** INPUTS */
   request = input.required<RefundRequest>();
 
   reviewMode = input(false);
@@ -64,14 +64,14 @@ export class ExpenseList {
   expenseLimits = input.required<ExpenseLimit[]>();
 
 
-  // OUTPUTS
+  /** OUTPUTS */
   approvedAmountChanged = output<{
     expenseId: string;
     value: number;
   }>();
 
 
-  // METODO DI SUPPORTO SOLO UI
+  /** METODO DI SUPPORTO SOLO UI */
   getMaxAmount(categoryName: string): number {
 
     return this.expenseLimits()

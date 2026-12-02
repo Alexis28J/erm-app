@@ -36,21 +36,21 @@ export class RequestList {
 
   constructor() {
 
-    // UNICO EFFETTO PER GESTIRE DATI E COLLEGAMENTI
+    /** EFFECT PER AGGIORNARE I DATI DELLA TABELLA E CONFIGURARE SORT E PAGINATOR */
     effect(() => {
 
       const currentRequests = this.requests();
 
-      // 1. Aggiorno i dati 
+      /** 1. Aggiorno i dati */
       this.dataSource.data = currentRequests;
 
-      // 2. Se non ci sono i dati ci fermiamo
+      /** 2. Se non ci sono i dati ci fermiamo */
       if (!currentRequests || currentRequests.length === 0) return;
 
-      // 3. Forzo Angular a renderizzare il DOM della tabella 
+      /** 3. Forzo Angular a renderizzare il DOM della tabella */
       this.cdr.detectChanges();
 
-      // 4. Configura il sortingDataAccessor se non è già stato fatto
+      /** 4. Configura il sortingDataAccessor se non è già stato fatto */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor = (item, property) => {
           switch (property) {
@@ -63,39 +63,41 @@ export class RequestList {
         };
       }
 
-      // 5. Collego Sort e Paginator se presenti nel DOM (cioè se i componenti sono stati renderizzati)
+      /** 5. Collego Sort e Paginator se presenti nel DOM 
+       * (cioè se i componenti sono stati renderizzati) */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
 
-        // Imposta l'ordinamento iniziale sul componente visivo
+        /** Imposta l'ordinamento iniziale sul componente visivo */
         this.sortComponent.active = 'creationDate';
         this.sortComponent.direction = 'desc';
       }
 
+      /** 6. Collego il Paginator se presente nel DOM */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
-      // 6. Forza l'ordinamento iniziale sui dati effettivi
+      /** 7. Forza l'ordinamento iniziale sui dati effettivi */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: 'creationDate', start: 'desc', disableClear: false });
       }
 
     });
 
-  }
+  };
 
 
-  // RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE DELLA TABELLA 
+  /** RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE DELLA TABELLA */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  // FONTE DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO
+  /** FONTE DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO */
   dataSource = new MatTableDataSource<RefundRequest>()
 
 
-  // INIEZIONE DEI SERVIZI
+  /** INIEZIONE DEI SERVIZI */
   private authService = inject(AuthService);
   private refundRequestService = inject(RefundRequestService);
   private router = inject(Router);
@@ -105,11 +107,12 @@ export class RequestList {
   private excelExportService = inject(ExcelExportService);
   private userService = inject(UserService);
 
-  // UTENTE CORRENTE E RICHIESTE DI RIMBORSO
+
+  /** VARIABILE CHE RAPPRESENTA L'UTENTE CORRENTE */
   currentUser: User = this.authService.getCurrentUser()!;
 
 
-  // RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE
+  /** RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE */
   requests = toSignal(
     this.refundRequestService
       .getRequestsByUserId(this.currentUser.id),
@@ -119,7 +122,7 @@ export class RequestList {
   )
 
 
-  // METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO
+  /** METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO */
   viewDetails(requestId: string): void {
     this.router.navigate([
       '/employee/request-details',
@@ -129,7 +132,7 @@ export class RequestList {
   }
 
 
-  // METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO (BOZZA)
+  /** METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO (BOZZA) */
   deleteRequest(requestId: string): void {
 
     const dialogRef = this.dialog.open(
@@ -172,7 +175,7 @@ export class RequestList {
   }
 
 
-  // METODO PER CARICARE LE RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE
+  /** METODO PER CARICARE LE RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE */
   loadRequests(): void {
 
     const currentUser =
@@ -195,7 +198,7 @@ export class RequestList {
   }
 
 
-  // COLONNE DELLA TABELLA
+  /** COLONNE DELLA TABELLA */
   displayedColumns: string[] = [
     'referenceMonth',
     'creationDate',
@@ -206,7 +209,7 @@ export class RequestList {
   ];
 
 
-  // SEGNALE PER MEMORIZZARE GLI UTENTI (PER L'EXPORT DELLE RICHIESTE IN EXCEL)
+  /** SEGNALE PER MEMORIZZARE GLI UTENTI (PER L'EXPORT DELLE RICHIESTE IN EXCEL) */
   users = toSignal(
     this.userService.getUsers(),
     {
@@ -214,18 +217,18 @@ export class RequestList {
     }
   )
 
-  
-  // METODO PER ESPORTARE LE RICHIESTE IN EXCEL
+
+  /** METODO PER ESPORTARE LE RICHIESTE IN EXCEL */
   exportRequests(): void {
 
     this.excelExportService.exportRequests(
       this.requests(),
-      this.users()  
+      this.users()
     );
 
-  }
+  };
 
-}
+};
 
 
 

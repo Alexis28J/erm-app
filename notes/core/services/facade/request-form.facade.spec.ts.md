@@ -17,6 +17,7 @@ import { Expense } from '../../interfaces/expense';
 
 describe('RequestFormFacade', () => {
 
+  /** FACADE DA TESTARE */
   // let service: RequestFormFacade;  // cambio il nome della variabile da service a facade per maggiore chiarezza nel test
   let facade: RequestFormFacade;
 
@@ -25,32 +26,52 @@ describe('RequestFormFacade', () => {
   // In questo modo posso testare il facade senza dipendere dalle implementazioni reali dei servizi
 
 
-  // Mock for ActivatedRoute
-  // Questo mock simula il comportamento di ActivatedRoute per i test del facade
-  const activatedRouteMock = {
-    snapshot: {  // Simula lo snapshot di ActivatedRoute
-      data: {  // Simula i dati presenti nello snapshot di ActivatedRoute
-        config: {  // Simula la configurazione presente nei dati di ActivatedRoute
-          expenseLimits: [  // Simula i limiti di spesa presenti nella configurazione
+  // COMMENTATO per evitare l'uso di ActivatedRoute nel test
+  // // Mock for ActivatedRoute
+  // // Questo mock simula il comportamento di ActivatedRoute per i test del facade
+  // const activatedRouteMock = {
+  //   snapshot: {  // Simula lo snapshot di ActivatedRoute
+  //     data: {  // Simula i dati presenti nello snapshot di ActivatedRoute
+  //       config: {  // Simula la configurazione presente nei dati di ActivatedRoute
+  //         expenseLimits: [  // Simula i limiti di spesa presenti nella configurazione
 
-            // Ho creato una configurazione finta per testare il metodo totalAllowedAmount 
-            {              
-              name: 'MEAL',    
-              maxAmount: 30
-            },
-            {
-              name: 'TRAIN',
-              maxAmount: 50
-            }
+  //           // Ho creato una configurazione finta per testare il metodo totalAllowedAmount 
+  //           {              
+  //             name: 'MEAL',    
+  //             maxAmount: 30
+  //           },
+  //           {
+  //             name: 'TRAIN',
+  //             maxAmount: 50
+  //           }
 
-          ]  
+  //         ]  
+  //       }
+  //     }
+  //   }
+  // };
+
+
+  /** MOCK PER IL CONFIG SERVICE */
+  const configServiceMock = {
+    config: signal({
+      expenseLimits: [
+        {
+          /** Limite massimo per i pasti */
+          name: ExpenseCategoryName.MEAL, 
+          maxAmount: 30
+        },
+        {
+          /** Limite massimo per i treni */
+          name: ExpenseCategoryName.TRAIN, 
+          maxAmount: 50
         }
-      }
-    }
+      ]
+    })
   };
 
 
-  // Mock for AttachmentService
+  /** MOCK PER L'ATTACHMENT SERVICE */
   const attachmentServiceMock = {
     fileToAttachment: vi.fn()  // Simula il metodo fileToAttachment di AttachmentService
   };
@@ -61,15 +82,20 @@ describe('RequestFormFacade', () => {
   // Il suo nome deriva dal fatto che viene eseguito prima di ogni test definito con it()
   beforeEach(() => {
     TestBed.configureTestingModule({  // TestBed è un modulo di test fornito da Angular per configurare e creare l'ambiente di test
+
       providers: [  // Qui vengono forniti i servizi necessari per il test del facade, inclusi i mock
+
         RequestFormFacade,  // Indica che RequestFormFacade deve essere fornito come servizio nel modulo di test
-        { provide: ActivatedRoute, useValue: activatedRouteMock }, // Utilizza il mock di ActivatedRoute invece dell'implementazione reale
+
+        // { provide: ActivatedRoute, useValue: activatedRouteMock }, // Utilizza il mock di ActivatedRoute invece dell'implementazione reale
+        { provide: ConfigService, useValue: configServiceMock },
         { provide: AttachmentService, useValue: attachmentServiceMock } // Utilizza il mock di AttachmentService invece dell'implementazione reale
         
         // provide indica che stiamo fornendo un servizio specifico nel modulo di test
         // useValue permette di specificare il valore da utilizzare al posto dell'implementazione reale
       ]
     });
+
     facade = TestBed.inject(RequestFormFacade);  // Inietta il facade dal modulo di test configurato
   });
 

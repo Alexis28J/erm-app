@@ -17,7 +17,7 @@ import { TranslatePipe } from '../../pipes/translate-pipe';
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatTooltipModule,
-    MatIconModule, MatCardModule, MatMenuModule, 
+    MatIconModule, MatCardModule, MatMenuModule,
     RouterLink, TranslatePipe],
   selector: 'app-employee-navbar',
   styleUrls: ['./employee-navbar.scss'],
@@ -25,7 +25,7 @@ import { TranslatePipe } from '../../pipes/translate-pipe';
 })
 export class EmployeeNavbar {
 
-  // INIEZIONI DELLE DIPENDENZE
+  /** INIEZIONI DELLE DIPENDENZE */
   private authService = inject(AuthService);
   private router = inject(Router);
   private dialog = inject(MatDialog);
@@ -33,13 +33,14 @@ export class EmployeeNavbar {
   protected languageService = inject(LanguageService);
 
 
-  // UTENTE CORRENTE: VARIABILE CHE CONTIENE LE INFORMAZIONI DELL'UTENTE LOGGATO
+  /** UTENTE CORRENTE: VARIABILE CHE CONTIENE LE INFORMAZIONI DELL'UTENTE LOGGATO */
   currentUser: User | null = this.authService.getCurrentUser();
 
 
-  // LOGOUT DELL'UTENTE
+  /** LOGOUT DELL'UTENTE */
   logout(): void {
 
+    /** Chiamata al dialogo di conferma per il logout */
     const dialogRef = this.dialog.open(ConfirmAction, {
       autoFocus: false,
       data: {
@@ -49,8 +50,13 @@ export class EmployeeNavbar {
       width: '400px'
     });
 
+
+    /** Gestione del risultato del dialogo di conferma */
     dialogRef.afterClosed().subscribe(result => {
 
+
+      /** Se l'utente conferma il logout, eseguo il logout 
+       * e mostro una notifica */
       if (result === true) {
         this.authService.logout();
         this.router.navigate(['/login']);
@@ -59,9 +65,9 @@ export class EmployeeNavbar {
 
     });
 
-  }
+  };
 
-}
+};
 
 
 ///////////////////////////////////////////////////////////////////////////

@@ -1,17 +1,17 @@
 import test, { expect, Page } from "@playwright/test";
 
 
-// FUNZIONE PER APRIRE LA PRIMA RICHIESTA IN BOZZA (DRAFT) NELLA LISTA DELLE RICHIESTE
-// SCORRE LE PAGINE FINO A TROVARE UNA RICHIESTA IN BOZZA E LA APRE PER LA MODIFICA
+/** FUNZIONE PER APRIRE LA PRIMA RICHIESTA IN BOZZA (DRAFT) NELLA LISTA DELLE RICHIESTE 
+ *  SCORRE LE PAGINE FINO A TROVARE UNA RICHIESTA IN BOZZA E LA APRE PER LA MODIFICA */
 async function openFirstDraft(page: Page) {
 
-    // Itera sulle righe della tabella finché non trova una richiesta in bozza
+    /** Itera sulle righe della tabella finché non trova una richiesta in bozza */
     while (true) {
         const draftRow = page.locator('tr').filter({
             hasText: 'Draft'
         });
 
-        // Se trova almeno una riga in bozza, la apre per la modifica
+        /** Se trova almeno una riga in bozza, la apre per la modifica */
         if (await draftRow.count() > 0) {
             await draftRow.first()
                 .getByRole('button', {
@@ -26,34 +26,37 @@ async function openFirstDraft(page: Page) {
             return;
         }
 
-        // Se non trova righe in bozza, controlla se c'è una pagina successiva da cliccare
+        /** Se non trova righe in bozza, controlla se c'è una pagina successiva da cliccare */
         const nextButton = page.getByRole('button', {
             name: 'Next page'
         });
 
 
-        // Controlla se il pulsante "Next page" è disabilitato, 
+        /** Controlla se il pulsante "Next page" è disabilitato, */
         const disabled =
             (await nextButton.getAttribute('disabled')) !== null;
 
-        // Se è disabilitato, significa che non ci sono altre pagine da controllare
+        /** Se è disabilitato, significa che non ci sono altre pagine da controllare */
         if (disabled) {
             throw new Error('No DRAFT request found');
         }
 
-        // In caso contrario, clicca sul pulsante "Next page" per controllare la pagina successiva
+        /** In caso contrario, clicca sul pulsante "Next page" per controllare la pagina successiva */
         await nextButton.click();
     }
 }
 
 
+/** DESCRIZIONE DEL TEST: L'EMPLOYEE PUÒ MODIFICARE E INVIARE UNA RICHIESTA IN BOZZA */
 test.describe('Edit Request Flow', () => {
 
     test('employee can edit and submit a draft request', async ({ page }) => {
 
+        /** Timeout di 2 minuti */
         test.setTimeout(120000);
 
-        // Login
+        
+        /** Login */
         await page.goto('/');
 
         await page.getByRole('button', { name: 'Login' }).click();
@@ -65,29 +68,29 @@ test.describe('Edit Request Flow', () => {
         await page.getByRole('button', { name: 'Login' }).click();
 
 
-        // Le mie richieste
+        /** Le mie richieste */
         await page.getByRole('button', { name: 'My Requests' }).click();
 
 
-        // Apri la prima richiesta in bozza (DRAFT) per la modifica
+        /** Apri la prima richiesta in bozza (DRAFT) per la modifica */
         await openFirstDraft(page);
 
 
-        // Mese di riferimento
+        /** Mese di riferimento */
         await page.getByRole('textbox', { name: 'Reference Month' }).fill('2026-09');
 
 
-        // Note del dipendente
+        /** Note del dipendente */
         await page.getByRole('textbox', { name: 'Employee Notes' }).fill('Employee notes for the request');
 
 
-        // Rimuove 2 spese partendo dall'ultima
+        /** Rimuove 2 spese partendo dall'ultima */
         for (let i = 2; i >= 1; i--) {
             await page.getByRole('button', { name: 'Remove this expense' }).nth(i).click();
         }
 
 
-        // Data della spesa
+        /** Data della spesa */
         await page.getByLabel('Select the date of the expense (Required)').click();
 
         for (let i = 0; i < 3; i++) {
@@ -97,23 +100,23 @@ test.describe('Edit Request Flow', () => {
         await page.getByRole('button', { name: '23' }).click();
 
 
-        // Descrizione della spesa
+        /** Descrizione della spesa */
         await page.getByRole('textbox', { name: 'Description' }).fill('Expense description');
 
 
-        // Upload file
+        /** Upload file */
         await page.locator('input[type="file"]').setInputFiles('tests/fixtures/test.pdf')
 
 
-        // Verify file uploaded
+        /** Verify file uploaded */
         await expect(page.getByText('test.pdf')).toBeVisible();
 
 
-        // Click sul file caricato per eventuali azioni aggiuntive
+        /** Click sul file caricato per eventuali azioni aggiuntive */
         await page.getByRole('button', { name: 'test.pdf' }).click();
 
 
-        // Submit la richiesta
+        /** Submit la richiesta */
         await page.getByRole('button', { name: 'Submit the request' }).click();
 
 

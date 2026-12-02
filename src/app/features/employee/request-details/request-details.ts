@@ -28,14 +28,15 @@ import { FocusService } from '../../../shared/focus-service/focus.service';
 })
 export class RequestDetails {
 
-  // COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L'EFFECT PER IL FOCUS DELLA CARD
+  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L'EFFECT PER IL FOCUS DELLA CARD */
   constructor() {
 
-    // 2. L'effect monitora costantemente il Signal 'focusCard'
+    /** 2. L'effect monitora costantemente il Signal 'focusCard' */
     effect(() => {
       const card = this.focusCard();
 
-      // 3. Non appena la card appare nel DOM (diventa diversa da undefined), agisce di conseguenza
+      /** 3. Non appena la card appare nel DOM (diventa diversa da undefined), 
+       * agisce di conseguenza */
       if (card) {
         this.focusService.setCustomTarget(card);
       }
@@ -43,30 +44,34 @@ export class RequestDetails {
 
   }
 
-  // INIEZIONE DEI SERVIZI E RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO
+  /** INIEZIONE DEI SERVIZI E RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO */
   private route = inject(ActivatedRoute);
   private refundRequestService = inject(RefundRequestService);
   private focusService = inject(FocusService);
 
-  // 1. Rimuovo .required() -> Ora restituisce ElementRef o undefined
+
+  /** SIGNAL PER IL FOCUS DELLA CARD */
+  // 1. Rimuovo .required() -> Ora restituisce ElementRef o undefined 
   private focusCard = viewChild<ElementRef<HTMLElement>>('focusCard');
 
 
+  /** SIGNAL PER LA CONFIGURAZIONE DELL'APP */
   config = signal<AppConfig>(
     this.route.snapshot.data['config']
   )
 
 
+  /** SIGNAL PER LE CATEGORIE DI SPESE */
   expenseCategories = computed(() =>
     this.config().expenseLimits
   )
 
 
-  // RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO
+  /** RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO */
   private requestId = this.route.snapshot.paramMap.get('id');
 
 
-  // CONVERSIONE DELL'OBSERVABLE IN SIGNAL
+  /** CONVERSIONE DELL'OBSERVABLE IN SIGNAL */
   request = toSignal<RefundRequest | null>(
     this.refundRequestService
       .getRequestById(this.requestId!),
@@ -76,13 +81,14 @@ export class RequestDetails {
   );
 
 
+  /** METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA */
   getMaxAmount(categoryName: string): number {
     return this.expenseCategories()
       .find(c => c.name === categoryName)?.maxAmount ?? 0;
   }
 
 
-  // CALCOLO DELL'IMPORTO CONSENTITO TOTALE
+  /** CALCOLO DELL'IMPORTO CONSENTITO TOTALE */
   readonly totalAllowedAmount = computed(() => {
 
     const request = this.request();
@@ -107,7 +113,7 @@ export class RequestDetails {
   });
 
 
-  // CALCOLO DELL'IMPORTO RICHIESTO TOTALE
+  /** CALCOLO DELL'IMPORTO RICHIESTO TOTALE */
   readonly totalRequestedAmount = computed(() => {
 
     const request = this.request();

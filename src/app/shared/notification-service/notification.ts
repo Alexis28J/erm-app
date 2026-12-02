@@ -6,7 +6,7 @@ export class Notification {
 
     private snackBar = inject(MatSnackBar);
 
-    // METODO PER MOSTRARE UNA NOTIFICA DI SUCCESSO
+    /** METODO PER MOSTRARE UNA NOTIFICA DI SUCCESSO */
     success(message: string): void {
 
         this.snackBar.open(
@@ -21,7 +21,7 @@ export class Notification {
     }
 
 
-    // METODO PER MOSTRARE UNA NOTIFICA DI ERRORE
+    /** METODO PER MOSTRARE UNA NOTIFICA DI ERRORE */
     error(message: string): void {
 
         this.snackBar.open(

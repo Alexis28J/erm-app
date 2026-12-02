@@ -3,12 +3,12 @@
 ```TYPESCRIPT
 export class EmployeeDetails {
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
 
 
-  // SIGNAL PER L'ID DELL'IMPIEGATO
+  /** SIGNAL PER L'ID DELL'IMPIEGATO */
   employeeId = toSignal(
     this.route.paramMap.pipe(   // Ottieni i parametri della route corrente
       map(params => params.get('id') ?? '') // Estrai l'ID dell'impiegato dai parametri della route. Lascia una stringa vuota se non è presente.
@@ -19,7 +19,7 @@ export class EmployeeDetails {
   );
 
 
-  // SIGNAL PER I DETTAGLI DELL'IMPIEGATO
+  /** SIGNAL PER I DETTAGLI DELL'IMPIEGATO */
   employee = toSignal(
     this.route.paramMap.pipe(  // Ottieni i parametri della route corrente per caricare i dettagli dell'impiegato
       switchMap(params =>
@@ -32,7 +32,7 @@ export class EmployeeDetails {
   );
 
 
-  //   Nel modello di Angular, i Signal si dividono in due categorie principali:
+  // Nel modello di Angular, i Signal si dividono in due categorie principali:
   // 1. Writable Signals (creati con signal()): rappresentano uno stato locale che puoi modificare direttamente usando .set(), .update(), o .asReadonly().
   // 2. Read-Only Signals (restituiti da computed() o toSignal()): rappresentano un valore che dipende da qualcos'altro. 
   // Non puoi forzarne il valore a mano, perché il loro compito è riflettere fedelmente la loro sorgente (in questo caso, il flusso del tuo Observable).

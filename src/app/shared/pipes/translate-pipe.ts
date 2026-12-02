@@ -10,7 +10,7 @@ export class TranslatePipe implements PipeTransform {
 
   private readonly languageService = inject(LanguageService);
 
-  // METODO PER TRADURRE UNA CHIAVE IN BASE AL DIZIONARIO DELLA LINGUA CORRENTE
+  /** METODO PER TRADURRE UNA CHIAVE IN BASE AL DIZIONARIO DELLA LINGUA CORRENTE */
   transform(key: string): string {
 
     const dictionary = this.languageService.dictionary();
@@ -24,9 +24,9 @@ export class TranslatePipe implements PipeTransform {
 
     return value ?? key;
 
-  }
+  };
 
-}
+};
 
 
 

@@ -9,7 +9,7 @@ export class EmployeeList {
     // BLOCCO DI CODICE CHE VENNE SOSTITUITO
     ///////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA
+    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA */
     effect(() => {
 
       // Aggiorna i dati della tabella in base al filtro di ricerca corrente
@@ -54,29 +54,30 @@ export class EmployeeList {
     this.searchControl.valueChanges.subscribe(value => {
       this.search.set(value ?? '');
     });
-  }
+
+  };
 
 
-  // CHANGE DETECTOR REF PER AGGIORNARE LA VISTA QUANDO NECESSARIO
+  /** CHANGE DETECTOR REF PER AGGIORNARE LA VISTA QUANDO NECESSARIO */
   private cdr = inject(ChangeDetectorRef);
 
 
-  // REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)
+  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
   
 
-  // INIEZIONE DEL SERVIZIO USER  
+  /** DATASOURCE PER LA TABELLA */
+  dataSource = new MatTableDataSource<User>();
+
+
+  /** INIEZIONE DELLE DIPENDENZE */
   private userService = inject(UserService);
   private router = inject(Router)
+  private excelExportService = inject(ExcelExportService);
 
 
-  // CONTROLLO DI RICERCA
-  searchControl = new FormControl(''); // Inizio una variabile per il controllo di ricerca. Lo inizio con una stringa vuota.
-  //FormControl è un oggetto che rappresenta un singolo controllo di input nel modulo reattivo.
-
-
-  // SEGNALE CHE CONTIENE LA LISTA DEGLI IMPIEGATI
+  /** SEGNALE CHE CONTIENE LA LISTA DEGLI IMPIEGATI */
   employees = toSignal(  // Variabile che conterrà la lista degli impiegati. Utilizzo toSignal per convertire l'Observable in un segnale.
     this.userService.getEmployees(),
     {
@@ -85,11 +86,19 @@ export class EmployeeList {
   );
 
 
-  // SEGNALE DI RICERCA
+  /** CONTROLLO DI RICERCA (CATTURA IL VALORE DIGITATO NELL'INPUT) */
+  searchControl = new FormControl(''); // Inizio una variabile per il controllo di ricerca. Lo inizio con una stringa vuota.
+  //FormControl è un oggetto che rappresenta un singolo controllo di input nel modulo reattivo.
+
+  // Quindi searchControl funziona insieme al segnale search per aggiornare la lista filtrata 
+  // degli impiegati in tempo reale. 
+
+  /** SEGNALE DI RICERCA (MEMORIZZA IL VALORE DIGITATO NELL'INPUT searchControl
+   * PER POTER FILTRARE LA LISTA) */
   search = signal(''); // Segnale che conterrà il termine di ricerca corrente.
 
 
-  // COMPUTED CHE RESTITUISCE LA LISTA FILTRATA DEGLI IMPIEGATI
+  /** COMPUTED CHE RESTITUISCE LA LISTA FILTRATA DEGLI IMPIEGATI */
   filteredEmployees = computed(() => { // Computed che restituisce la lista filtrata degli impiegati in base al termine di ricerca.
 
     const term = this.search().toLowerCase();  // Converto il termine di ricerca in minuscolo per il confronto case-insensitive.
@@ -103,7 +112,7 @@ export class EmployeeList {
   });
 
 
-  // COLONNE VISUALIZZATE NELLA TABLE
+  /** COLONNE VISUALIZZATE NELLA TABLE */
   displayedColumns = [
     'employeeCode',
     'name',
@@ -113,19 +122,19 @@ export class EmployeeList {
   ];
 
 
-  // METODO PER DIRIGERSI ALLA PAGINA "DETTAGLI DEL DIPENDENTE"
+  /** METODO PER DIRIGERSI ALLA PAGINA "DETTAGLI DEL DIPENDENTE" */
   viewDetails(employeeId: string): void {
     this.router.navigate(['/hr/employee-details', employeeId])
-  }
+  };
 
 
-  // METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL
+  /** METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL */
   exportEmployees(): void {
     this.excelExportService  // Chiamo il servizio per esportare gli utenti in un file Excel
       .exportEmployees(  // Passo la lista degli utenti da esportare
         this.employees()  // Recupero la lista degli utenti dal segnale (che esclude sia gli HR che l'utente tecnico "config")
       );
-  }
+  };
 
 }
 ```

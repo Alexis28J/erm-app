@@ -26,25 +26,25 @@ import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
 })
 export class Login {
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
 
-  // MESSAGGIO DI ERRORE (INIZIALMENTE VUOTO)
+  /** MESSAGGIO DI ERRORE (INIZIALMENTE VUOTO) */
   errorMessage = '';
 
 
-  // DEFINIZIONE DEL FORM DI LOGIN
+  /** DEFINIZIONE DEL FORM DI LOGIN */
   loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]]
   });
 
 
-  // METODO PER GESTIRE L'INVIO DEL FORM DI LOGIN
+  /** METODO PER GESTIRE L'INVIO DEL FORM DI LOGIN */
   onSubmit(): void {
 
     if (this.loginForm.invalid) {
@@ -59,14 +59,14 @@ export class Login {
     )
       .subscribe(user => {
 
-        // Controllo se l'utente esiste
+        /** Controllo se l'utente esiste */
         if (!user) {
           this.errorMessage = "Invalid email or password";
           this.cdr.detectChanges();
           return;
         }
 
-        // Controllo se l'utente è attivo
+        /** Controllo se l'utente è attivo */
         if (user.active === false) {
           this.errorMessage = 'Your account has been disabled.';
           this.cdr.detectChanges();
@@ -77,7 +77,7 @@ export class Login {
         this.errorMessage = '';
 
 
-        // Reindirizzamento in base al ruolo dell'utente
+        /** Reindirizzamento in base al ruolo dell'utente */
         if (user.role === UserRole.HR) {
           this.router.navigate(
             ['/hr/dashboard']
@@ -93,7 +93,7 @@ export class Login {
   }
 
 
-  // METODO PER MOSTRARE/NASCONDERE LA PASSWORD
+  /** METODO PER MOSTRARE/NASCONDERE LA PASSWORD */
   hidePassword = true;
 
   togglePasswordVisibility(): void {

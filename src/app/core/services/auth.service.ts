@@ -15,7 +15,7 @@ export class AuthService {
 
     constructor(private userService: UserService) { }
 
-    // METODO PER LOGGARSI
+    /** METODO PER LOGGARSI */
     login(email: string, password: string): Observable<User | undefined> {
 
         return this.userService.getUsers()
@@ -41,7 +41,7 @@ export class AuthService {
     }
 
 
-    // METODO PER LOGOUT
+    /** METODO PER LOGOUT */
     logout() {
         localStorage.removeItem(
             this.STORAGE_KEY
@@ -49,7 +49,7 @@ export class AuthService {
     }
 
 
-    // METODO PER OTTENERE L'UTENTE CORRENTE DAL LOCALSTORAGE
+    /** METODO PER OTTENERE L'UTENTE CORRENTE DAL LOCALSTORAGE */
     getCurrentUser(): User | null {
 
         const user =
@@ -64,13 +64,13 @@ export class AuthService {
     }
 
 
-    // METODO PER VERIFICARE SE L'UTENTE È LOGGATO
+    /** METODO PER VERIFICARE SE L'UTENTE È LOGGATO */
     isLoggedIn(): boolean {
         return !!this.getCurrentUser();
     }
 
 
-    // METODO PER CONTROLLARE SE L'UTENTE CORRENTE È HR
+    /** METODO PER CONTROLLARE SE L'UTENTE CORRENTE È HR */
     isHr(): boolean {
 
         const user = this.getCurrentUser();
@@ -80,7 +80,7 @@ export class AuthService {
     }
 
 
-    // METODO PER CONTROLLARE SE L'UTENTE CORRENTE È DIPENDENTE NORMALE (EMPLOYEE)
+    /** METODO PER CONTROLLARE SE L'UTENTE CORRENTE È DIPENDENTE NORMALE (EMPLOYEE) */
     isEmployee(): boolean {
 
         const user = this.getCurrentUser();

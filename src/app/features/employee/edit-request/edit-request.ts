@@ -32,35 +32,35 @@ import { RefundRequest } from '../../../core/interfaces/refund-request';
 
 export class EditRequest {
 
-  // COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FACADE CON I DATI DELLA RICHIESTA
+  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FACADE CON I DATI DELLA RICHIESTA */
   constructor() {
 
-    const request = this.route.snapshot.data['request'] as RefundRequest;   
-    
+    const request = this.route.snapshot.data['request'] as RefundRequest;
+
     this.editRequestFacade.initialize(request);
 
   }
 
 
-  // INIEZIONE DEL FACADE PER LA MODIFICA DELLA RICHIESTA
+  /** INIEZIONE DEL FACADE PER LA MODIFICA DELLA RICHIESTA */
   editRequestFacade = inject(EditRequestFacade);
 
 
-  // FACADE PROTETTO PER LA MODIFICA DELLA RICHIESTA
+  /** FACADE PROTETTO PER LA MODIFICA DELLA RICHIESTA */
   protected readonly editFacade = this.editRequestFacade.formFacade;
 
 
-  // INIEZIONE DEL ROUTER, DELLA ROUTE ATTIVA E DEL SERVIZIO DI NOTIFICA
-  private route = inject(ActivatedRoute);  
+  /** INIEZIONE DEL ROUTER, DELLA ROUTE ATTIVA E DEL SERVIZIO DI NOTIFICA */
+  private route = inject(ActivatedRoute);
   private router = inject(Router);
   private notificationService = inject(Notification);
 
 
-  // VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM
+  /** VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM */
   formError = '';
 
 
-  // METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della modifica della richiesta)
+  /** METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della modifica della richiesta) */
   saveDraft(): void {
 
     this.formError = '';
@@ -84,7 +84,7 @@ export class EditRequest {
   }
 
 
-  // METODO PER INVIARE LA RICHIESTA (tramite il facade della modifica della richiesta)
+  /** METODO PER INVIARE LA RICHIESTA (tramite il facade della modifica della richiesta) */
   submitRequest(): void {
 
     this.formError = '';
@@ -105,7 +105,7 @@ export class EditRequest {
         }
       });
   }
-  
+
 }
 
 

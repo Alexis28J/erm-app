@@ -34,22 +34,23 @@ export class CustomDatepicker implements ControlValueAccessor {
   constructor(private elementRef: ElementRef) { }  // Inietto ElementRef per poter controllare i confini del componente, cioè per sapere se un click è avvenuto dentro o fuori il componente
 
   
-  // VALORE INTERNO DEL DATEPICKER
+  // VARIABILE INTERNA PER MEMORIZZARE IL VALORE DEL DATEPICKER
   value = '';
 
 
-  /////////////////////////////////////////////////////////////////////////////////////////////////////////
-  /// METODI DI CONTROL VALUE ACCESSOR CHE SERVONO PER INTEGRARE IL MIO DATEPICKER CON ANGULAR FORMS
-  /////////////////////////////////////////////////////////////////////////////////////////////////////////
+  ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  /** METODI DI CONTROL VALUE ACCESSOR CHE SERVONO PER INTEGRARE IL MIO DATEPICKER CON ANGULAR FORMS */
+  ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 
   // FUNZIONE CHIAMATA QUANDO IL VALORE DEL DATEPICKER CAMBIA
   onChange = (_: string) => { };  // Funzione chiamata quando il valore del datepicker cambia. Il parametro _ indica che il valore passato non viene utilizzato direttamente all'interno della funzione.
   // {} indica che il parametro non viene utilizzato direttamente cioè viene passato ma non usato all'interno della funzione.
 
+
   // FUNZIONE CHIAMATA QUANDO IL DATEPICKER VIENE TOCCATO (INTERAGITO)
   onTouched = () => { };  // Funzione chiamata quando il datepicker viene toccato (interagito). 
   // () e {} indicano che non ci sono parametri e il corpo della funzione è vuoto. Il che significa che inizialmente non viene eseguita alcuna azione.
-
 
 
   // METODO CHIAMATO DA ANGULAR PER AGGIORNARE IL VALORE DEL DATEPICKER
@@ -93,9 +94,10 @@ export class CustomDatepicker implements ControlValueAccessor {
 
   // In questo modo Angular sa come gestire il valore e lo stato del datepicker personalizzato, chiamando le funzioni appropriate quando il valore cambia o quando il datepicker viene interagito.
 
-  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  ///
-  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  /// /** FINE METODI DI CONTROL VALUE ACCESSOR */
+  ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
   // METODO PER SELEZIONARE UNA DATA

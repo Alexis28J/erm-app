@@ -9,12 +9,13 @@ import { CommonModule } from '@angular/common';
 })
 export class ProgressBar {
 
-  // SIGNALS PER GLI INPUT DELLA CATEGORIA E DELL'IMPORTO
+  /** SIGNALS PER GLI INPUT DELLA CATEGORIA E DELL'IMPORTO */
   category = input.required<string>();
   amount = input.required<number>();
   maxAmount = input.required<number>();
 
-  // COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL'IMPORTO MASSIMO DI UNA CATEGORIA DI SPESA
+
+  /** COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL'IMPORTO MASSIMO DI UNA CATEGORIA DI SPESA */
   readonly percentage = computed(() => {
 
     const max = this.maxAmount();
@@ -27,11 +28,11 @@ export class ProgressBar {
     return max ? Math.min(
       (amount / max) * 100,
       100
-    ) : 0;  // Restituisce 0 se max non è definito
+    ) : 0;   /** Restituisce 0 se max non è definito */
   });
 
 
-  // COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE
+  /** COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE */
   readonly progressClass = computed(() => {
     const percent = this.percentage();
 

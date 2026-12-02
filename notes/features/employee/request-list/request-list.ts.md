@@ -14,7 +14,7 @@ export class RequestList {
 
   constructor() {
 
-    // UNICO EFFETTO PER GESTIRE DATI E COLLEGAMENTI
+    /** EFFECT PER AGGIORNARE I DATI DELLA TABELLA E CONFIGURARE SORT E PAGINATOR */
     effect(() => {
 
       const currentRequests = this.requests();
@@ -25,10 +25,12 @@ export class RequestList {
       // 2. Se non ci sono i dati ci fermiamo
       if (!currentRequests || currentRequests.length === 0) return;
 
+
       // 3. Forzo Angular a renderizzare il DOM della tabella 
       // (risolve il problema dell'@if che quando l'app parte, se requests() è inizialmente vuoto, 
       // la tabella non esiste nel DOM a causa di @if.)
       this.cdr.detectChanges();  // detectChanges è un metodo di ChangeDetectorRef che forza Angular a rilevare le modifiche e aggiornare il DOM immediatamente.
+
 
       // 4. Configura il sortingDataAccessor se non è già stato fatto
       if (!this.dataSource.sortingDataAccessor) {
@@ -43,6 +45,7 @@ export class RequestList {
         };
       }
 
+
       // 5. Collego Sort e Paginator se presenti nel DOM (cioè se i componenti sono stati renderizzati)
       if (this.sortComponent && !this.dataSource.sort) {  // Se il componente sort è presente nel DOM e non è ancora collegato al dataSource
         this.dataSource.sort = this.sortComponent;  // Collego il componente sort al dataSource
@@ -52,11 +55,14 @@ export class RequestList {
         this.sortComponent.direction = 'desc';
       }
 
+
+      /** 6. Collego il Paginator se presente nel DOM */
       if (this.paginatorComponent && !this.dataSource.paginator) {  // Se il componente paginator è presente nel DOM e non è ancora collegato al dataSource
         this.dataSource.paginator = this.paginatorComponent;  // Collego il componente paginator al dataSource
       }
 
-      // 6. Forza l'ordinamento iniziale sui dati effettivi
+
+      // 7. Forza l'ordinamento iniziale sui dati effettivi
       // Perché Angular potrebbe non aver ancora applicato l'ordinamento iniziale al componente visivo (per esempio, se il DOM non è ancora completamente renderizzato), lo forziamo sui dati effettivi 
       // In questo modo ci assicuriamo che i dati siano ordinati correttamente fin dall'inizio
       if (this.dataSource.sort) {  // Se il componente sort è presente, forziamo l'ordinamento iniziale sui dati effettivi
@@ -73,12 +79,16 @@ export class RequestList {
 
     });
 
-  }
+  };
 
 
   private cdr = inject(ChangeDetectorRef);  // Serve per forzare il controllo del DOM dopo il cambio dati
   // In altre parole, il ChangeDetectorRef viene utilizzato per forzare il rilevamento dei cambiamenti nel DOM quando i dati della tabella vengono aggiornati.
 
+
+  /////////////////////////////////////////////////////////////////////////////////////////////
+  /** RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE DELLA TABELLA */
+  /////////////////////////////////////////////////////////////////////////////////////////////
 
   //// Riferimenti classici (non più setter complessi) ////
   // Con questi riferimenti classici, possiamo collegare facilmente il sort e il paginator al dataSource senza dover usare setter complessi
@@ -93,13 +103,20 @@ export class RequestList {
   // Ricorda che il DOM è l'elemento HTML che si crea quando Angular renderizza la pagina web e che i componenti Angular come MatSort e MatPaginator devono essere collegati al DOM per funzionare correttamente.
 
   // Il DOM è quindi l'insieme degli elementi HTML che vengono creati e aggiornati da Angular durante il rendering della pagina web.
-  ////    ////
 
-  // FONTE DEI DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO
-  dataSource = new MatTableDataSource<RefundRequest>();  // Fonte dei dati per la tabella delle richieste di rimborso
+  /////////////////////////////////////////////////////////////////////////////////////////////////
+  /** FINE SPIEGAZIONE SUI RIFERIMENTI */
+  /////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+  /** FONTE DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO */
+  dataSource = new MatTableDataSource<RefundRequest>()  // Inizializza la fonte dati per la tabella delle richieste di rimborso.
+  // MatTableDataSource è una classe fornita da Angular Material per gestire i dati della tabella, quindi dataSource utilizza questa classe per mantenere e aggiornare i dati visualizzati nella tabella.
+  // In parole semplici, dataSource contiene i dati che vengono visualizzati nella tabella delle richieste di rimborso.
+  // Senza dataSource, la tabella non avrebbe alcun dato da visualizzare.
 
   
-  // INIEZIONE DEI SERVIZI
+  /** INIEZIONE DEI SERVIZI */
   private authService = inject(AuthService);
   private refundRequestService = inject(RefundRequestService);
   private router = inject(Router); // Servizio per la navigazione tra le pagine dell'applicazione
@@ -109,12 +126,12 @@ export class RequestList {
   private userService = inject(UserService);
 
 
-  // UTENTE CORRENTE E RICHIESTE DI RIMBORSO
+  /** VARIABILE CHE RAPPRESENTA L'UTENTE CORRENTE */
   currentUser: User = this.authService.getCurrentUser()!; // Recupera l'utente corrente dal servizio di autenticazione
   // il simbolo "!" indica che ci aspettiamo che il valore non sia mai null o undefined
 
 
-  // RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE
+  /** RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE */
   requests = toSignal(  // Converte l'Observable restituito dal servizio getRequestsByUserId in un Signal, che è una rappresentazione reattiva dello stato delle richieste di rimborso dell'utente corrente
     this.refundRequestService
       .getRequestsByUserId(this.currentUser.id), // Prende le richieste di rimborso dell'utente corrente
@@ -124,7 +141,7 @@ export class RequestList {
   )
 
 
-  // COLONNE DELLA TABELLA
+  /** COLONNE DELLA TABELLA */
   displayedColumns: string[] = [   // Colonne della tabella delle richieste di rimborso
     'referenceMonth',   // Ogni colonna rappresenta un attributo della richiesta di rimborso
     'creationDate',
@@ -135,14 +152,7 @@ export class RequestList {
   ];
 
 
-  // FONTE DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO
-  dataSource = new MatTableDataSource<RefundRequest>()  // Inizializza la fonte dati per la tabella delle richieste di rimborso
-  // MatTableDataSource è una classe fornita da Angular Material per gestire i dati della tabella, quindi dataSource utilizza questa classe per mantenere e aggiornare i dati visualizzati nella tabella
-  // In parole semplici, dataSource contiene i dati che vengono visualizzati nella tabella delle richieste di rimborso
-  // Senza dataSource, la tabella non avrebbe alcun dato da visualizzare
-
-
-  // METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO
+  /** METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO */
   viewDetails(requestId: string): void {  
     this.router.navigate([
       '/employee/request-details',
@@ -156,7 +166,7 @@ export class RequestList {
   // Ad esempio, si potrebbe voler registrare un evento di analytics (cioè un tracking dell'azione dell'utente) prima della navigazione.
 
 
-  // METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO (BOZZA)
+  /** METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO (BOZZA) */
   deleteRequest(requestId: string): void {
 
     const dialogRef = this.dialog.open(  // Apre il dialogo di conferma per l'eliminazione della richiesta.
@@ -198,7 +208,7 @@ export class RequestList {
   }
 
 
-  // METODO PER CARICARE LE RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE
+  /** METODO PER CARICARE LE RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE */
   loadRequests(): void {
 
     const currentUser =
@@ -223,7 +233,7 @@ export class RequestList {
 
   }
 
-  // SEGNALE PER MEMORIZZARE GLI UTENTI (PER L'EXPORT DELLE RICHIESTE IN EXCEL)
+  /** SEGNALE PER MEMORIZZARE GLI UTENTI (PER L'EXPORT DELLE RICHIESTE IN EXCEL) */
   users = toSignal(
     this.userService.getUsers(),
     {
@@ -232,7 +242,7 @@ export class RequestList {
   )
 
   
-  // METODO PER ESPORTARE LE RICHIESTE IN EXCEL
+  /** METODO PER ESPORTARE LE RICHIESTE IN EXCEL */
   exportRequests(): void {
 
     this.excelExportService.exportRequests(
@@ -240,9 +250,9 @@ export class RequestList {
       this.users()
     );
 
-  }
+  };
 
-}
+};
 ```
 
 

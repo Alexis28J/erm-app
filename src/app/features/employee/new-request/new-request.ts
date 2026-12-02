@@ -29,24 +29,24 @@ import { Notification } from '../../../shared/notification-service/notification'
 export class NewRequest {
 
 
-  // INIEZIONE DEL FACADE PER LA CREAZIONE DI UNA NUOVA RICHIESTA
+  /** INIEZIONE DEL FACADE PER LA CREAZIONE DI UNA NUOVA RICHIESTA */
   newRequestFacade = inject(NewRequestFacade);
 
 
-  // FACADE PROTETTO PER LA CREAZIONE DI UNA NUOVA RICHIESTA
+  /** FACADE PROTETTO PER LA CREAZIONE DI UNA NUOVA RICHIESTA */
   protected readonly newFacade = this.newRequestFacade.formFacade;
 
 
-  // INIEZIONE DEL ROUTER E DEL SERVIZIO DI NOTIFICA
+  /** INIEZIONE DEL ROUTER E DEL SERVIZIO DI NOTIFICA */
   private router = inject(Router);
   private notificationService = inject(Notification);
 
 
-  // VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM
+  /** VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM */
   formError = '';
 
 
-  // METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della nuova richiesta)
+  /** METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della nuova richiesta) */
   saveDraft(): void {
 
     this.formError = '';
@@ -71,7 +71,7 @@ export class NewRequest {
   }
 
 
-  // METODO PER INVIARE LA RICHIESTA (tramite il facade della nuova richiesta)
+  /** METODO PER INVIARE LA RICHIESTA (tramite il facade della nuova richiesta) */
   submitRequest(): void {
 
     this.formError = '';

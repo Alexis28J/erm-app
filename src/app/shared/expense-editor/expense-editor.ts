@@ -11,7 +11,7 @@ import { ProgressBar } from '../progress-bar/progress-bar';
 import { AttachmentList } from '../attachment-list/attachment-list';
 import { ExpenseLimit } from '../../core/interfaces/expense-limit';
 import { FocusService } from '../focus-service/focus.service';
-import { CustomDatepicker } from '../custom-datepicker/custom-datepicker'; 
+import { CustomDatepicker } from '../custom-datepicker/custom-datepicker';
 
 @Component({
   imports: [ReactiveFormsModule, MatCardModule, MatButtonModule,
@@ -24,62 +24,65 @@ import { CustomDatepicker } from '../custom-datepicker/custom-datepicker';
 })
 export class ExpenseEditor {
 
-  // INIZIALIZZAZIONE DEL COMPONENTE E DEL FOCUS DELLA CARD
+  /** INIZIALIZZAZIONE DEL COMPONENTE E DEL FOCUS DELLA CARD */
   constructor() {
 
+    /** EFFETTO PER IL FOCUS DELLA CARD */
     effect(() => {
-      
+
       const card = this.focusCard();
 
-      if (card && card.nativeElement) {  
-        this.focusService.setCustomTarget(card);  
+      if (card && card.nativeElement) {
+        this.focusService.setCustomTarget(card);
       }
-    })
 
-  }
+    });
 
-  // INIEZIONE DEL SERVIZIO DI FOCUS
+  };
+
+
+  /** INIEZIONE DEL SERVIZIO DI FOCUS */
   private focusService = inject(FocusService);
 
 
-  // VIEWCHILD PER IL RIFERIMENTO ALLA CARD DA FOCUSSARE
+  /** VIEWCHILD PER IL RIFERIMENTO ALLA CARD DA FOCUSSARE */
   private focusCard = viewChild<ElementRef<HTMLElement>>('focusCard')
 
 
-  // INPUTS
+  /** INPUTS */
   form = input.required<FormGroup>();
   expenses = input.required<FormArray>();
   expenseProgressData = input.required<any[]>();
   expenseCategories = input.required<ExpenseLimit[]>();
 
 
-  // GETTER PER I GRUPPI DI SPESE
+  /** GETTER PER I GRUPPI DI SPESE */
   get expenseGroups(): FormGroup[] {
     return this.expenses()
       .controls as FormGroup[];
   }
 
 
-  // OUTPUTS
+  /** OUTPUT PER L'AGGIUNTA E LA RIMOZIONE DELLE SPESE */
   addExpense = output<void>();
   removeExpense = output<number>();
 
 
-  // OUTPUT PER I FILE SELEZIONATI
+  /** OUTPUT PER I FILE SELEZIONATI */
   filesSelected = output<{
     event: Event;
     index: number;
   }>();
 
 
-  // OUTPUT PER LA RIMOZIONE DEGLI ALLEGATI
+  /** OUTPUT PER LA RIMOZIONE DEGLI ALLEGATI */
   removeAttachment = output<{
     expenseIndex: number;
     attachmentIndex: number;
   }>();
 
 
-  // METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA
+  /** METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA */
   getMaxAmount(categoryName: string): number {
 
     return this.expenseCategories()

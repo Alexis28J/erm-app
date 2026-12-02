@@ -11,7 +11,7 @@ describe('EditRequestFacade', () => {
 
     let facade: EditRequestFacade;
 
-    // MOCK PER IL REQUEST FORM FACADE (simula il comportamento del RequestFormFacade)
+    /** MOCK PER IL REQUEST FORM FACADE (simula il comportamento del RequestFormFacade) */
     const requestFormFacadeMock = {
         requestForm: {
             value: {
@@ -35,7 +35,7 @@ describe('EditRequestFacade', () => {
     };
 
 
-    // MOCK PER IL AUTH SERVICE (simula il comportamento del AuthService)
+    /** MOCK PER IL AUTH SERVICE (simula il comportamento del AuthService) */
     const authServiceMock = {
         getCurrentUser: vi.fn<
             () => { id: string } | null
@@ -45,7 +45,7 @@ describe('EditRequestFacade', () => {
     };
 
 
-    // MOCK PER IL REFUND REQUEST SERVICE (simula il comportamento del RefundRequestService)
+    /** MOCK PER IL REFUND REQUEST SERVICE (simula il comportamento del RefundRequestService) */
     const refundRequestServiceMock = {
         updateRequest: vi.fn(() =>
             of({})
@@ -53,7 +53,7 @@ describe('EditRequestFacade', () => {
     };
 
 
-    // MOCK PER IL REQUEST (simula un oggetto request)
+    /** MOCK PER IL REQUEST (simula un oggetto request) */
     const requestMock: RefundRequest = {
         id: '1',
         referenceMonth: '2026-11',
@@ -69,7 +69,7 @@ describe('EditRequestFacade', () => {
     };
 
 
-    // CONFIGURAZIONE INIZIALE DEI MOCK E DEL TEST BED
+    /** CONFIGURAZIONE INIZIALE DEI MOCK E DEL TEST BED */
     beforeEach(() => {
 
         vi.clearAllMocks();
@@ -91,7 +91,7 @@ describe('EditRequestFacade', () => {
     });
 
 
-    // TEST PER L'INIZIALIZZAZIONE DEL FORM CON I DATI DEL REQUEST
+    /** TEST PER L'INIZIALIZZAZIONE DEL FORM CON I DATI DEL REQUEST */
     it('should populate expenses during initialization', async () => {
 
         facade.initialize(requestMock);
@@ -107,7 +107,7 @@ describe('EditRequestFacade', () => {
     });
 
 
-    // TEST PER IL SALVATAGGIO DELLA BOZZA
+    /** TEST PER IL SALVATAGGIO DELLA BOZZA */
     it('should save draft', () => {
 
         facade.initialize(requestMock);
@@ -121,7 +121,7 @@ describe('EditRequestFacade', () => {
     })
 
 
-    // TEST PER LO STATUS DRAFT
+    /** TEST PER LO STATUS DRAFT */
     it('should update request with DRAFT status', () => {
 
         facade.initialize(requestMock);
@@ -140,7 +140,7 @@ describe('EditRequestFacade', () => {
     });
 
 
-    // TEST PER INVIARE LA RICHIESTA (STATUS PENDING)
+    /** TEST PER INVIARE LA RICHIESTA (STATUS PENDING) */
     it('should update request with PENDING status', () => {
 
         facade.initialize(requestMock);
@@ -158,7 +158,7 @@ describe('EditRequestFacade', () => {
     });
 
 
-    // TEST PER LA VALIDAZIONE
+    /** TEST PER LA VALIDAZIONE */
     it('should return validation error', () => {
 
         facade.initialize(requestMock);
@@ -184,7 +184,7 @@ describe('EditRequestFacade', () => {
     })
 
 
-    // TEST PER NON CHIAMARE UPDATE REQUEST QUANDO LA VALIDAZIONE FALLISCE
+    /** TEST PER NON CHIAMARE UPDATE REQUEST QUANDO LA VALIDAZIONE FALLISCE */
     it('should not call updateRequest when validation fails', () => {
 
         facade.initialize(requestMock);
@@ -208,7 +208,7 @@ describe('EditRequestFacade', () => {
     });
 
 
-    // TEST PER RICHIESTA NON INIZIALIZZATA
+    /** TEST PER RICHIESTA NON INIZIALIZZATA */
     it('should throw when request is not loaded', () => {
         expect(() => {
             facade.saveDraft();
@@ -218,7 +218,7 @@ describe('EditRequestFacade', () => {
     });
 
 
-    // TEST UTENTE NON TROVATO
+    /** TEST UTENTE NON TROVATO */
     it('should return user not found error', () => {
 
         facade.initialize(requestMock);
@@ -242,7 +242,7 @@ describe('EditRequestFacade', () => {
 
             });
 
-    })
+    });
 
 });
 

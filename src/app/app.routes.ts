@@ -32,7 +32,7 @@ export const routes: Routes = [
                 .then(c => c.ResetPassword),
         title: 'J-ERM App: Reset Password'
     },
-    {  // AREA DIPENDENTE
+    {  /** AREA EMPLOYEE */
         path: 'employee',
         component: EmployeeLayout,
         canActivate: [authGuard, roleGuard],
@@ -98,7 +98,7 @@ export const routes: Routes = [
 
         ]
     },
-    {   // AREA HR
+    {   /** AREA HR */
         path: 'hr',
         component: HrLayout,
         canActivate: [authGuard, roleGuard],

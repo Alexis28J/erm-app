@@ -9,27 +9,35 @@ export class ExpenseEditor {
   // COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L'EFFECT PER IL FOCUS DELLA CARD
   constructor() {
 
-    // 2. L'effect monitora costantemente il Signal 'focusCard'
+    /** 2. EFFETTO PER IL FOCUS DELLA CARD */
     effect(() => {
       
-      const card = this.focusCard();
+      const card = this.focusCard();  // Riferimento alla card da focussare
 
       // 3. IMPORTANTE: Controlla che card esista E che abbia il nativeElement
-      // nativeElement è un riferimento all'elemento DOM effettivo e serve per impostare il focus correttamente
-      // In sintesi, il controllo dice
-      if (card && card.nativeElement) {  // Se card (il riferimento all'elemento DOM) esiste e ha un nativeElement (cioè l'elemento DOM effettivo),
-        this.focusService.setCustomTarget(card);  // Imposta il focus sull'elemento card
+      if (card && card.nativeElement) {  // Se il riferimento alla card è valido e contiene un elemento nativo (cioè un elemento HTML)
+        this.focusService.setCustomTarget(card);  // Imposta il target personalizzato per il focus sulla card
       }
-    })
-  }
+      
+        // nativeElement è un riferimento all'elemento DOM effettivo e serve per impostare il focus correttamente
 
+    });
+
+  };
+
+
+  /** INIEZIONE DEL SERVIZIO DI FOCUS */
   private focusService = inject(FocusService);
 
-  // private focusCard = viewChild.required<ElementRef<HTMLElement>>('focusCard'); 
-  // Poiché l'elemento HTML da focalizzare si trova dentro un @if, non posso forzare il focus immediatamente alla creazione del componente. 
-  // Devo aspettare che il rendering successivo sia completato.
 
-  // 1. Definisco il viewChild SENZA .required() -> Ora restituisce ElementRef o undefined
+  /** COMMMENTATO: A causa del rendering condizionale (@if) della card, non posso usare viewChild.required immediatamente.
+   * Questo perché l'elemento HTML da focalizzare si trova dentro un @if e il rendering potrebbe non essere ancora completato.
+   * private focusCard = viewChild.required<ElementRef<HTMLElement>>('focusCard'); 
+   */
+
+
+  /** VIEWCHILD PER IL RIFERIMENTO ALLA CARD DA FOCUSSARE */
+  // Definisco il viewChild SENZA .required() -> Ora restituisce ElementRef o undefined
   private focusCard = viewChild<ElementRef<HTMLElement>>('focusCard')
 
 
@@ -38,7 +46,7 @@ export class ExpenseEditor {
   // Il metodo output viene utilizzato per dichiarare gli eventi che il componente può emettere verso l'esterno
 
 
-  // INPUTS
+  /** INPUTS */
   // Form group per l'intero editor delle spese
   // Form array contiene i singoli gruppi di spesa
   form = input.required<FormGroup>();  // () indica che si sta chiamando il metodo required con il tipo FormGroup
@@ -57,22 +65,24 @@ export class ExpenseEditor {
   // expenseCategories contiene i limiti di spesa per ciascuna categoria
 
 
-  // GETTER PER I GRUPPI DI SPESE
+  /** GETTER PER I GRUPPI DI SPESE */
   get expenseGroups(): FormGroup[] {
     return this.expenses()
     .controls as FormGroup[];
   }
 
 
-  // OUTPUTS
+  /** OUTPUT PER L'AGGIUNTA DELLE SPESE */
   addExpense = output<void>();  // () indica che si sta chiamando il metodo output con il tipo void
   // Cioè si sta dichiarando un evento chiamato addExpense che il componente può emettere verso l'esterno senza passare alcun valore (void)
 
 
+  /** OUTPUT PER LA RIMOZIONE DELLE SPESE */
   removeExpense = output<number>();  // () indica che si sta chiamando il metodo output con il tipo number
   // Cioè si sta dichiarando un evento chiamato removeExpense che il componente può emettere verso l'esterno passando un valore di tipo number
   
 
+  /** OUTPUT PER I FILE SELEZIONATI */
   filesSelected = output<{
     event: Event;
     index: number;
@@ -81,6 +91,7 @@ export class ExpenseEditor {
   // In questo modo il componente può comunicare all'esterno quale file è stato selezionato e a quale indice corrisponde nell'elenco delle spese
 
 
+  /** OUTPUT PER LA RIMOZIONE DEGLI ALLEGATI */
   removeAttachment = output<{
     expenseIndex: number;
     attachmentIndex: number;
@@ -90,7 +101,7 @@ export class ExpenseEditor {
 }
 
 
-  // METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA
+  /** METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA */
   // Restituisce l'importo massimo consentito per la categoria specificata nel parametro `categoryName`
   getMaxAmount(categoryName: string): number {
 

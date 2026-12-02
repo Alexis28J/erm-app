@@ -6,18 +6,18 @@ Questo file gestisce il componente di login, inclusa la logica per l'autenticazi
 ```TYPESCRIPT
 export class Login {
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);  // changeDetectorRef è un servizio per forzare l'aggiornamento della vista quando necessario
 
 
-  // MESSAGGIO DI ERRORE (INIZIALMENTE VUOTO)
+  /** MESSAGGIO DI ERRORE (INIZIALMENTE VUOTO) */
   errorMessage = '';  // inizializzo il messaggio di errore a una stringa vuota 
 
 
-  // DEFINIZIONE DEL FORM DI LOGIN
+  /** DEFINIZIONE DEL FORM DI LOGIN */
   // loginForm è il FormGroup che rappresenta il modulo di login, contenente i campi email e password con le rispettive validazioni.
   loginForm = this.fb.group({  // Il metodo group crea un nuovo FormGroup con i controlli specificati
     email: ['', [Validators.required, Validators.email]], // Validators.required assicura che il campo non sia vuoto
@@ -25,7 +25,7 @@ export class Login {
   });
 
 
-  // METODO PER GESTIRE L'INVIO DEL FORM DI LOGIN
+  /** METODO PER GESTIRE L'INVIO DEL FORM DI LOGIN */
   onSubmit(): void {  // Metodo chiamato quando l'utente invia il form di login
 
     if (this.loginForm.invalid) {  // Se il form non è valido, esco dal metodo
@@ -88,7 +88,7 @@ export class Login {
   }
 
 
-  // METODO PER MOSTRARE/NASCONDERE LA PASSWORD
+  /** METODO PER MOSTRARE/NASCONDERE LA PASSWORD */
   hidePassword = true;  // Stato iniziale della visibilità della password (nascosta)
 
   togglePasswordVisibility(): void {

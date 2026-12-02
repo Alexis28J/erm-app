@@ -3,21 +3,21 @@
 ```TYPESCRIPT
 export class ResetPassword {
 
-  // INIEZIONE DELLE DIPENDENZE
+  /** INIEZIONE DELLE DIPENDENZE */
   private readonly fb = inject(FormBuilder);
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
   private readonly notification = inject(Notification);
 
 
-  // STATI REATTIVI
+  /** STATI REATTIVI */
   readonly loading = signal(false);  // Stato reattivo per indicare se l'operazione di reset della password è in corso
   // Lo stato loading è utile quando si vuole mostrare un indicatore di caricamento all'utente durante l'operazione di reset della password
 
   readonly errorMessage = signal('');  // Stato reattivo per memorizzare eventuali messaggi di errore durante il reset della password
 
 
-  // FORM REATTIVO PER IL RESET DELLA PASSWORD
+  /** FORM REATTIVO PER IL RESET DELLA PASSWORD */
   readonly form = this.fb.nonNullable.group({  // La proprietà nonNullable garantisce che i valori del form non possano essere nulli
     email: [
       '',
@@ -42,7 +42,7 @@ export class ResetPassword {
   });
 
 
-  // METODO PER IL RESET DELLA PASSWORD
+  /** METODO PER IL RESET DELLA PASSWORD */
   onSubmit(): void {
 
     if (this.form.invalid) {  // Se il form non è valido, segnala tutti i campi come toccati e interrompi l'esecuzione
@@ -144,7 +144,7 @@ export class ResetPassword {
   }
 
 
-  // METODO PER MOSTRARE/NASCONDERE LA PASSWORD
+  /** METODO PER MOSTRARE/NASCONDERE LA PASSWORD */
   hidePassword = true;
 
   togglePasswordVisibility(): void {

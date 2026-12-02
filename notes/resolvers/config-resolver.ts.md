@@ -20,11 +20,15 @@ import { ConfigService } from './core/services/config-service';
 
 export const configResolver: ResolveFn<AppConfig> = () => {
 
+  /** INIIZIALIZZAZIONE DEL SERVIZIO DI CONFIGURAZIONE */
   const configService = inject(ConfigService);  // Inietta il servizio ConfigService per ottenere la configurazione dell'app.
+  
   
   // Commentato perché ora utilizziamo loadConfig() con il resolver.
   // return configService.getConfig();  // Restituisce un Observable che risolve (fornisce) l'oggetto AppConfig necessario per la rotta.
 
+
+  /** CARICAMENTO DELLA CONFIGURAZIONE DEGLI UTENTI */
   return configService.loadConfig().pipe(
     tap(config => configService.setConfig(config))
     // Il metodo tap viene utilizzato per eseguire un'azione collaterale senza modificare il flusso dei dati. In questo caso, impostiamo la configurazione caricata nel servizio.

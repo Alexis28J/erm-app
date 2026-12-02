@@ -6,11 +6,11 @@ import { ConfigService } from '../core/services/config-service';
 
 export const configResolver: ResolveFn<AppConfig> = () => {
 
-  // INIIZIALIZZAZIONE DEL SERVIZIO DI CONFIGURAZIONE
+  /** INIIZIALIZZAZIONE DEL SERVIZIO DI CONFIGURAZIONE */
   const configService = inject(ConfigService);
 
 
-  // CARICAMENTO DELLA CONFIGURAZIONE DEGLI UTENTI
+  /** CARICAMENTO DELLA CONFIGURAZIONE DEGLI UTENTI */
   return configService.loadConfig().pipe(
     tap(config => configService.setConfig(config))
   );

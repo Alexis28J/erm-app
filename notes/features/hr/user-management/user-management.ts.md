@@ -8,12 +8,12 @@ export class UserManagement {
     this.loadUsers(); // Carica gli utenti all'inizializzazione del componente
 
     // Sottoscrizione ai cambiamenti del controllo di ricerca per aggiornare il filtro degli utenti in tempo reale
-    this.searchControl.valueChanges.subscribe(value => {  // Aggiorna il segnale di ricerca ogni volta che il valore del controllo di ricerca cambia
+    this.searchControl.valueChanges.subscribe(value => {  
       this.search.set(value ?? '');
-    })
+    }) // Aggiorna il segnale di ricerca ogni volta che il valore del controllo di ricerca cambia
 
 
-    // EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA
+    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA */
     effect(() => {
 
       // Aggiorna i dati della tabella in base al filtro di ricerca corrente
@@ -65,37 +65,37 @@ export class UserManagement {
 
     });
     
-    }  
+    };
+    
 
-  // REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)
+  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
   // Questi riferimenti ai componenti della tabella (sort e paginator) 
   // vengono utilizzati per collegare il MatSort e il MatPaginator alla dataSource della tabella.
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  // DATA SOURCE DELLA TABELLA
+  /** DATA SOURCE DELLA TABELLA */
   dataSource = new MatTableDataSource<User>();  // User indica il tipo di dati contenuti nella tabella (array di oggetti User)
   // Perché non scrivo User[]? Perché MatTableDataSource accetta un array di User come input, non un array di array di User (User[][]).
   // Quindi User senza [] è un array? Sì, MatTableDataSource<User> si aspetta un array di User come input, quindi User rappresenta il tipo degli elementi dell'array.
   // Con MatTableDataSource non è necessario specificare User[] perché il tipo generico indica già che si tratta di un array di User.
 
 
-  // INIEZIONE DEI SERVIZI NECESSARI
-  // Viene utilizzato il pattern inject per ottenere le istanze dei servizi UserService e Notification, 
-  // e del ChangeDetectorRef per gestire il rilevamento dei cambiamenti nel componente.
+  /** INIEZIONE DEI SERVIZI NECESSARI */
+  // Viene utilizzato il pattern inject per ottenere le istanze dei servizi UserService e Notification, e del ChangeDetectorRef per gestire il rilevamento dei cambiamenti nel componente.
   private readonly userService = inject(UserService);
   private readonly notification = inject(Notification);
   private cdr = inject(ChangeDetectorRef);
 
 
-  // SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI
+  /** SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI */
   users = signal<User[]>([]);  // User[] indica un array di oggetti User e ([]) indica che inizialmente è vuoto
   // Questo segnale prende i dati dal servizio utenti già filtrati in base ai criteri specificati (non di sistema e con ruolo EMPLOYEE) grazie al metodo loadUsers.
   // Questo segnale users è utile per mantenere uno stato reattivo degli utenti filtrati all'interno del componente, senza dover rifare il filtraggio ogni volta che i dati cambiano.
 
 
-  // SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO
+  /** SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO */
   // Questo segnale contiene la lista completa degli utenti ottenuti dal servizio UserService, senza alcun filtraggio.
   // E' un segnale reattivo ma non è writable, quindi non può essere modificato direttamente. A differenza del segnale users, non può essere aggiornato manualmente all'interno del componente.
   usersResource = toSignal(
@@ -106,18 +106,18 @@ export class UserManagement {
   );
 
 
-  // CONTROLLO DI RICERCA
+  /** CONTROLLO DI RICERCA (CATTURA QUELLO CHE L'UTENTE DIGITA) */
   // Questo FormControl viene utilizzato per gestire l'input di ricerca dell'utente nella tabella.
   // Il valore di questo controllo viene utilizzato per aggiornare il segnale di ricerca e filtrare gli utenti in tempo reale.
   searchControl = new FormControl('');
 
 
-  // SEGNALE DI RICERCA
+  /** SEGNALE DI RICERCA (MEMORIZZA IL TERMINE DI RICERCA DIGITATO DALL'UTENTE) */
   // Segnale che contiene il termine di ricerca corrente inserito dall'utente nel FormControl di ricerca.
   search = signal('');
 
 
-  // COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA
+  /** COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA */
   filteredEmployees = computed(() => {
     const term = this.search().toLowerCase();  // Converte il termine di ricerca in minuscolo per confronti case-insensitive
 
@@ -129,7 +129,7 @@ export class UserManagement {
   });
 
 
-  // METODO PER CARICARE GLI UTENTI DAL SERVIZIO
+  /** METODO PER CARICARE GLI UTENTI DAL SERVIZIO */
   // Questo metodo chiama il servizio UserService per ottenere la lista completa degli utenti,
   // filtra quelli non di sistema con ruolo EMPLOYEE e aggiorna il segnale users con i risultati.
   loadUsers(): void {
@@ -144,7 +144,7 @@ export class UserManagement {
   }
 
 
-  // METODO PER ATTIVARE/DISATTIVARE GLI UTENTI
+  /** METODO PER ATTIVARE/DISATTIVARE GLI UTENTI */
   toggleUsers(user: User): void {  // 
 
     const updateUser: User = {   // Crea un nuovo oggetto User con lo stato attivo/inattivo invertito rispetto all'utente originale
@@ -168,7 +168,7 @@ export class UserManagement {
   }
 
 
-  // COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI */
   displayedColumns = [
     'name',
     'email',
@@ -367,7 +367,7 @@ export class UserManagement {
         );
 
 
-        // CONVERSIONE: Trasforma i dati grezzi del foglio Excel in oggetti utente con proprietà specifiche
+        /** CONVERSIONE: Trasforma i dati grezzi del foglio Excel in oggetti utente con proprietà specifiche */
         const importedUsers = rawData.map(
           (row: any) => ({
 
@@ -378,7 +378,7 @@ export class UserManagement {
         );
 
 
-        // VALIDAZIONE: Controlla che tutti gli utenti importati abbiano codice dipendente e nome completo validi
+        /** VALIDAZIONE: Controlla che tutti gli utenti importati abbiano codice dipendente e nome completo validi */
         const hasInvalidRows = importedUsers.some(
           user =>
             !user.employeeCode ||
@@ -391,7 +391,7 @@ export class UserManagement {
         }
 
 
-        // VALIDAZIONE: Controlla che tutti gli utenti importati esistano già nel sistema
+        /** VALIDAZIONE: Controlla che tutti gli utenti importati esistano già nel sistema */
         const unknownEmployees = importedUsers.filter(  // Filtra gli utenti importati che non esistono nel sistema
           imported => !this.users().some( // Il metodo some verifica se esiste almeno un utente esistente con lo stesso codice dipendente e nome completo
             existing => existing.employeeCode === imported.employeeCode &&
@@ -405,7 +405,7 @@ export class UserManagement {
         }
 
 
-        // MERGE: Aggiorna lo stato degli utenti esistenti con i dati importati
+        /** MERGE: Aggiorna lo stato degli utenti esistenti con i dati importati */
         const usersToUpdate = this.users()
           .map(existingUser => {
 
@@ -428,9 +428,10 @@ export class UserManagement {
           .filter(Boolean) as User[];
 
 
-        // CHIAMATE HTTP: Invia richieste di aggiornamento per gli utenti modificati
-        // PREPARAZIONE (updatedRequests): Crea un array di richieste HTTP per aggiornare gli utenti modificati
-        // updatedRequests conterrà le chiamate HTTP per aggiornare ciascun utente modificato
+        /** CHIAMATE HTTP: Invia richieste di aggiornamento per gli utenti modificati
+         * PREPARAZIONE (updatedRequests): Crea un array di richieste HTTP per aggiornare gli utenti modificati
+         * updatedRequests conterrà le chiamate HTTP per aggiornare ciascun utente modificato
+         */
         const updatedRequests = usersToUpdate.map(
           user =>
             this.userService.updateUser(
@@ -447,8 +448,9 @@ export class UserManagement {
         }
 
 
-        // ESECUZIONE: Invia tutte le richieste di aggiornamento in parallelo e gestisce il risultato
-        // forkJoin: Combina tutte le richieste HTTP in un'unica osservabile che emette quando tutte le richieste sono completate
+        /** ESECUZIONE: Invia tutte le richieste di aggiornamento in parallelo e gestisce il risultato
+         * forkJoin: Combina tutte le richieste HTTP in un'unica osservabile che emette quando tutte le richieste sono completate
+         */
         forkJoin(updatedRequests)  // Invia tutte le richieste HTTP in parallelo 
           .subscribe({  // Gestisce il risultato delle richieste HTTP combinate
             next: () => {  // Gestisce il caso in cui tutte le richieste HTTP siano completate con successo

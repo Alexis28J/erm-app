@@ -2,17 +2,21 @@
 
 ```typescript
 export const environment = {
+
+  /** AMBIENTE DI SVILUPPO */
   production: false,   // Indica che l'ambiente corrente è di sviluppo, non di produzione
   // La differenza principale tra questo ambiente e quello di produzione è che alcune funzionalità potrebbero essere abilitate solo in sviluppo, 
   // e le configurazioni potrebbero puntare a servizi di test.
 
 
+  /** DIMENSIONE MASSIMA DI UPLOAD IN MB */
   maxUploadSizeMb: 5,  //5 Mb è il limite massimo di upload consentito per i file
   // In teoria, dovrebbe rappresentare la dimensione massima del file in megabyte ma non viene applicata automaticamente dal browser
   // Inoltre, anche se lo metto qui, il browser non impedirà automaticamente il caricamento di file più grandi di questa dimensione
   // Senza contare che i servizi come mockapi.io hanno le proprie limitazioni sulla dimensione dei file
 
 
+  /** TIPI DI FILE CONSENTITI PER L'UPLOAD */
   allowedFileTypes: [  // Tipi di file consentiti per l'upload
     'image/jpeg',
     'image/png',
@@ -24,6 +28,7 @@ export const environment = {
   ],
 
 
+  /** URL DELL'API */
   apiUrl: 'https://6a95877afa33b37f821ac0c9.mockapi.io/' 
   // URL dell'API di sviluppo (mock)
   // Il vantaggio di scrivere qui l'URL dell'API di sviluppo è che possiamo facilmente cambiare l'ambiente senza modificare il codice dell'applicazione (ad esempio passando da sviluppo a produzione).

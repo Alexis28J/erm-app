@@ -13,13 +13,13 @@ import { throwError } from 'rxjs';
 
 export class NewRequestFacade {
 
-    // INIEZIONE DELLE DIPENDENZE
+    /** INIEZIONE DELLE DIPENDENZE */
     readonly formFacade = inject(RequestFormFacade);
     private authService = inject(AuthService);
     private refundRequestService = inject(RefundRequestService);
 
 
-    // METODO PRIVATO PER COSTRUIRE LA RICHIESTA DI RIMBORSO
+    /** METODO PRIVATO PER COSTRUIRE LA RICHIESTA DI RIMBORSO */
     private buildRequest(
         status: RequestStatus
     ): RefundRequest {
@@ -62,7 +62,7 @@ export class NewRequestFacade {
     }
 
 
-    // METODO PER SALVARE LA BOZZA DELLA RICHIESTA DI RIMBORSO
+    /** METODO PER SALVARE LA BOZZA DELLA RICHIESTA DI RIMBORSO */
     saveDraft() {
 
         const request = this.buildRequest(RequestStatus.DRAFT);
@@ -72,7 +72,7 @@ export class NewRequestFacade {
     }
 
 
-    // METODO PER INVIARE LA RICHIESTA DI RIMBORSO
+    /** METODO PER INVIARE LA RICHIESTA DI RIMBORSO */
     submitRequest() {
 
         const validationError = this.formFacade.validateForm();

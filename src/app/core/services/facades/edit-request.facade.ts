@@ -16,7 +16,7 @@ export class EditRequestFacade {
 
     constructor() {
 
-        // EFFETTO PER POPOLARE IL FORM QUANDO LA RICHIESTA VIENE CARICATA
+        /** EFFETTO PER POPOLARE IL FORM QUANDO LA RICHIESTA VIENE CARICATA */
         effect(() => {
 
             const request = this.request();
@@ -34,24 +34,24 @@ export class EditRequestFacade {
 
             this.formFacade.populateExpenses(request.expenses);
             this.initialized = true;
-            
+
         });
 
     }
 
 
-    // INIEZIONE DEI SERVIZI E VARIABILI NECESSARIE PER LA MODIFICA DELLA RICHIESTA
+    /** INIEZIONE DEI SERVIZI E VARIABILI NECESSARIE PER LA MODIFICA DELLA RICHIESTA */
     readonly formFacade = inject(RequestFormFacade);
     private authService = inject(AuthService);
     private refundRequestService = inject(RefundRequestService);
     private initialized = false;
 
 
-    // SEGNALE PER MEMORIZZARE LA RICHIESTA CARICATA DAL RESOLVER
+    /** SEGNALE PER MEMORIZZARE LA RICHIESTA CARICATA DAL RESOLVER */
     readonly request = signal<RefundRequest | null>(null);
 
 
-    // METODO PER INIZIALIZZARE IL FACADE CON LA RICHIESTA CARICATA DAL RESOLVER
+    /** METODO PER INIZIALIZZARE IL FACADE CON LA RICHIESTA CARICATA DAL RESOLVER */
     initialize(request: RefundRequest): void {
         this.formFacade.requestForm.reset();
         this.formFacade.populateExpenses([]);
@@ -59,14 +59,15 @@ export class EditRequestFacade {
         this.request.set(request);
     }
 
-    // Quindi, il flusso per ottenere la richiesta aggiornata nel form è il seguente:
-    // 1. Il resolver carica la richiesta dal backend tramite il RefundRequestService.
-    // 2. Il componente (EditRequest) chiama il metodo initialize del facade con la richiesta caricata.
-    // 3. Il signal request viene aggiornato e tramite, l'effetto definito nel costruttore, 
-    // il form viene popolato con i dati della richiesta.
+    /** Quindi, il flusso per ottenere la richiesta aggiornata nel form è il seguente:
+     * 1. Il resolver carica la richiesta dal backend tramite il RefundRequestService.
+     * 2. Il componente (EditRequest) chiama il metodo initialize del facade con la richiesta caricata.
+     * 3. Il signal request viene aggiornato e tramite, l'effetto definito nel costruttore, 
+     * il form viene popolato con i dati della richiesta.
+     */
 
 
-    // METODO PRIVATO PER COSTRUIRE LA STRUTTURA DELLA RICHIESTA AGGIORNATA
+    /** METODO PRIVATO PER COSTRUIRE LA STRUTTURA DELLA RICHIESTA AGGIORNATA */
     private buildRequest(
         status: RequestStatus
     ): RefundRequest {
@@ -98,7 +99,7 @@ export class EditRequestFacade {
     }
 
 
-    // METODO PER SALVARE LA RICHIESTA COME BOZZA
+    /** METODO PER SALVARE LA RICHIESTA COME BOZZA */
     saveDraft() {
 
         const request = this.buildRequest(RequestStatus.DRAFT);
@@ -108,7 +109,7 @@ export class EditRequestFacade {
     }
 
 
-    // METODO PER INVIARE LA RICHIESTA
+    /** METODO PER INVIARE LA RICHIESTA */
     submitRequest() {
 
         const currentUser = this.authService.getCurrentUser();

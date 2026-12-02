@@ -3,6 +3,23 @@
 ```TYPESCRIPT
 export class App {
 
+  /** COSTRUTTORE DELL'APPLICAZIONE: Inizializza i servizi e gli effetti necessari.
+   * L'effetto serve per resettare il target di focus dopo ogni navigazione.
+   */
+  constructor() {
+
+    /** INIETTAZIONE DEI SERVIZI NECESSARI */
+    const navEnd = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd)));
+
+    /** EFFETTO PER RESETTARE IL TARGET DI FOCUS DOPO LA NAVIGAZIONE */
+    effect(() => {
+      if (navEnd()) {  // Se la navigazione è terminata
+        this.focusService.resetTarget(); // Resetta il target di focus dopo la navigazione
+      }
+    });
+
+  }
+
   // TITOLO DELL'APPLICAZIONE
   protected readonly title = signal('erm-app');
 

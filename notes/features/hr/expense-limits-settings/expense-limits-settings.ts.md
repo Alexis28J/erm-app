@@ -6,7 +6,7 @@ export class ExpenseLimitsSettings {
   constructor() {
 
     // this.initializeForm();  // Inizializza il form reattivo con i dati della configurazione HR.
-       // In questo modo il form sarà popolato con i dati della configurazione HR non appena il componente viene creato.
+    // In questo modo il form sarà popolato con i dati della configurazione HR non appena il componente viene creato.
  
     // Non più necessario poiché il form viene popolato tramite l'effect che osserva il signal della ConfigService.
     // La differenza principale è che ora il form si aggiorna automaticamente ogni volta che la configurazione cambia, 
@@ -15,7 +15,7 @@ export class ExpenseLimitsSettings {
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // EFFECT CHE OSSERVA IL SIGNAL DELLA CONFIGURAZIONE HR E AGGIORNA I LIMITI DI SPESA DI CONSEGUENZA
+    /** EFFECT CHE OSSERVA IL SIGNAL DELLA CONFIGURAZIONE HR E AGGIORNA I LIMITI DI SPESA DI CONSEGUENZA */
     effect(() => {
 
       const config = this.config();  // config() restituisce il valore corrente del signal
@@ -61,9 +61,13 @@ export class ExpenseLimitsSettings {
       // );
 
       this.form.setControl(  // Aggiorna il controllo 'expenseLimits' con i nuovi valori dal form costruito
+
         'expenseLimits',  // Nome del controllo da aggiornare nel form. Viene messo come stringa perché setControl richiede il nome del controllo come primo argomento.
+
         this.buildExpenseLimitForm(  // Chiama il metodo che costruisce un FormArray a partire dai limiti di spesa presenti nella configurazione HR
+
           config.expenseLimits  // Array dei limiti di spesa presenti nella configurazione HR
+
         )
       );
 
@@ -82,28 +86,28 @@ export class ExpenseLimitsSettings {
   // Il route si occupava di fornire i dati della configurazione tramite snapshot, ma ora non è più necessario.
 
 
-  // INIETTAZIONE DEL FORM BUILDER
+  /** INIETTAZIONE DEL FORM BUILDER */
   private readonly fb = inject(FormBuilder);  // Inietta il FormBuilder per creare form reattivi.
 
 
-  // INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR
+  /** INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR */
   private readonly configService = inject(ConfigService);  // Inietta il servizio di configurazione HR per accedere e modificare le impostazioni HR.
 
 
-  // INIETTAZIONE DEL SERVIZIO DI NOTIFICHE
+  /** INIETTAZIONE DEL SERVIZIO DI NOTIFICHE */
   private readonly notification = inject(Notification);
 
 
-  // INIETTAZIONE DEL ROUTER
+  /** INIETTAZIONE DEL ROUTER */
   private readonly router = inject(Router);  // Inietta il Router per la navigazione programmatica.
 
 
-  // INIETTAZIONE DEL CHANGE DETECTOR REF
+  /** INIETTAZIONE DEL CHANGE DETECTOR REF */
   private readonly cdr = inject(ChangeDetectorRef);
   // Il change detector ref viene utilizzato per forzare il rilevamento delle modifiche quando il form viene aggiornato dinamicamente, ad esempio all'interno di un effect.
 
 
-  // COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE */
   displayedColumns = [
     'category',
     'maxAmount',
@@ -126,7 +130,7 @@ export class ExpenseLimitsSettings {
   // Questo permette di avere sempre la configurazione HR aggiornata senza dover fare affidamento sui dati iniziali della rotta.
 
 
-  // SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR
+  /** SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR */
   readonly config = this.configService.config;
   // Qual'è la differenza tra config e config()?
   // config è il signal stesso che contiene la configurazione, mentre config() è il valore attuale del signal. 
@@ -134,7 +138,7 @@ export class ExpenseLimitsSettings {
 
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  // INIZIALIZZAZIONE DEL FORM REATTIVO
+  /** INIZIALIZZAZIONE DEL FORM REATTIVO */
   form = this.fb.group({   // .group crea un gruppo di controlli del form reattivo.
     expenseLimits: this.fb.array([])  // Array reattivo per i limiti di spesa, inizialmente vuoto.
   });
@@ -153,6 +157,7 @@ export class ExpenseLimitsSettings {
   // Anche se la funzionalità rimane la stessa, questo approccio riduce la complessità e rende il codice più leggibile.
 
 
+  /** GETTER PER L'ARRAY REATTIVO DEI LIMITI DI SPESE */
     get expenseLimits(): FormArray<any> {
     return this.form.controls.expenseLimits;
   }  
@@ -225,7 +230,8 @@ export class ExpenseLimitsSettings {
 
   // Nota: Con "più integrato con il form reattivo" mi riferisco al fatto che ora il metodo save utilizza direttamente i valori presenti nel form reattivo invece di fare affidamento su subscribe esterni.
 
-  
+
+  /** METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR */
   save(): void {
 
     const currentConfig = this.config();  // Recupera la configurazione HR corrente dal signal.
@@ -422,6 +428,7 @@ export class ExpenseLimitsSettings {
   // Rispetto alla versione precedente, ora utilizza il signal this.config() per ottenere la configurazione HR corrente invece di accedere direttamente al servizio di configurazione tramite this.configService che non riflette eventuali modifiche locali non ancora salvate.
 
   
+  /** METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL */
   importExpenseLimits(
     event: Event
   ): void {
@@ -441,7 +448,7 @@ export class ExpenseLimitsSettings {
     }
 
 
-    // LETTURA DEL FILE EXCEL
+    /** Lettura del file Excel */
     const reader = new FileReader();  // Crea un oggetto FileReader per leggere il contenuto del file Excel selezionato.
     // Nota: Ricorda che FileReader legge il contenuto del file in modo asincrono, quindi dobbiamo gestire l'evento onload per ottenere i dati.
 
@@ -462,7 +469,7 @@ export class ExpenseLimitsSettings {
         // In parole semplici, lo trasforma in un formato (array di oggetti JSON) più facile da manipolare in JavaScript rispetto al foglio Excel originale.
 
 
-        // CONVERSIONE DEI DATI RAW IN OGGETTI DI TIPO ExpenseLimit
+        /** Conversione dei dati raw in oggetti di tipo ExpenseLimit */
         const limits: ExpenseLimit[] =  // Mappa i dati grezzi del foglio Excel in un array di oggetti ExpenseLimit, che rappresentano i limiti di spesa importati.
           rawData.map((row: any) => {  // Per ogni riga del foglio Excel, crea un oggetto ExpenseLimit corrispondente.
 
@@ -481,8 +488,9 @@ export class ExpenseLimitsSettings {
           });
 
 
-        // VALIDAZIONE DEI LIMITI DI SPESE IMPORTATI
-        const hasInvalidRows = limits.some(limit => !limit.name || isNaN(limit.maxAmount) ||  // hasInvalidRows è un flag (booleano) che indica se ci sono righe con dati non validi.
+        /** Validazione dei limiti di spese importati */
+        const hasInvalidRows = limits.some(limit => !limit.name || isNaN(limit.maxAmount) ||  
+        // hasInvalidRows è un flag (booleano) che indica se ci sono righe con dati non validi.
           limit.maxAmount < 0);   // Controlla se ci sono righe con dati non validi: nome mancante, importo massimo non numerico o importo massimo negativo.
 
         if (hasInvalidRows) {  // Se ci sono righe non valide nei limiti di spesa importati, mostro un errore e interrompo l'importazione
@@ -491,7 +499,7 @@ export class ExpenseLimitsSettings {
         }
 
 
-        // AGGIORNAMENTO CONFIG 
+        /** Aggiornamento config */
         const mergedLimits = config.expenseLimits.map( // Mappa i limiti di spesa esistenti con quelli importati, aggiornando solo i campi modificati.
 
           existingLimit => {
@@ -523,7 +531,7 @@ export class ExpenseLimitsSettings {
         );
 
 
-        // CREAZIONE CONFIG AGGIORNATA
+        /** Creazione config aggiornata */
         const updatedConfig: AppConfig = {    // Creo una nuova configurazione aggiornata con i limiti di spesa uniti
           ...config,     // Mantengo tutte le proprietà della configurazione esistente 
           expenseLimits: mergedLimits   // Aggiorno i limiti di spesa con quelli uniti
@@ -565,7 +573,7 @@ export class ExpenseLimitsSettings {
   // 9. Gestisce eventuali errori durante il processo.
 
 
-  // METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA
+  /** METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA */
   // Questo metodo costruisce un FormArray a partire dai limiti di spesa forniti come parametro
   private buildExpenseLimitForm( 
     limits: ExpenseLimit[]  

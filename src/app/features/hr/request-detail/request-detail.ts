@@ -40,7 +40,7 @@ export class RequestDetail implements OnInit {
 
   constructor() {
 
-    // EFFECT PER SINCRONIZZARE LA RISORSA DELLA RICHIESTA CON IL FORM E IL SEGNALE DELLA RICHIESTA CORRENTE
+    /** EFFECT PER SINCRONIZZARE LA RISORSA DELLA RICHIESTA CON IL FORM E IL SEGNALE DELLA RICHIESTA CORRENTE */
     effect(() => {
 
       const request = this.requestResource();
@@ -60,7 +60,7 @@ export class RequestDetail implements OnInit {
   }
 
 
-  // CICLO DI VITA DEL COMPONENTE: INIZIALIZZAZIONE DEL COMPONENTE
+  /** CICLO DI VITA DEL COMPONENTE: INIZIALIZZAZIONE DEL COMPONENTE */
   ngOnInit() {
     this.userService.getRequestDetails(this.requestId).subscribe({
       next: (data) => this.requestData.set(data),
@@ -69,7 +69,7 @@ export class RequestDetail implements OnInit {
   }
 
 
-  // INIEZIONI DI DIPENDENZE
+  /** INIEZIONI DI DIPENDENZE */
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private refundRequestService = inject(RefundRequestService);
@@ -77,11 +77,11 @@ export class RequestDetail implements OnInit {
   private userService = inject(UserService);
 
 
-  // VARIABILE CHE CONTIENE L'ID DELLA RICHIESTA DI RIMBORSO (PRESA DALL'URL)
+  /** VARIABILE CHE CONTIENE L'ID DELLA RICHIESTA DI RIMBORSO (PRESA DALL'URL) */
   requestId = this.route.snapshot.paramMap.get('id') ?? '';
 
 
-  // VARIABILE CHE CONTIENE LA RISORSA (OGGETTO GREZZO) DELLA RICHIESTA DI RIMBORSO (OTTENUTA DAL SERVIZIO)
+  /** VARIABILE CHE CONTIENE LA RISORSA (OGGETTO GREZZO) DELLA RICHIESTA DI RIMBORSO (OTTENUTA DAL SERVIZIO) */
   requestResource = toSignal(
     this.refundRequestService.getRequestById(this.requestId!),
     {
@@ -90,25 +90,25 @@ export class RequestDetail implements OnInit {
   );
 
 
-  // VARIABILE CHE CONTIENE LA RICHIESTA DI RIMBORSO CORRENTE (AGGIORNATA IN BASE ALLA RISORSA)
+  /** VARIABILE CHE CONTIENE LA RICHIESTA DI RIMBORSO CORRENTE (AGGIORNATA IN BASE ALLA RISORSA) */
   request = signal<RefundRequest | null>(null);
 
 
-  // VARIABILE CHE CONTIENE I DATI DELLA RICHIESTA ARRICCHITI CON I DATI DELL'UTENTE
+  /** VARIABILE CHE CONTIENE I DATI DELLA RICHIESTA ARRICCHITI CON I DATI DELL'UTENTE */
   requestData = signal<RequestWithUser | null>(null);
 
 
-  // VARIABILE CHE INDICA SE SI È IN MODALITÀ DI REVISIONE DELLA RICHIESTA
+  /** VARIABILE CHE INDICA SE SI È IN MODALITÀ DI REVISIONE DELLA RICHIESTA */
   readonly reviewMode = signal(false);
 
 
-  // FORM PER LE NOTE DELLA RISORSA HR
+  /** FORM PER LE NOTE DELLA RISORSA HR */
   form = this.fb.group({
     noteHr: ['']
   });
 
 
-  // VARIABILE COMPUTED CHE CONTIENE L'IMPORTO TOTALE APPROVATO DI TUTTE LE SPESE
+  /** VARIABILE COMPUTED CHE CONTIENE L'IMPORTO TOTALE APPROVATO DI TUTTE LE SPESE */
   approvedTotal = computed(() => {
 
     const request = this.request();
@@ -125,7 +125,7 @@ export class RequestDetail implements OnInit {
   });
 
 
-  // METODO PER AGGIORNARE L'IMPORTO APPROVATO DI UNA SINGOLA SPESA
+  /** METODO PER AGGIORNARE L'IMPORTO APPROVATO DI UNA SINGOLA SPESA */
   updatedApprovedAmount(expenseId: string, value: number): void {
 
     const request = this.request();
@@ -148,14 +148,14 @@ export class RequestDetail implements OnInit {
     };
 
     this.request.set(updatedRequest);
-  }
+  };
 
 
-  // VARIABILE PER IL MESSAGGIO DI ERRORE DEL FORM
+  /** VARIABILE PER IL MESSAGGIO DI ERRORE DEL FORM */
   formError = '';
 
 
-  // METODO PER APPROVARE LA RICHIESTA DI RIMBORSO
+  /** METODO PER APPROVARE LA RICHIESTA DI RIMBORSO */
   approveRequest(): void {
 
     const request = this.request();
@@ -164,23 +164,22 @@ export class RequestDetail implements OnInit {
       return;
     }
 
-    // Variabile che contiene l'importo totale approvato delle spese
+    /** Variabile che contiene l'importo totale approvato delle spese */
     const approvedAmount = this.approvedTotal() ?? 0;
 
 
-    // Controllo se la richiesta ha spese approvate (caso provvisorio in fase di sviluppo)
+    /** Controllo se la richiesta ha spese approvate (caso provvisorio in fase di sviluppo) */
     if (this.approvedTotal() === 0) {
       this.formError = 'No expenses have been approved for this request!';
       return;
     }
-    /////
 
 
-    // Variabile che conterrà lo stato della richiesta in base all'importo approvato
+    /** Variabile che conterrà lo stato della richiesta in base all'importo approvato */
     let status: RequestStatus;
 
 
-    // Controllo se l'importo approvato è inferiore all'importo totale richiesto 
+    /** Controllo se l'importo approvato è inferiore all'importo totale richiesto */
     if (approvedAmount < request.totalRequestedAmount) {
       status = RequestStatus.PARTIAL_APPROVED;
     } else {
@@ -188,7 +187,7 @@ export class RequestDetail implements OnInit {
     }
 
 
-    // Aggiorno la richiesta con lo stato calcolato (parziale o approvato) e l'importo approvato
+    /** Aggiorno la richiesta con lo stato calcolato (parziale o approvato) e l'importo approvato */
     const updatedRequest: RefundRequest = {
 
       ...request,
@@ -201,11 +200,11 @@ export class RequestDetail implements OnInit {
     };
 
 
-    // Aggiorno lo stato della richiesta nell'interfaccia utente
+    /** Aggiorno lo stato della richiesta nell'interfaccia utente */
     this.request.set(updatedRequest);
 
 
-    // Invio la richiesta aggiornata al server per salvare le modifiche
+    /** Invio la richiesta aggiornata al server per salvare le modifiche */
     this.refundRequestService
       .updateRequest(updatedRequest.id!, updatedRequest)
       .subscribe({
@@ -217,20 +216,20 @@ export class RequestDetail implements OnInit {
   }
 
 
-  // METODO PER RIFIUTARE LA RICHIESTA DI RIMBORSO
+  /** METODO PER RIFIUTARE LA RICHIESTA DI RIMBORSO */
   rejectRequest(): void {
 
-    // Ottengo la richiesta corrente dal contesto locale (interfaccia utente)
+    /** Ottengo la richiesta corrente dal contesto locale (interfaccia utente) */
     const request = this.request();
 
 
-    // Controllo se la richiesta esiste, altrimenti esco dal metodo
+    /** Controllo se la richiesta esiste, altrimenti esco dal metodo */
     if (!request) {
       return;
     }
 
 
-    // Creo un nuovo oggetto RefundRequest aggiornato con lo stato rifiutato e le info dal form
+    /** Creo un nuovo oggetto RefundRequest aggiornato con lo stato rifiutato e le info dal form */
     const updatedRequest: RefundRequest = {
 
       ...request,
@@ -242,11 +241,11 @@ export class RequestDetail implements OnInit {
     };
 
 
-    // Aggiorno lo stato della richiesta nell'interfaccia utente prima di inviarla al server
+    /** Aggiorno lo stato della richiesta nell'interfaccia utente prima di inviarla al server */
     this.request.set(updatedRequest);
 
 
-    // Invio la richiesta aggiornata al server per salvare le modifiche
+    /** Invio la richiesta aggiornata al server per salvare le modifiche */
     this.refundRequestService
       .updateRequest(updatedRequest.id!, updatedRequest)
       .subscribe({
@@ -258,26 +257,26 @@ export class RequestDetail implements OnInit {
   }
 
 
-  // SIGNAL PER LA CONFIGURAZIONE DELL'APPLICAZIONE
+  /** SIGNAL PER LA CONFIGURAZIONE DELL'APPLICAZIONE */
   config = signal<AppConfig>(
     this.route.snapshot.data['config']
   )
 
 
-  // COMPUTED DELLE CATEGORIE DI SPESA
+  /** COMPUTED DELLE CATEGORIE DI SPESA */
   expenseCategories = computed(
     () => this.config().expenseLimits
   )
 
 
-  // METODO PER OTTENERE L'IMPORTO MASSIMO CONSENTITO PER UNA CATEGORIA DI SPESA
+  /** METODO PER OTTENERE L'IMPORTO MASSIMO CONSENTITO PER UNA CATEGORIA DI SPESA */
   getMaxAmount(categoryName: string): number {
     return this.expenseCategories()
       .find(c => c.name === categoryName)?.maxAmount ?? 0;
   }
 
 
-  // CALCOLO DELL'IMPORTO CONSENTITO TOTALE
+  /** CALCOLO DELL'IMPORTO CONSENTITO TOTALE */
   readonly totalAllowedAmount = computed(() => {
 
     const request = this.request();
@@ -296,7 +295,7 @@ export class RequestDetail implements OnInit {
   });
 
 
-  // CALCOLO DELL'IMPORTO RICHIESTO TOTALE
+  /** CALCOLO DELL'IMPORTO RICHIESTO TOTALE */
   readonly totalRequestedAmount = computed(() => {
 
     const request = this.request();
@@ -312,7 +311,7 @@ export class RequestDetail implements OnInit {
   });
 
 
-  // METODO PER INIZIARE LA REVISIONE DI UNA RICHIESTA
+  /** METODO PER INIZIARE LA REVISIONE DI UNA RICHIESTA */
   startReview(): void {
 
     const request = this.request();
@@ -324,7 +323,7 @@ export class RequestDetail implements OnInit {
     this.reviewMode.set(true);
 
 
-    // Auto-compilazione degli importi approvati e cambio stato
+    /** Auto-compilazione degli importi approvati e cambio stato */
     if (request.status === RequestStatus.PENDING) {
 
       const updatedRequest: RefundRequest = {
@@ -347,9 +346,9 @@ export class RequestDetail implements OnInit {
         .subscribe();
     }
 
-  }
+  };
 
-}
+};
 
 
 

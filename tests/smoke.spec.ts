@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 
+/** TEST DI FUMO PER VERIFICARE IL CARICAMENTO DELL'APPLICAZIONE */
 test('application loads', async ({ page }) => {
-    await page.goto('/');
-    await expect(page).toHaveURL(/localhost.4200/)
+    await page.goto('/'); // Vai alla pagina principale dell'applicazione
+    await expect(page).toHaveURL(/localhost.4200/); // Verifica che l'URL sia corretto
 });
 
 

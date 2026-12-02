@@ -4,12 +4,15 @@
 import { test, expect } from '@playwright/test';
 
 
+/** DESCRIZIONE DEL TEST: L'EMPLOYEE PUÒ CREARE E INVIARE UNA NUOVA RICHIESTA */
 test.describe('New Request Flow', () => {
 
     test('employee can create and submit a request', async ({ page }) => {
 
-          test.setTimeout(120000);  // Imposta il timeout del test a 120000 ms (2 minuti) 
-         // Se nel playwright.config.ts è già impostato un timeout, questo valore sovrascriverà quello globale per questo test specifico.
+        /** Timeout di 2 minuti */
+        test.setTimeout(120000);  // Imposta il timeout del test a 120000 ms (2 minuti) 
+        // Se nel playwright.config.ts è già impostato un timeout, questo valore sovrascriverà quello globale per questo test specifico.
+
 
         // Login
         await page.goto('/');

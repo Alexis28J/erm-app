@@ -8,30 +8,31 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 
-//Responsabile delle richieste di rimborso
+/** Responsabile delle richieste di rimborso */
 export class RefundRequestService {
 
   private readonly apiUrl = `${environment.apiUrl}/refundRequests`;
 
 
-  // INIEZIONE DELLE DIPENDENZE TRAMITE IL COSTRUTTORE
+  /** INIEZIONE DELLE DIPENDENZE TRAMITE IL COSTRUTTORE */
   constructor(private http: HttpClient) { }
 
 
-  // METODO PER OTTENERE TUTTE LE RICHIESTE DI RIMBORSO
+  /** METODO PER OTTENERE TUTTE LE RICHIESTE DI RIMBORSO */
   getRequests(): Observable<RefundRequest[]> {
     return this.http.get<RefundRequest[]>(this.apiUrl);
   }
 
 
-  // METODO PER OTTENERE UNA RICHIESTA TRAMITE ID
+  /** METODO PER OTTENERE UNA RICHIESTA TRAMITE ID */
   getRequestById(id: string): Observable<RefundRequest> {
     return this.http.get<RefundRequest>(`${this.apiUrl}/${id}`);
   }
 
 
-  // METODO PER OTTENERE 1 O PIÙ RICHIESTE DI UN UTENTE TRAMITE IL SUO ID
-  // Nota: Qui un dipendente può avere più richieste
+  /** METODO PER OTTENERE 1 O PIÙ RICHIESTE DI UN UTENTE TRAMITE IL SUO ID
+   * Nota: Qui un dipendente può avere più richieste
+   */
   getRequestsByUserId(userId: string): Observable<RefundRequest[]> {
     return this.http.get<RefundRequest[]>
       (`${this.apiUrl}?userId=${userId}`);
@@ -39,7 +40,7 @@ export class RefundRequestService {
   }
 
 
-  // METODO PER CREARE UNA NUOVA RICHIESTA DI RIMBORSO
+  /** METODO PER CREARE UNA NUOVA RICHIESTA DI RIMBORSO */
   createRequest(request: RefundRequest): Observable<RefundRequest> {
     return this.http.post<RefundRequest>(
       this.apiUrl,
@@ -48,7 +49,7 @@ export class RefundRequestService {
   }
 
 
-  // METODO PER AGGIORNARE UNA RICHIESTA DI RIMBORSO
+  /** METODO PER AGGIORNARE UNA RICHIESTA DI RIMBORSO */
   updateRequest(
     id: string,
     request: RefundRequest
@@ -60,7 +61,7 @@ export class RefundRequestService {
   }
 
 
-  // METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO
+  /** METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO */
   deleteRequest(
     id: string
   ): Observable<void> {
@@ -68,7 +69,7 @@ export class RefundRequestService {
       `${this.apiUrl}/${id}`
     );
   }
-  
+
 }
 
 

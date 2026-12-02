@@ -5,7 +5,7 @@ export class RequestList {
 
   constructor() {
 
-    // DEFINIZIONE DEL FILTRO DI RICERCA PERSONALIZZATO PER LA TABELLA
+    /** DEFINIZIONE DEL FILTRO DI RICERCA PERSONALIZZATO PER LA TABELLA */
     this.dataSource.filterPredicate = (request, filter) => {  // filterPredicate è la funzione di Angular Material utilizzata per determinare se una riga della tabella corrisponde al filtro di ricerca
 
       const searchableText = [
@@ -21,7 +21,8 @@ export class RequestList {
       // Perché non metto il filterPredicate dentro l'effect? Perché il filterPredicate deve essere definito una sola volta, non ogni volta che i dati cambiano.
     };
 
-    // EFFECT PER AGGIORNARE LA TABELLA QUANDO LA RISORSA DELLE RICHIESTE DI RIMBORSO CAMBIA
+
+    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO LA RISORSA DELLE RICHIESTE DI RIMBORSO CAMBIA */
     effect(() => {
 
       const currentRequests = this.requestResource();
@@ -83,12 +84,13 @@ export class RequestList {
 
   }
 
-  // Riferimento (inject) al ChangeDetectorRef per forzare il rilevamento delle modifiche
-  private cdr = inject(ChangeDetectorRef);// Serve per forzare il controllo del DOM dopo il cambio dati
-  // In altre parole, il ChangeDetectorRef viene utilizzato per forzare il rilevamento dei cambiamenti nel DOM quando i dati della tabella vengono aggiornati.
+  /** RIFERIMENTO (inject) AL ChangeDetectorRef PER FORZARE IL RILEVAMENTO DELLE MODIFICHE */
+  private cdr = inject(ChangeDetectorRef); 
+  // ChangeDetectorRef è un servizio di Angular che permette di rilevare e applicare manualmente i cambiamenti nel componente.
+  // Nel contesto di questo componente, viene utilizzato per forzare l'aggiornamento della vista quando i dati cambiano.
 
 
-  // Riferimenti classici (non più setter complessi)
+  /** RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE */
   // Con questi riferimenti classici, possiamo collegare facilmente il sort e il paginator al dataSource senza dover usare setter complessi
   @ViewChild(MatSort) sortComponent!: MatSort;   //  sortComponent è il riferimento al componente MatSort presente nel DOM
   // sortComponent!: MatSort indica che questa proprietà sarà inizializzata con il riferimento al componente MatSort presente nel DOM
@@ -97,26 +99,22 @@ export class RequestList {
   // paginatorComponent!: MatPaginator indica che questa proprietà sarà inizializzata con il riferimento al componente MatPaginator presente nel DOM
 
 
-  // FONTE DEI DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO
+  /** FONTE DEI DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO */
   dataSource = new MatTableDataSource<RefundRequest>();  // Fonte dei dati per la tabella delle richieste di rimborso
 
 
-  // INIEZIONI DI SERVIZI
+  /** INIEZIONI DI SERVIZI */
   private refundRequestService = inject(RefundRequestService);
   private router = inject(Router);
-
-  private cdr = inject(ChangeDetectorRef);  
-  // ChangeDetectorRef è un servizio di Angular che permette di rilevare e applicare manualmente i cambiamenti nel componente.
-  // Nel contesto di questo componente, viene utilizzato per forzare l'aggiornamento della vista quando i dati cambiano.
-
   private excelExportService = inject(ExcelExportService);
   private userService = inject(UserService);
 
 
-  // Segnale per memorizzare le richieste di rimborso
+  /** SEGNALE PER MEMORIZZARE LE RICHIESTE DI RIMBORSO */
   requests = signal<RefundRequest[]>([]);
 
-  // Segnale per memorizzare la risorsa delle richieste di rimborso
+
+  /** SEGNALE PER MEMORIZZARE LA RISORSA DELLE RICHIESTE DI RIMBORSO */
   requestResource = toSignal(
     //this.refundRequestService.getAllRequests(),
     this.refundRequestService.getRequests(),
@@ -138,7 +136,7 @@ export class RequestList {
 
 
 
-  // METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO
+  /** METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO */
   viewDetails(id: string): void {
 
     this.router.navigate([
@@ -148,7 +146,7 @@ export class RequestList {
   }
 
 
-  // COLONNE DELLA TABELLA
+  /** COLONNE DELLA TABELLA */
   displayedColumns = [
     'month',
     'creationDate',
@@ -158,12 +156,12 @@ export class RequestList {
   ];
 
 
-  // SEGNALE PER MEMORIZZARE IL VALORE DEL FILTRO DI RICERCA
+  /** SEGNALE PER MEMORIZZARE IL VALORE DEL FILTRO DI RICERCA */
   // Segnale che memorizza il valore corrente del filtro di ricerca. Viene aggiornato ogni volta che l'utente digita nel campo di ricerca.
   filterValue = signal('');
 
 
-  // METODO PER AGGIORNARE IL FILTRO DI RICERCA
+  /** METODO PER AGGIORNARE IL FILTRO DI RICERCA */
   // Questo metodo viene chiamato quando l'utente digita nel campo di ricerca e aggiorna il filtro della tabella.
   updateFilter(event: Event): void {  
 
@@ -186,7 +184,7 @@ export class RequestList {
       // 4. Angular Material utilizza `filterPredicate` per determinare quali righe della tabella corrispondono al filtro.
 
 
-  // SEGNALE PER MEMORIZZARE GLI UTENTI
+  /** SEGNALE PER MEMORIZZARE GLI UTENTI */
   // Questo segnale memorizza gli utenti recuperati dal servizio UserService.
   // L'observable restituito dal servizio viene convertito in un segnale utilizzando toSignal.
   users = toSignal(
@@ -197,7 +195,7 @@ export class RequestList {
   )
 
 
-  // METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL
+  /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
   // Questo metodo utilizza il servizio ExcelExportService per esportare le richieste di rimborso correnti in un file Excel
   exportRequests(): void {
 

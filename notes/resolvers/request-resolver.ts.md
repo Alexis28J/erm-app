@@ -17,19 +17,28 @@ import { RefundRequest } from '../core/interfaces/refund-request';
 import { inject } from '@angular/core';
 import { RefundRequestService } from '../core/services/refund-request.service';
 
+
 // ResolveFn è un tipo di funzione fornito da Angular Router che rappresenta un resolver. 
 // La funzione deve restituire un valore o un Observable/Promise che risolve (fornisce) il valore necessario per la rotta.
 // In questo caso, il resolver recupera i dettagli di una richiesta di rimborso basata sull'ID fornito nei parametri della rotta.
 
+
+  /** INIIZIALIZZAZIONE DEL SERVIZIO DI RICHIESTE DI RIMBORSO */
   const refundRequestService = inject(RefundRequestService); // Inietto il servizio per le richieste di rimborso
 
+
+  /** ESTRAZIONE DELL'ID DELLA RICHIESTA DAI PARAMETRI DEL ROUTE */
   const id = route.paramMap.get('id'); // Recupero l'ID della richiesta dai parametri della rotta
 
+
+  /** CONTROLLA CHE L'ID DELLA RICHIESTA SIA PRESENTE */
   if (!id) {   // Se l'ID non è presente nei parametri della rotta, genero un errore
     throw new Error('Request id not found');  // throw è un'istruzione che genera un'eccezione 
     // e interrompe l'esecuzione del codice corrente
   }
 
+
+  /** RECUPERO DELLA RICHIESTA DI RIMBORSO DAL SERVIZIO */
   return refundRequestService.getRequestById(id); // Chiamo il servizio per ottenere i dettagli della richiesta basata sull'ID
 ```
 

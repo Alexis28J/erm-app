@@ -18,11 +18,11 @@ import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
 })
 export class HrDashboard {
 
-  // INIEZIONI DI DIPENDENZE
+  /** INIEZIONI DI DIPENDENZE */
   private authService = inject(AuthService);
 
 
-  // VARIABILE CHE CONTIENE L'UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) 
+  /** VARIABILE CHE CONTIENE L'UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) */
   currentUser: User | null = this.authService.getCurrentUser();
 
 }

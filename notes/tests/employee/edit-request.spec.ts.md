@@ -4,8 +4,8 @@
 import test, { expect, Page } from "@playwright/test";
 
 
-// FUNZIONE PER APRIRE LA PRIMA RICHIESTA IN BOZZA (DRAFT) NELLA LISTA DELLE RICHIESTE
-// SCORRE LE PAGINE FINO A TROVARE UNA RICHIESTA IN BOZZA E LA APRE PER LA MODIFICA
+/** FUNZIONE PER APRIRE LA PRIMA RICHIESTA IN BOZZA (DRAFT) NELLA LISTA DELLE RICHIESTE 
+ *  SCORRE LE PAGINE FINO A TROVARE UNA RICHIESTA IN BOZZA E LA APRE PER LA MODIFICA */
 async function openFirstDraft(page: Page) {
 
     // Itera sulle righe della tabella finché non trova una richiesta in bozza
@@ -53,11 +53,14 @@ async function openFirstDraft(page: Page) {
 }
 
 
+/** DESCRIZIONE DEL TEST: L'EMPLOYEE PUÒ MODIFICARE E INVIARE UNA RICHIESTA IN BOZZA */
 test.describe('Edit Request Flow', () => {
 
     test('employee can edit and submit a draft request', async ({ page }) => {
 
+        /** Timeout di 2 minuti */
         test.setTimeout(120000);
+
 
         // Login
         await page.goto('/');
