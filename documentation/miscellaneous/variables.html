@@ -1,0 +1,723 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#appConfig" title="src/app/app.config.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>appConfig</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.development.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.development.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#routes" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>routes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#translations" title="src/app/core/i18n/translations.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>translations</b>&nbsp;&nbsp;&nbsp;(src/.../translations.ts)</span></a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/app/app.config.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appConfig"></a>
+                    <span class="name">
+                        <span ><b>appConfig</b></span>
+                        <a href="#appConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../components/App.html" target="_self" >ApplicationConfig</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  providers: [
+    provideHttpClient(),
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes)
+  ]
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>CONFIGURAZIONE DELL&#39;APPLICAZIONE: 
+Questa configurazione definisce i provider principali dell&#39;applicazione, 
+inclusi il client HTTP, i listener globali per gli errori del browser e il router.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.development.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+
+  /** AMBIENTE DI SVILUPPO */
+  production: false,
+
+
+  /** DIMENSIONE MASSIMA DI UPLOAD IN MB */
+  maxUploadSizeMb: 5,
+
+
+  /** TIPI DI FILE CONSENTITI PER L&#x27;UPLOAD */
+  allowedFileTypes: [
+    &#x27;image/jpeg&#x27;,
+    &#x27;image/png&#x27;,
+    &#x27;application/pdf&#x27;
+  ],
+
+
+  /** URL DELL&#x27;API */
+  apiUrl: &#x27;https://6a95877afa33b37f821ac0c9.mockapi.io/&#x27;
+
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routes"></a>
+                    <span class="name">
+                        <span ><b>routes</b></span>
+                        <a href="#routes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/router/Routes" target="_blank" >Routes</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+
+    {
+        path: &#x27;&#x27;,
+        component: Home,
+        title: &#x27;J-ERM App: Home&#x27;
+    },
+    {
+        path: &#x27;login&#x27;,
+        loadComponent: () &#x3D;&gt;
+            &quot;import(&#x27;./features/login/login/login&#x27;)\r\n\
+                .then(m &#x3D;&gt; m.Login)&quot;,
+        title: &#x27;J-ERM App: Login&#x27;
+    },
+    {
+        path: &#x27;reset-password&#x27;,
+        loadComponent: () &#x3D;&gt;
+            &quot;import(&#x27;./features/login/reset-password/reset-password&#x27;)\r\n\
+                .then(c &#x3D;&gt; c.ResetPassword)&quot;,
+        title: &#x27;J-ERM App: Reset Password&#x27;
+    },
+    {  /** AREA EMPLOYEE */
+        path: &#x27;employee&#x27;,
+        component: EmployeeLayout,
+        canActivate: [authGuard, roleGuard],
+        data: {
+            role: &#x27;EMPLOYEE&#x27;
+        },
+        children: [
+
+            {
+                path: &#x27;dashboard&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/employee/employee-dashboard/employee-dashboard&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.EmployeeDashboard)&quot;,
+                title: &#x27;Employee Area: Dashboard&#x27;
+            },
+
+            {
+                path: &#x27;request-list&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/employee/request-list/request-list&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.RequestList)&quot;,
+                title: &#x27;Employee Area: Request List&#x27;
+            },
+
+            {
+                path: &#x27;request-details/:id&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/employee/request-details/request-details&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.RequestDetails)&quot;,
+                title: &#x27;Employee Area: Request Details&#x27;,
+                resolve: {
+                    config: configResolver
+                }
+            },
+
+            {
+                path: &#x27;edit-request/:id&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/employee/edit-request/edit-request&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.EditRequest)&quot;,
+                title: &#x27;Employee Area: Edit Request&#x27;,
+                resolve: {
+                    config: configResolver,
+                    request: requestResolver
+                }
+            },
+
+            {
+                path: &#x27;new-request&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/employee/new-request/new-request&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.NewRequest)&quot;,
+                title: &#x27;Employee Area: New Request&#x27;,
+                resolve: {
+                    config: configResolver
+                }
+            }
+
+        ]
+    },
+    {   /** AREA HR */
+        path: &#x27;hr&#x27;,
+        component: HrLayout,
+        canActivate: [authGuard, roleGuard],
+        data: {
+            role: &#x27;HR&#x27;
+        },
+        children: [
+
+            {
+                path: &#x27;settings&#x27;,
+                component: HrSettings,
+                title: &#x27;HR Area: Settings&#x27;
+            },
+            {
+                path: &#x27;settings/expense-limits&#x27;,
+                component: ExpenseLimitsSettings,
+                title: &#x27;HR Area: Expense Limits Settings&#x27;,
+                resolve: {
+                    config: configResolver
+                }
+            },
+            {
+                path: &#x27;settings/user-management&#x27;,
+                component: UserManagement,
+                title: &#x27;HR Area: User Management&#x27;
+            },
+            {
+                path: &#x27;dashboard&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/hr/hr-dashboard/hr-dashboard&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.HrDashboard)&quot;,
+                title: &#x27;HR Area: Dashboard&#x27;
+            },
+
+            {
+                path: &#x27;request-list&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/hr/request-list/request-list&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.RequestList)&quot;,
+                title: &#x27;HR Area: Request List&#x27;
+            },
+
+            {
+                path: &#x27;request-details/:id&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/hr/request-detail/request-detail&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.RequestDetail)&quot;,
+                title: &#x27;HR Area: Request Details&#x27;,
+                resolve: {
+                    config: configResolver
+                }
+            },
+
+            {
+                path: &#x27;employee-list&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/hr/employee-list/employee-list&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.EmployeeList)&quot;,
+                title: &#x27;HR Area: Employee List&#x27;
+            },
+
+            {
+                path: &#x27;employee-details/:id&#x27;,
+                loadComponent: () &#x3D;&gt;
+                    &quot;import(\r\n\
+                        &#x27;./features/hr/employee-details/employee-details&#x27;\r\n\
+                    ).then(m &#x3D;&gt; m.EmployeeDetails)&quot;,
+                title: &#x27;HR Area: Employee Details&#x27;
+            }
+
+        ]
+    },
+    {
+        path: &#x27;**&#x27;,
+        redirectTo: &#x27;&#x27;
+    }
+
+]</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/i18n/translations.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="translations"></a>
+                    <span class="name">
+                        <span ><b>translations</b></span>
+                        <a href="#translations"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+
+    /** ITALIANO */
+    it: {
+        /** HOME */
+        home: {
+            navbar: { personalArea: &#x27;Area personale&#x27; },
+            dashboard: {
+                title: &#x27;Gestione Rimborso Spese&#x27;,
+                text1: &#x27;Questa sezione consente ai dipendenti di gestire in modo efficiente le proprie richieste di rimborso spese.&#x27;,
+                text2: &#x27;I dipendenti possono inoltrare richieste, mentre il dipartimento delle risorse umane può esaminarle e approvarle.&#x27;,
+                text3: &#x27;Ci auguriamo che questo sistema sia vantaggioso sia per i dipendenti che per il dipartimento delle risorse umane.&#x27;,
+                text4: &#x27;Grazie per utilizzare il nostro sistema e buona giornata!&#x27;,
+                login: &#x27;Accedi&#x27;
+            }
+        },
+        /** LOGIN */
+        login: {
+            title: &#x27;Accedi a&#x27;,
+            login: &#x27;Accedi&#x27;,
+            back: &#x27;Torna alla Home&#x27;,
+            resetPassword: &#x27;Nuova password&#x27;
+        },
+        /** EMPLOYEE */
+        employee: {
+            navbar: { exit: &#x27;Esci&#x27; },
+            menu: {
+                myRequests: &#x27;Le mie richieste&#x27;,
+                newRequest: &#x27;Nuova richiesta&#x27;
+            },
+            dashboard: {
+                title: &#x27;Area dipendenti&#x27;,
+                welcome: &#x27;Benvenuto/a, caro/a&#x27;,
+                text1: &#x27;Qui può gestire le sue richieste di rimborso.&#x27;,
+                text2: &#x27;Clicchi in &quot;Nuova richiesta&quot; per crearne una nuova, oppure in &quot;Le mie richieste&quot; per visualizzare quelle già inviate.&#x27;,
+                text3: &#x27;Inoltre, se preferisce, può navigare attraverso le diverse sezioni usando il menu in alto (▾).&#x27;,
+                text4: &#x27;Grazie per utilizzare il nostro sistema e vi auguriamo una giornata produttiva!&#x27;,
+                newRequest: &#x27;Nuova richiesta&#x27;,
+                myRequests: &#x27;Le mie richieste&#x27;
+            }
+        },
+        /** HR */
+        hr: {
+            navbar: { exit: &#x27;Esci&#x27; },
+            menu: {
+                requestList: &#x27;Elenco richieste&#x27;,
+                EmployeeList: &#x27;Elenco dipendenti&#x27;,
+                settings: &#x27;Impostazioni&#x27;
+            },
+            dashboard: {
+                title: &#x27;Area HR&#x27;,
+                welcome: &#x27;Benvenuto/a, caro/a&#x27;,
+                text1: &#x27;In quest\&#x27;area potrai esaminare e approvare le richieste di rimborso spese.&#x27;,
+                text2: &#x27;Puoi gestire le richieste e i dipendenti tramite le azioni qui sotto.&#x27;,
+                text3: &#x27;Inoltre, se preferisci, puoi navigare tra le diverse sezioni tramite il menu qui sopra (▾).&#x27;,
+                text4: &#x27;Grazie per utilizzare il nostro sistema e vi auguriamo una giornata produttiva!&#x27;,
+                requestList: &#x27;Elenco richieste&#x27;,
+                employeeList: &#x27;Elenco dipendenti&#x27;
+            }
+        }
+    },
+
+    /** INGLESE */
+    en: {
+        /** HOME */
+        home: {
+            navbar: { personalArea: &#x27;Personal Area&#x27; },
+            dashboard: {
+                title: &#x27;Expense Reimbursement Management&#x27;,
+                text1: &#x27;This section allows employees to manage their expense reimbursement requests efficiently.&#x27;,
+                text2: &#x27;Employees can submit requests, while the HR department can review and approve them.&#x27;,
+                text3: &#x27;We hope this system will be beneficial for both employees and the HR department.&#x27;,
+                text4: &#x27;Thank you for using our system and have a great day!&#x27;,
+                login: &#x27;Login&#x27;
+            }
+        },
+        /** LOGIN */
+        login: {
+            title: &#x27;Login to&#x27;,
+            login: &#x27;Login&#x27;,
+            back: &#x27;Back to Home&#x27;,
+            resetPassword: &#x27;Reset Password&#x27;
+        },
+        /** EMPLOYEE */
+        employee: {
+            navbar: { exit: &#x27;Exit&#x27; },
+            menu: {
+                myRequests: &#x27;My Requests&#x27;,
+                newRequest: &#x27;New Request&#x27;
+            },
+            dashboard: {
+                title: &#x27;Employee Area&#x27;,
+                welcome: &#x27;Welcome, dear&#x27;,
+                text1: &#x27;Here you can manage your reimbursement requests.&#x27;,
+                text2: &#x27;Click on &quot;New Request&quot; to create a new one, or on &quot;My Requests&quot; to view the ones already submitted.&#x27;,
+                text3: &#x27;Also, if you prefer, you can navigate through the different sections using the top menu (▾).&#x27;,
+                text4: &#x27;Thank you for using our system and we wish you a productive day!&#x27;,
+                newRequest: &#x27;New Request&#x27;,
+                myRequests: &#x27;My Requests&#x27;
+            }
+        },
+        /** HR */
+        hr: {
+            navbar: { exit: &#x27;Exit&#x27; },
+            menu: {
+                requestList: &#x27;Request List&#x27;,
+                EmployeeList: &#x27;Employee List&#x27;,
+                settings: &#x27;Settings&#x27;
+            },
+            dashboard: {
+                title: &#x27;HR Area&#x27;,
+                welcome: &#x27;Welcome, dear&#x27;,
+                text1: &#x27;In this area you will be able to review and approve expense reimbursement requests. &#x27;,
+                text2: &#x27;You can manage requests and employees through the actions below.&#x27;,
+                text3: &#x27;Also, if you prefer, you can navigate through the different sections using the top menu (▾).&#x27;,
+                text4: &#x27;Thank you for using our system and we wish you a productive day!&#x27;,
+                requestList: &#x27;Request List&#x27;,
+                employeeList: &#x27;Employee List&#x27;
+            }
+        }
+    }
+} as const</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

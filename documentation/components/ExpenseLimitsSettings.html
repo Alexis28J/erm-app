@@ -1,0 +1,1563 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ExpenseLimitsSettings</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/hr/expense-limits-settings/expense-limits-settings.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-expense-limits-settings</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>    <code>MatCardModule</code>
+</div>
+                        <div>    <code>MatTableModule</code>
+</div>
+                        <div>    <code>MatInputModule</code>
+</div>
+                        <div>    <code>MatCheckboxModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>    <code>MatTooltipModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./expense-limits-settings.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./expense-limits-settings.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatCardModule</code>
+                                </li>
+                                <li>
+                                        <code>MatTableModule</code>
+                                </li>
+                                <li>
+                                        <code>MatInputModule</code>
+                                </li>
+                                <li>
+                                        <code>MatCheckboxModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                        <code>MatTooltipModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#cdr" >cdr</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#config" >config</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#configService" >configService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#fb" >fb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#notification" >notification</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildExpenseLimitForm" >buildExpenseLimitForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#importExpenseLimits" >importExpenseLimits</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#save" >save</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#expenseLimits" >expenseLimits</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:30</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildExpenseLimitForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildExpenseLimitForm</b></span>
+                        <a href="#buildExpenseLimitForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildExpenseLimitForm(limits: ExpenseLimit[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="254"
+                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:254</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>limits</td>
+                                            <td>
+                                                        <code>ExpenseLimit[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://angular.dev/api/forms/FormArray" target="_blank" >FormArray</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="importExpenseLimits"></a>
+                    <span class="name">
+                        <span ><b>importExpenseLimits</b></span>
+                        <a href="#importExpenseLimits"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>importExpenseLimits(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:133</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="save"></a>
+                    <span class="name">
+                        <span ><b>save</b></span>
+                        <a href="#save"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>save()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:103</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cdr"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>cdr</b></span>
+                        <a href="#cdr"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:75</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIETTAZIONE DEL CHANGE DETECTOR REF</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="config"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>config</b></span>
+                        <a href="#config"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.configService.config</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:87</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="configService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>configService</b></span>
+                        <a href="#configService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ConfigService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:63</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    &#x27;category&#x27;,
+    &#x27;maxAmount&#x27;,
+    &#x27;receiptRequired&#x27;
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:79</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fb"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>fb</b></span>
+                        <a href="#fb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:59</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIETTAZIONE DEL FORM BUILDER</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.fb.group({
+    expenseLimits: this.fb.array([])
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="91" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:91</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIZIALIZZAZIONE DEL FORM REATTIVO</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notification"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>notification</b></span>
+                        <a href="#notification"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Notification)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:67</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIETTAZIONE DEL SERVIZIO DI NOTIFICHE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:71</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIETTAZIONE DEL ROUTER</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="expenseLimits"></a>
+                        <span class="name"><b>expenseLimits</b><a href="#expenseLimits"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>expenseLimits()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:97</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>GETTER PER L&#39;ARRAY REATTIVO DEI LIMITI DI SPESE</p>
+</div>
+
+                                <div class="io-description">
+                                    <b>Returns : </b>    <code>FormArray&lt;any&gt;</code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, effect, inject } from &#x27;@angular/core&#x27;;
+import { AppConfig } from &#x27;../../../core/interfaces/app-config&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { FormBuilder, FormArray } from &#x27;@angular/forms&#x27;;
+import { ConfigService } from &#x27;../../../core/services/config-service&#x27;;
+import { ExpenseLimit } from &#x27;../../../core/interfaces/expense-limit&#x27;;
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatTableModule } from &#x27;@angular/material/table&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatCheckboxModule } from &#x27;@angular/material/checkbox&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import * as XLSX from &#x27;xlsx&#x27;;
+
+
+@Component({
+  imports: [CommonModule, ReactiveFormsModule, MatCardModule,
+    MatTableModule, MatInputModule, MatCheckboxModule,
+    MatIconModule, MatButtonModule, MatTooltipModule,
+    RouterLink],
+  selector: &#x27;app-expense-limits-settings&#x27;,
+  styleUrls: [&#x27;./expense-limits-settings.scss&#x27;],
+  templateUrl: &#x27;./expense-limits-settings.html&#x27;,
+})
+export class ExpenseLimitsSettings {
+
+  constructor() {
+
+    /** EFFECT CHE OSSERVA IL SIGNAL DELLA CONFIGURAZIONE HR 
+     * E AGGIORNA I LIMITI DI SPESA DI CONSEGUENZA */
+    effect(() &#x3D;&gt; {
+
+      const config &#x3D; this.config();
+
+      if (!config) {
+        return;
+      }
+
+      this.form.setControl(
+        &#x27;expenseLimits&#x27;,
+        this.buildExpenseLimitForm(
+          config.expenseLimits
+        )
+      );
+
+      this.cdr.detectChanges();
+
+    });
+
+  }
+
+
+  /** INIETTAZIONE DEL FORM BUILDER */
+  private readonly fb &#x3D; inject(FormBuilder);
+
+
+  /** INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR */
+  private readonly configService &#x3D; inject(ConfigService);
+
+
+  /** INIETTAZIONE DEL SERVIZIO DI NOTIFICHE */
+  private readonly notification &#x3D; inject(Notification);
+
+
+  /** INIETTAZIONE DEL ROUTER */
+  private readonly router &#x3D; inject(Router);
+
+
+  /** INIETTAZIONE DEL CHANGE DETECTOR REF */
+  private readonly cdr &#x3D; inject(ChangeDetectorRef);
+
+
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE */
+  displayedColumns &#x3D; [
+    &#x27;category&#x27;,
+    &#x27;maxAmount&#x27;,
+    &#x27;receiptRequired&#x27;
+  ]
+
+
+  /** SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR */
+  readonly config &#x3D; this.configService.config;
+
+
+  /** INIZIALIZZAZIONE DEL FORM REATTIVO */
+  form &#x3D; this.fb.group({
+    expenseLimits: this.fb.array([])
+  });
+
+
+  /** GETTER PER L&#x27;ARRAY REATTIVO DEI LIMITI DI SPESE */
+  get expenseLimits(): FormArray&lt;any&gt; {
+    return this.form.controls.expenseLimits;
+  }
+
+
+  /** METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR */
+  save(): void {
+
+    const currentConfig &#x3D; this.config();
+
+    if (!currentConfig) {
+      this.notification.error(&#x27;No configuration available.&#x27;);
+      return;
+    }
+
+    const updatedConfig: AppConfig &#x3D; {
+      ...currentConfig,
+      expenseLimits: (this.form.getRawValue().expenseLimits as ExpenseLimit[] ?? [])
+    };
+
+    this.configService
+      .updateConfig(updatedConfig)
+      .subscribe({
+        next: (config) &#x3D;&gt; {
+          this.configService.setConfig(config);
+          this.notification.success(&#x27;Configuration saved successfully.&#x27;);
+          this.router.navigate([&#x27;/hr/settings&#x27;]);
+        },
+        error: (err) &#x3D;&gt; {
+          this.notification.error(&#x27;Failed to save configuration.&#x27;);
+        }
+      });
+  }
+
+
+  /** METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL */
+  importExpenseLimits(
+    event: Event
+  ): void {
+
+    const config &#x3D; this.config();
+
+    if (!config) {
+      this.notification.error(&#x27;Configuration not loaded&#x27;);
+      return;
+    }
+
+    const file &#x3D; (event.target as HTMLInputElement).files?.[0];
+
+    if (!file) {
+      this.notification.error(&#x27;No file selected&#x27;);
+      return;
+    }
+
+
+    /** Lettura del file Excel */
+    const reader &#x3D; new FileReader();
+
+    reader.onload &#x3D; (e) &#x3D;&gt; {
+
+      try {
+
+        const arrayBuffer &#x3D; e.target?.result as ArrayBuffer;
+
+        const workbook &#x3D; XLSX.read(arrayBuffer, { type: &#x27;array&#x27; });
+
+        const worksheet &#x3D; workbook.Sheets[workbook.SheetNames[0]];
+
+        const rawData &#x3D; XLSX.utils.sheet_to_json(worksheet);
+
+
+        /** Conversione dei dati raw in oggetti di tipo ExpenseLimit */
+        const limits: ExpenseLimit[] &#x3D;
+          rawData.map((row: any) &#x3D;&gt; {
+
+            const existingLimit &#x3D; config.expenseLimits.find(
+              limit &#x3D;&gt; limit.name &#x3D;&#x3D;&#x3D; row.Name
+            );
+
+            return {
+              id: existingLimit?.id ?? crypto.randomUUID(),
+              name: row.Name?.trim(),
+              maxAmount: Number(row.MaxAmount),
+              receiptRequired: row.ReceiptRequired &#x3D;&#x3D;&#x3D; true ||
+                row.ReceiptRequired &#x3D;&#x3D;&#x3D; &#x27;true&#x27;
+            };
+
+          });
+
+
+        /** Validazione dei limiti di spese importati */
+        const hasInvalidRows &#x3D; limits.some(limit &#x3D;&gt; !limit.name || isNaN(limit.maxAmount) ||
+          limit.maxAmount &lt; 0);
+
+        if (hasInvalidRows) {
+          this.notification.error(&#x27;The Excel file contains invalid data&#x27;);
+          return;
+        }
+
+
+        /** Aggiornamento config */
+        const mergedLimits &#x3D; config.expenseLimits.map(
+
+          existingLimit &#x3D;&gt; {
+
+            const importedLimit &#x3D; limits.find(limit &#x3D;&gt; limit.name &#x3D;&#x3D;&#x3D; existingLimit.name);
+
+            if (!importedLimit) {
+              return existingLimit;
+            }
+
+            return {
+
+              ...existingLimit,
+
+              maxAmount: importedLimit.maxAmount,
+              receiptRequired: importedLimit.receiptRequired
+
+            };
+
+          }
+
+        );
+
+
+        /** Creazione config aggiornata */
+        const updatedConfig: AppConfig &#x3D; {
+          ...config,
+          expenseLimits: mergedLimits
+        };
+
+
+        this.configService
+          .updateConfig(updatedConfig)
+          .subscribe({
+            next: (saveConfig) &#x3D;&gt; {
+              this.configService.setConfig(saveConfig);
+              this.notification.success(&#x27;Expense limits imported successfully&#x27;);
+            },
+
+            error: () &#x3D;&gt; {
+              this.notification.error(&#x27;Error while importing expense limits&#x27;);
+            }
+          });
+
+      } catch (error) {
+        console.error(error);
+        this.notification.error(&#x27;Unable to read the Excel file&#x27;);
+      }
+
+    };
+
+    reader.readAsArrayBuffer(file);
+  };
+
+
+  /** METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA */
+  private buildExpenseLimitForm(
+    limits: ExpenseLimit[]
+  ): FormArray {
+    return this.fb.array(
+      limits.map(limit &#x3D;&gt;
+        this.fb.group({
+          id: [limit.id],
+          name: [limit.name],
+          maxAmount: [limit.maxAmount],
+          receiptRequired: [limit.receiptRequired]
+        })
+      )
+    );
+  };
+
+}
+
+
+
+// VS Code counter: 172 code lines (20/11/2026)
+
+
+
+// Se analizzo pezzo per pezzo il metodo importExpenseLimits:
+// 1. Legge il file Excel come ArrayBuffer.
+// 2. Converte il contenuto del file in un workbook.
+// 3. Estrae i dati dal primo foglio del workbook.
+// 4. Mappa i dati in un array di limiti di spesa.
+// 5. Valida i limiti importati.
+// 6. Unisce i limiti importati con quelli esistenti.
+// 7. Crea una nuova configurazione aggiornata.
+// 8. Aggiorna la configurazione tramite il servizio.
+// 9. Gestisce eventuali errori durante il processo.</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;mat-card&gt;
+
+    &lt;mat-card-header&gt;
+        &lt;mat-card-title
+            matTooltip&#x3D;&quot;Manage expense limits and receipt requirements for each category or import them from a file&quot;
+            matTooltipPosition&#x3D;&quot;right&quot;&gt;
+            Expense Limits
+            &lt;mat-icon&gt;price_change&lt;/mat-icon&gt;
+        &lt;/mat-card-title&gt;
+
+        &lt;button mat-raised-button color&#x3D;&quot;primary&quot; class&#x3D;&quot;excel&quot; (click)&#x3D;&quot;fileInput.click()&quot;
+            matTooltip&#x3D;&quot;File must be .xlsx or .xls&quot; matTooltipPosition&#x3D;&quot;left&quot;&gt;
+            Import
+            &lt;mat-icon&gt;upload_file&lt;/mat-icon&gt;
+        &lt;/button&gt;
+        &lt;input hidden #fileInput type&#x3D;&quot;file&quot; accept&#x3D;&quot;.xlsx, .xls&quot; (change)&#x3D;&quot;importExpenseLimits($event)&quot;&gt;
+    &lt;/mat-card-header&gt;
+
+
+    &lt;mat-card-content&gt;
+
+        &lt;form [formGroup]&#x3D;&quot;form&quot;&gt;
+
+            &lt;table mat-table [dataSource]&#x3D;&quot;expenseLimits.controls&quot; class&#x3D;&quot;equal-width-table&quot;&gt;
+
+                &lt;ng-container matColumnDef&#x3D;&quot;category&quot;&gt;
+
+                    &lt;th mat-header-cell *matHeaderCellDef&gt;
+                        Category
+                    &lt;/th&gt;
+
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;
+                        {{ row.get(&#x27;name&#x27;)?.value }}
+                    &lt;/td&gt;
+
+                &lt;/ng-container&gt;
+
+
+                &lt;ng-container matColumnDef&#x3D;&quot;maxAmount&quot;&gt;
+
+                    &lt;th mat-header-cell *matHeaderCellDef matTooltip&#x3D;&quot;Set the maximum amount for this category&quot;
+                        matTooltipPosition&#x3D;&quot;above&quot;&gt;
+                        Max Amount
+                    &lt;/th&gt;
+
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;
+                        &lt;input matInput type&#x3D;&quot;number&quot; [formControl]&#x3D;&quot;row.get(&#x27;maxAmount&#x27;)&quot;
+                            aria-label&#x3D;&quot;Set the maximum amount for this category&quot;&gt;
+                    &lt;/td&gt;
+
+                &lt;/ng-container&gt;
+
+                &lt;ng-container matColumnDef&#x3D;&quot;receiptRequired&quot;&gt;
+
+                    &lt;th mat-header-cell *matHeaderCellDef matTooltip&#x3D;&quot;Check if a receipt is required for this category&quot;
+                        matTooltipPosition&#x3D;&quot;above&quot;&gt;
+                        Receipt Required
+                    &lt;/th&gt;
+
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;
+                        &lt;mat-checkbox [formControl]&#x3D;&quot;row.get(&#x27;receiptRequired&#x27;)&quot;
+                            aria-label&#x3D;&quot;Check if a receipt is required for this category&quot;&gt;&lt;/mat-checkbox&gt;
+                    &lt;/td&gt;
+
+                &lt;/ng-container&gt;
+
+                &lt;tr mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns&quot;&gt;&lt;/tr&gt;
+                &lt;tr mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns&quot;&gt;
+                &lt;/tr&gt;
+
+            &lt;/table&gt;
+
+        &lt;/form&gt;
+
+    &lt;/mat-card-content&gt;
+
+&lt;/mat-card&gt;
+
+
+&lt;div class&#x3D;&quot;actions&quot;&gt;
+    &lt;button mat-raised-button color&#x3D;&quot;warn&quot; routerLink&#x3D;&quot;/hr/settings&quot; class&#x3D;&quot;cancel-btn&quot;
+        aria-label&#x3D;&quot;Cancel and go back to settings&quot;&gt;
+        &lt;mat-icon&gt;cancel&lt;/mat-icon&gt; Cancel
+    &lt;/button&gt;
+
+    &lt;button mat-raised-button color&#x3D;&quot;primary&quot; (click)&#x3D;&quot;save()&quot; aria-label&#x3D;&quot;Save the expense limits settings&quot;&gt;
+        &lt;mat-icon&gt;save&lt;/mat-icon&gt; Save&lt;/button&gt;
+&lt;/div&gt;
+
+
+
+&lt;!-- VS Code Counter:  61 code lines (26/10/2026) --&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./expense-limits-settings.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">mat-card {
+  margin: 2rem !important;
+}
+
+
+mat-card-header {
+  display: flex;
+  justify-content: space-between;
+
+  mat-card-title {
+    padding-left: 0;
+  }
+
+}
+
+
+.excel {
+  color: green;
+  border: 2px solid green !important;
+  bottom: 5px;
+
+  &amp;:hover,
+  &amp;:focus {
+    color: darkgreen;
+    border-color: darkgreen !important;
+    background-color: rgba(144, 238, 144, 0.218);
+  }
+}
+
+
+.equal-width-table {
+  table-layout: fixed; // Forza tutte le colonne ad avere la stessa larghezza
+
+  th {
+    font-size: 1rem;
+  }
+
+  td {
+    font-weight: bold;
+    color: rgba(22, 80, 195, 0.85);
+  }
+}
+
+
+/* Distribuisce lo spazio equamente (es. 3 colonne &#x3D; 33.33% ciascuna) */
+.equal-width-table th {
+  width: calc(100% / 3); // Imposta la larghezza di ciascuna colonna al 33.33% (per 3 colonne)
+  overflow: hidden; // Opzionale: evita che testi troppo lunghi rompano il layout
+  text-overflow: ellipsis; // Mostra &quot;...&quot; per testi troppo lunghi
+  white-space: nowrap; // Impedisce al testo di andare a capo
+}
+
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 2.1rem 1rem 2.1rem;
+}
+
+
+.cancel-btn {
+  color: red;
+  border: 2px solid red !important;
+
+  &amp;:hover,
+  &amp;:focus {
+    background-color: rgba(255, 0, 0, 0.1);
+  }
+}
+
+
+
+// VS Code Counter: 50 code lines (26/10/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><mat-card>    <mat-card-header>        <mat-card-title            matTooltip="Manage expense limits and receipt requirements for each category or import them from a file"            matTooltipPosition="right">            Expense Limits            <mat-icon>price_change</mat-icon>        </mat-card-title>        <button mat-raised-button color="primary" class="excel" (click)="fileInput.click()"            matTooltip="File must be .xlsx or .xls" matTooltipPosition="left">            Import            <mat-icon>upload_file</mat-icon>        </button>        <input hidden #fileInput type="file" accept=".xlsx, .xls" (change)="importExpenseLimits($event)">    </mat-card-header>    <mat-card-content>        <form [formGroup]="form">            <table mat-table [dataSource]="expenseLimits.controls" class="equal-width-table">                <ng-container matColumnDef="category">                    <th mat-header-cell *matHeaderCellDef>                        Category                    </th>                    <td mat-cell *matCellDef="let row">                        {{ row.get(\'name\')?.value }}                    </td>                </ng-container>                <ng-container matColumnDef="maxAmount">                    <th mat-header-cell *matHeaderCellDef matTooltip="Set the maximum amount for this category"                        matTooltipPosition="above">                        Max Amount                    </th>                    <td mat-cell *matCellDef="let row">                        <input matInput type="number" [formControl]="row.get(\'maxAmount\')"                            aria-label="Set the maximum amount for this category">                    </td>                </ng-container>                <ng-container matColumnDef="receiptRequired">                    <th mat-header-cell *matHeaderCellDef matTooltip="Check if a receipt is required for this category"                        matTooltipPosition="above">                        Receipt Required                    </th>                    <td mat-cell *matCellDef="let row">                        <mat-checkbox [formControl]="row.get(\'receiptRequired\')"                            aria-label="Check if a receipt is required for this category"></mat-checkbox>                    </td>                </ng-container>                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>                <tr mat-row *matRowDef="let row; columns: displayedColumns">                </tr>            </table>        </form>    </mat-card-content></mat-card><div class="actions">    <button mat-raised-button color="warn" routerLink="/hr/settings" class="cancel-btn"        aria-label="Cancel and go back to settings">        <mat-icon>cancel</mat-icon> Cancel    </button>    <button mat-raised-button color="primary" (click)="save()" aria-label="Save the expense limits settings">        <mat-icon>save</mat-icon> Save</button></div><!-- VS Code Counter:  61 code lines (26/10/2026) --></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'AttachmentList', 'selector': 'app-attachment-list'},{'name': 'ConfirmAction', 'selector': 'app-confirm-action'},{'name': 'CustomDatepicker', 'selector': 'app-custom-datepicker'},{'name': 'EditRequest', 'selector': 'app-edit-request'},{'name': 'EmployeeDashboard', 'selector': 'app-employee-dashboard'},{'name': 'EmployeeDetails', 'selector': 'app-employee-details'},{'name': 'EmployeeLayout', 'selector': 'app-employee-layout'},{'name': 'EmployeeList', 'selector': 'app-employee-list'},{'name': 'EmployeeNavbar', 'selector': 'app-employee-navbar'},{'name': 'EmployeeNote', 'selector': 'app-employee-note'},{'name': 'EmployeeRequestHistory', 'selector': 'app-employee-request-history'},{'name': 'EmployeeStatistics', 'selector': 'app-employee-statistics'},{'name': 'ExpenseEditor', 'selector': 'app-expense-editor'},{'name': 'ExpenseLimitsSettings', 'selector': 'app-expense-limits-settings'},{'name': 'ExpenseList', 'selector': 'app-expense-list'},{'name': 'Home', 'selector': 'app-home'},{'name': 'HrDashboard', 'selector': 'app-hr-dashboard'},{'name': 'HrLayout', 'selector': 'app-hr-layout'},{'name': 'HrNavbar', 'selector': 'app-hr-navbar'},{'name': 'HrNotes', 'selector': 'app-hr-notes'},{'name': 'HrSettings', 'selector': 'app-hr-settings'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NewRequest', 'selector': 'app-new-request'},{'name': 'ProgressBar', 'selector': 'app-progress-bar'},{'name': 'RequestDetail', 'selector': 'app-request-detail'},{'name': 'RequestDetails', 'selector': 'app-request-details'},{'name': 'RequestDetailsCard', 'selector': 'app-request-details-card'},{'name': 'RequestInfo', 'selector': 'app-request-info'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'ResetPassword', 'selector': 'app-reset-password'},{'name': 'ReviewActions', 'selector': 'app-review-actions'},{'name': 'TotalProgressBar', 'selector': 'app-total-progress-bar'},{'name': 'TotalRequestedApproved', 'selector': 'app-total-requested-approved'},{'name': 'UserManagement', 'selector': 'app-user-management'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ExpenseLimitsSettings'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ExpenseLimitsSettings.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,627 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  HrSettings</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/hr/hr-settings/hr-settings.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-hr-settings</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>    <code>MatCardModule</code>
+</div>
+                        <div>    <code>MatInputModule</code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>MatTooltipModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./hr-settings.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./hr-settings.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatCardModule</code>
+                                </li>
+                                <li>
+                                        <code>MatInputModule</code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>MatTooltipModule</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+
+
+@Component({
+  imports: [CommonModule, MatCardModule, MatInputModule,
+    MatButtonModule, MatIconModule, RouterLink, MatTooltipModule],
+  selector: &#x27;app-hr-settings&#x27;,
+  styleUrls: [&#x27;./hr-settings.scss&#x27;],
+  templateUrl: &#x27;./hr-settings.html&#x27;,
+})
+export class HrSettings { }
+
+
+
+// VS Code counter: 16 code lines (14/10/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;mat-card class&#x3D;&quot;settings-container&quot;&gt;
+
+    &lt;div class&#x3D;&quot;page-header&quot;&gt;
+
+        &lt;h1&gt;
+            &lt;mat-icon&gt;settings&lt;/mat-icon&gt;
+            HR Settings
+        &lt;/h1&gt;
+
+        &lt;p&gt;
+            Manage application settings and reimbursement policies.
+        &lt;/p&gt;
+
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;settings-grid&quot;&gt;
+
+        &lt;!-- Expense Limits Card --&gt;
+        &lt;mat-card class&#x3D;&quot;settings-card&quot; routerLink&#x3D;&quot;/hr/settings/expense-limits&quot;&gt;
+
+            &lt;mat-card-content&gt;
+
+                &lt;div class&#x3D;&quot;card-icon&quot;&gt;
+                    &lt;mat-icon&gt;price_change&lt;/mat-icon&gt;
+                &lt;/div&gt;
+
+                &lt;h2&gt;Expense Limits&lt;/h2&gt;
+
+                &lt;p&gt;
+                    Configure maximum reimbursement amounts and receipt requirements.
+                &lt;/p&gt;
+
+            &lt;/mat-card-content&gt;
+
+        &lt;/mat-card&gt;
+
+
+        &lt;!-- User Management Card --&gt;
+        &lt;mat-card class&#x3D;&quot;settings-card&quot; routerLink&#x3D;&quot;/hr/settings/user-management&quot;&gt;
+
+            &lt;mat-card-content&gt;
+
+                &lt;div class&#x3D;&quot;card-icon&quot;&gt;
+                    &lt;mat-icon&gt;group&lt;/mat-icon&gt;
+                &lt;/div&gt;
+
+                &lt;h2&gt;User Management&lt;/h2&gt;
+
+                &lt;p&gt;
+                    Manage active and inactive users.
+                &lt;/p&gt;
+
+            &lt;/mat-card-content&gt;
+
+        &lt;/mat-card&gt;
+
+
+        &lt;!-- Future cards --&gt;
+        &lt;mat-card class&#x3D;&quot;settings-card disabled&quot;&gt;
+
+            &lt;mat-card-content&gt;
+
+                &lt;div class&#x3D;&quot;card-icon&quot;&gt;
+                    &lt;mat-icon&gt;rule&lt;/mat-icon&gt;
+                &lt;/div&gt;
+
+                &lt;h2&gt;Approval Rules&lt;/h2&gt;
+
+                &lt;p&gt;
+                    Configure reimbursement approval policies.
+                &lt;/p&gt;
+
+            &lt;/mat-card-content&gt;
+
+        &lt;/mat-card&gt;
+
+
+        &lt;mat-card class&#x3D;&quot;settings-card disabled&quot;&gt;
+
+            &lt;mat-card-content&gt;
+
+                &lt;div class&#x3D;&quot;card-icon&quot;&gt;
+                    &lt;mat-icon&gt;notifications&lt;/mat-icon&gt;
+                &lt;/div&gt;
+
+                &lt;h2&gt;Notifications&lt;/h2&gt;
+
+                &lt;p&gt;
+                    Configure notification preferences.
+                &lt;/p&gt;
+
+            &lt;/mat-card-content&gt;
+
+        &lt;/mat-card&gt;
+
+    &lt;/div&gt;
+
+&lt;/mat-card&gt;
+
+
+&lt;div&gt;
+    &lt;button mat-raised-button color&#x3D;&quot;primary&quot; class&#x3D;&quot;back-button&quot; routerLink&#x3D;&quot;/hr/dashboard&quot;
+        aria-label&#x3D;&quot;Back to Dashboard&quot;&gt;
+        &lt;mat-icon&gt;arrow_back&lt;/mat-icon&gt;
+        Back to Dashboard
+    &lt;/button&gt;
+&lt;/div&gt;
+
+
+
+&lt;!-- VS Code counter: 64 code lines (15/10/2026) --&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./hr-settings.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.settings-container {
+    margin: 2rem !important;
+}
+
+.page-header {
+    margin-bottom: 0.5rem;
+
+    h1 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0.8rem;
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    p {
+        margin-top: 1.2rem;
+        margin-left: 1rem;
+        color: #666;
+        font-size: 1rem;
+    }
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 0.5rem;
+}
+
+.settings-card {
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-radius: 16px;
+
+    &amp;:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    mat-card-content {
+        padding: 24px;
+    }
+
+    h2 {
+        margin: 16px 0 8px;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0;
+        color: #666;
+        line-height: 1.5;
+    }
+}
+
+
+.disabled {
+    opacity: 0.6;
+    cursor: default;
+    box-shadow: none !important;
+
+    &amp;:hover {
+        transform: none !important;
+        box-shadow: none !important;
+        border-color: transparent !important;
+    }
+}
+
+.back-button {
+    margin: 0 0 2rem 2rem;
+}
+
+
+
+// VS Code Counter: 61 code lines (20/10/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><mat-card class="settings-container">    <div class="page-header">        <h1>            <mat-icon>settings</mat-icon>            HR Settings        </h1>        <p>            Manage application settings and reimbursement policies.        </p>    </div>    <div class="settings-grid">        <!-- Expense Limits Card -->        <mat-card class="settings-card" routerLink="/hr/settings/expense-limits">            <mat-card-content>                <div class="card-icon">                    <mat-icon>price_change</mat-icon>                </div>                <h2>Expense Limits</h2>                <p>                    Configure maximum reimbursement amounts and receipt requirements.                </p>            </mat-card-content>        </mat-card>        <!-- User Management Card -->        <mat-card class="settings-card" routerLink="/hr/settings/user-management">            <mat-card-content>                <div class="card-icon">                    <mat-icon>group</mat-icon>                </div>                <h2>User Management</h2>                <p>                    Manage active and inactive users.                </p>            </mat-card-content>        </mat-card>        <!-- Future cards -->        <mat-card class="settings-card disabled">            <mat-card-content>                <div class="card-icon">                    <mat-icon>rule</mat-icon>                </div>                <h2>Approval Rules</h2>                <p>                    Configure reimbursement approval policies.                </p>            </mat-card-content>        </mat-card>        <mat-card class="settings-card disabled">            <mat-card-content>                <div class="card-icon">                    <mat-icon>notifications</mat-icon>                </div>                <h2>Notifications</h2>                <p>                    Configure notification preferences.                </p>            </mat-card-content>        </mat-card>    </div></mat-card><div>    <button mat-raised-button color="primary" class="back-button" routerLink="/hr/dashboard"        aria-label="Back to Dashboard">        <mat-icon>arrow_back</mat-icon>        Back to Dashboard    </button></div><!-- VS Code counter: 64 code lines (15/10/2026) --></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'AttachmentList', 'selector': 'app-attachment-list'},{'name': 'ConfirmAction', 'selector': 'app-confirm-action'},{'name': 'CustomDatepicker', 'selector': 'app-custom-datepicker'},{'name': 'EditRequest', 'selector': 'app-edit-request'},{'name': 'EmployeeDashboard', 'selector': 'app-employee-dashboard'},{'name': 'EmployeeDetails', 'selector': 'app-employee-details'},{'name': 'EmployeeLayout', 'selector': 'app-employee-layout'},{'name': 'EmployeeList', 'selector': 'app-employee-list'},{'name': 'EmployeeNavbar', 'selector': 'app-employee-navbar'},{'name': 'EmployeeNote', 'selector': 'app-employee-note'},{'name': 'EmployeeRequestHistory', 'selector': 'app-employee-request-history'},{'name': 'EmployeeStatistics', 'selector': 'app-employee-statistics'},{'name': 'ExpenseEditor', 'selector': 'app-expense-editor'},{'name': 'ExpenseLimitsSettings', 'selector': 'app-expense-limits-settings'},{'name': 'ExpenseList', 'selector': 'app-expense-list'},{'name': 'Home', 'selector': 'app-home'},{'name': 'HrDashboard', 'selector': 'app-hr-dashboard'},{'name': 'HrLayout', 'selector': 'app-hr-layout'},{'name': 'HrNavbar', 'selector': 'app-hr-navbar'},{'name': 'HrNotes', 'selector': 'app-hr-notes'},{'name': 'HrSettings', 'selector': 'app-hr-settings'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NewRequest', 'selector': 'app-new-request'},{'name': 'ProgressBar', 'selector': 'app-progress-bar'},{'name': 'RequestDetail', 'selector': 'app-request-detail'},{'name': 'RequestDetails', 'selector': 'app-request-details'},{'name': 'RequestDetailsCard', 'selector': 'app-request-details-card'},{'name': 'RequestInfo', 'selector': 'app-request-info'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'ResetPassword', 'selector': 'app-reset-password'},{'name': 'ReviewActions', 'selector': 'app-review-actions'},{'name': 'TotalProgressBar', 'selector': 'app-total-progress-bar'},{'name': 'TotalRequestedApproved', 'selector': 'app-total-requested-approved'},{'name': 'UserManagement', 'selector': 'app-user-management'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'HrSettings'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'HrSettings.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

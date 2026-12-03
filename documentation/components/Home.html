@@ -1,0 +1,734 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Home</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/home/home.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-home</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>    <code>MatToolbarModule</code>
+</div>
+                        <div>    <code>MatMenuModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                        <div>    <code>MatCardModule</code>
+</div>
+                        <div>    <code>MatTooltipModule</code>
+</div>
+                        <div>    <code>TranslatePipe</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./home.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./home.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                        <code>MatToolbarModule</code>
+                                </li>
+                                <li>
+                                        <code>MatMenuModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                                <li>
+                                        <code>MatCardModule</code>
+                                </li>
+                                <li>
+                                        <code>MatTooltipModule</code>
+                                </li>
+                                <li>
+                                        <code>TranslatePipe</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Protected</span>
+                                <a href="#languageService" >languageService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="languageService"></a>
+                    <span class="name">
+                            <span class="modifier">Protected</span>
+                        <span ><b>languageService</b></span>
+                        <a href="#languageService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(LanguageService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/features/home/home.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;; 
+import { LanguageService } from &#x27;../../core/services/language.service&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatToolbarModule } from &#x27;@angular/material/toolbar&#x27;;
+import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { TranslatePipe } from &#x27;../../shared/pipes/translate-pipe&#x27;;
+
+@Component({
+  imports: [
+    RouterLink, MatButtonModule, MatToolbarModule,
+    MatMenuModule, MatIconModule, MatCardModule,
+    MatTooltipModule, TranslatePipe
+],
+  selector: &#x27;app-home&#x27;,
+  styleUrls: [&#x27;./home.scss&#x27;],
+  templateUrl: &#x27;./home.html&#x27;,
+})
+export class Home {
+  
+  protected languageService &#x3D; inject(LanguageService);
+
+}
+
+
+
+// VS Code Counter: 23 code lines (13/11/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!------------------- TOOLBAR -----------------------&gt;
+&lt;mat-toolbar color&#x3D;&quot;primary&quot;&gt;
+
+    &lt;!-- Logo dell&#x27;applicazione --&gt;
+    &lt;a routerLink&#x3D;&quot;/login&quot;&gt;
+        &lt;img src&#x3D;&quot;https://techjobsfair.it/prod/wp-content/uploads/2022/10/DGS_logo.png&quot; alt&#x3D;&quot;ERM Logo&quot; class&#x3D;&quot;app-logo&quot;
+            matTooltip&#x3D;&quot;BUILDING THE FUTURE&quot; matTooltipPosition&#x3D;&quot;right&quot;&gt;
+    &lt;/a&gt;
+
+
+    &lt;!-- Separatore --&gt;
+    &lt;span class&#x3D;&quot;spacer&quot;&gt;&lt;/span&gt;
+
+
+    &lt;!-- PULSANTE PER CAMBIARE LA LINGUA CORRENTE --&gt;
+    &lt;button mat-icon-button (click)&#x3D;&quot;languageService.toggleLanguage()&quot; class&#x3D;&quot;flag-btn&quot;
+        matTooltip&#x3D;&quot;Change the language (Italian/English)&quot; matTooltipPosition&#x3D;&quot;left&quot;
+        aria-label&#x3D;&quot;Click to change language. Available options: Italian and English&quot;&gt;
+        {{languageService.language() &#x3D;&#x3D;&#x3D; &#x27;it&#x27; ? &#x27;🇬🇧&#x27; : &#x27;🇮🇹&#x27;}}
+    &lt;/button&gt;
+
+
+    &lt;!-- Titolo dell&#x27;applicazione --&gt;
+    &lt;h1 matTooltip&#x3D;&quot;Service Mark&quot; matTooltipPosition&#x3D;&quot;right&quot;&gt;J-E.R.M.℠&lt;/h1&gt;
+
+
+    &lt;!-- Separatore --&gt;
+    &lt;span class&#x3D;&quot;spacer&quot;&gt;&lt;/span&gt;
+
+
+    &lt;!---------- PULSANTE &quot;PERSONAL AREA&quot; -----------&gt;
+    &lt;button mat-button [matMenuTriggerFor]&#x3D;&quot;loginMenu&quot; class&#x3D;&quot;personal-area&quot; aria-label&#x3D;&quot;Personal Area&quot;&gt;
+        &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+        {{ &#x27;home.navbar.personalArea&#x27; | translate }}
+    &lt;/button&gt;
+
+&lt;/mat-toolbar&gt;
+
+
+&lt;!-- MENU (TENDINA) DEL PULSANTE &quot;PERSONAL AREA&quot; --&gt;
+&lt;mat-menu #loginMenu&gt;
+
+    &lt;button mat-menu-item routerLink&#x3D;&quot;/login&quot; aria-label&#x3D;&quot;Login&quot;&gt;
+        &lt;mat-icon&gt;login&lt;/mat-icon&gt;
+        {{ &#x27;home.dashboard.login&#x27; | translate }}
+    &lt;/button&gt;
+
+&lt;/mat-menu&gt;
+
+
+&lt;!----------------------------------- CONTAINER DELLA HOME ------------------------------------&gt;
+&lt;div class&#x3D;&quot;home-container&quot;&gt;
+
+    &lt;!----------------------------------- CARD PRINCIPALE ------------------------------------&gt;
+    &lt;mat-card&gt;
+
+        &lt;!---------- ICONA E TITOLO DELLA CARD ----------&gt;
+        &lt;mat-card-header&gt;
+            &lt;div class&#x3D;&quot;card-icon&quot;&gt;
+                &lt;mat-icon&gt;request_page&lt;/mat-icon&gt;
+            &lt;/div&gt;
+
+            &lt;mat-card-title&gt;
+                {{ &#x27;home.dashboard.title&#x27; | translate }}
+            &lt;/mat-card-title&gt;
+        &lt;/mat-card-header&gt;
+
+
+
+        &lt;!----------------------------- CONTENUTO DELLA CARD ------------------------------------&gt;
+        &lt;mat-card-content&gt;
+            &lt;p&gt;{{ &#x27;home.dashboard.text1&#x27; | translate }}&lt;/p&gt;
+            &lt;p&gt;{{ &#x27;home.dashboard.text2&#x27; | translate }}&lt;/p&gt;
+            &lt;p&gt;{{ &#x27;home.dashboard.text3&#x27; | translate }}&lt;/p&gt;
+            &lt;p&gt;{{ &#x27;home.dashboard.text4&#x27; | translate }}&lt;/p&gt;
+        &lt;/mat-card-content&gt;
+
+        &lt;!----------------------------- AZIONI DELLA CARD ------------------------------------&gt;
+        &lt;mat-card-actions&gt;
+            &lt;button mat-raised-button color&#x3D;&quot;primary&quot; routerLink&#x3D;&quot;/login&quot; aria-label&#x3D;&quot;Login (Start session)&quot;&gt;
+                {{ &#x27;home.dashboard.login&#x27; | translate }}
+                &lt;mat-icon&gt;login&lt;/mat-icon&gt;
+            &lt;/button&gt;
+        &lt;/mat-card-actions&gt;
+
+    &lt;/mat-card&gt;
+
+
+&lt;/div&gt;
+
+
+
+&lt;!-- VS Code Counter: 48 code lines (13/11/2026) --&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./home.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">// SPAZIATORE FLESSIBILE PER LAYOUT
+.spacer {
+    flex: 1 1 auto;
+}
+
+
+// TOOLBAR DI ANGULAR MATERIAL
+mat-toolbar {
+    border-bottom: 1px solid #ccc;
+    background-color: #f4f3f6;
+}
+
+
+// LOGO DELL&#x27;APPLICAZIONE
+.app-logo {
+    height: 120px;
+    margin-right: 10px;
+
+    &amp;:hover {
+        transform: scale(1.1);
+        transition: transform 0.3s ease-in-out;
+    }
+}
+
+
+// PULSANTE DELLA BANDIERA (FLAG BUTTON)
+.flag-btn {
+    right: 20px;
+    padding-top: 5px;
+
+    &amp;:hover,
+    &amp;:focus {
+        background-color: rgb(191, 210, 252);
+    }
+}
+
+
+// TITOLO DELL&#x27;APPLICAZIONE CON FONT PERSONALIZZATO: ZEN DOTS
+h1 {
+    font-family: &quot;Zen Dots&quot;, sans-serif !important;
+    font-size: 36px !important;
+}
+
+
+// PULSANTE &quot;PERSONAL AREA&quot;
+.personal-area:hover,
+.flag-btn:hover,
+h1:hover {
+    color: #005cbb;
+    transform: scale(1.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+
+// CONTENITORE PRINCIPALE DELLA HOME
+.home-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+
+// CARD DI ANGULAR MATERIAL
+mat-card {
+    width: 600px;
+}
+
+
+// HEADER DELLA CARD DI ANGULAR MATERIAL
+mat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+
+// TITOLO DELLA CARD
+mat-card-title {
+    text-align: center;
+    position: relative;
+    left: 1.3rem;
+}
+
+
+// ICONA DELLA CARD
+.card-icon {
+    min-height: 60px;
+    min-width: 60px;
+    margin-bottom: 10px;
+}
+
+
+// CONTENUTO DELLA CARD DI ANGULAR MATERIAL
+mat-card-content {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+
+// PULSANTI DELLA CARD DI ANGULAR MATERIAL
+mat-card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+
+
+// VS Code Counter: 69 code lines (13/11/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!------------------- TOOLBAR -----------------------><mat-toolbar color="primary">    <!-- Logo dell\'applicazione -->    <a routerLink="/login">        <img src="https://techjobsfair.it/prod/wp-content/uploads/2022/10/DGS_logo.png" alt="ERM Logo" class="app-logo"            matTooltip="BUILDING THE FUTURE" matTooltipPosition="right">    </a>    <!-- Separatore -->    <span class="spacer"></span>    <!-- PULSANTE PER CAMBIARE LA LINGUA CORRENTE -->    <button mat-icon-button (click)="languageService.toggleLanguage()" class="flag-btn"        matTooltip="Change the language (Italian/English)" matTooltipPosition="left"        aria-label="Click to change language. Available options: Italian and English">        {{languageService.language() === \'it\' ? \'🇬🇧\' : \'🇮🇹\'}}    </button>    <!-- Titolo dell\'applicazione -->    <h1 matTooltip="Service Mark" matTooltipPosition="right">J-E.R.M.℠</h1>    <!-- Separatore -->    <span class="spacer"></span>    <!---------- PULSANTE "PERSONAL AREA" ----------->    <button mat-button [matMenuTriggerFor]="loginMenu" class="personal-area" aria-label="Personal Area">        <mat-icon>arrow_drop_down</mat-icon>        {{ \'home.navbar.personalArea\' | translate }}    </button></mat-toolbar><!-- MENU (TENDINA) DEL PULSANTE "PERSONAL AREA" --><mat-menu #loginMenu>    <button mat-menu-item routerLink="/login" aria-label="Login">        <mat-icon>login</mat-icon>        {{ \'home.dashboard.login\' | translate }}    </button></mat-menu><!----------------------------------- CONTAINER DELLA HOME ------------------------------------><div class="home-container">    <!----------------------------------- CARD PRINCIPALE ------------------------------------>    <mat-card>        <!---------- ICONA E TITOLO DELLA CARD ---------->        <mat-card-header>            <div class="card-icon">                <mat-icon>request_page</mat-icon>            </div>            <mat-card-title>                {{ \'home.dashboard.title\' | translate }}            </mat-card-title>        </mat-card-header>        <!----------------------------- CONTENUTO DELLA CARD ------------------------------------>        <mat-card-content>            <p>{{ \'home.dashboard.text1\' | translate }}</p>            <p>{{ \'home.dashboard.text2\' | translate }}</p>            <p>{{ \'home.dashboard.text3\' | translate }}</p>            <p>{{ \'home.dashboard.text4\' | translate }}</p>        </mat-card-content>        <!----------------------------- AZIONI DELLA CARD ------------------------------------>        <mat-card-actions>            <button mat-raised-button color="primary" routerLink="/login" aria-label="Login (Start session)">                {{ \'home.dashboard.login\' | translate }}                <mat-icon>login</mat-icon>            </button>        </mat-card-actions>    </mat-card></div><!-- VS Code Counter: 48 code lines (13/11/2026) --></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'AttachmentList', 'selector': 'app-attachment-list'},{'name': 'ConfirmAction', 'selector': 'app-confirm-action'},{'name': 'CustomDatepicker', 'selector': 'app-custom-datepicker'},{'name': 'EditRequest', 'selector': 'app-edit-request'},{'name': 'EmployeeDashboard', 'selector': 'app-employee-dashboard'},{'name': 'EmployeeDetails', 'selector': 'app-employee-details'},{'name': 'EmployeeLayout', 'selector': 'app-employee-layout'},{'name': 'EmployeeList', 'selector': 'app-employee-list'},{'name': 'EmployeeNavbar', 'selector': 'app-employee-navbar'},{'name': 'EmployeeNote', 'selector': 'app-employee-note'},{'name': 'EmployeeRequestHistory', 'selector': 'app-employee-request-history'},{'name': 'EmployeeStatistics', 'selector': 'app-employee-statistics'},{'name': 'ExpenseEditor', 'selector': 'app-expense-editor'},{'name': 'ExpenseLimitsSettings', 'selector': 'app-expense-limits-settings'},{'name': 'ExpenseList', 'selector': 'app-expense-list'},{'name': 'Home', 'selector': 'app-home'},{'name': 'HrDashboard', 'selector': 'app-hr-dashboard'},{'name': 'HrLayout', 'selector': 'app-hr-layout'},{'name': 'HrNavbar', 'selector': 'app-hr-navbar'},{'name': 'HrNotes', 'selector': 'app-hr-notes'},{'name': 'HrSettings', 'selector': 'app-hr-settings'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NewRequest', 'selector': 'app-new-request'},{'name': 'ProgressBar', 'selector': 'app-progress-bar'},{'name': 'RequestDetail', 'selector': 'app-request-detail'},{'name': 'RequestDetails', 'selector': 'app-request-details'},{'name': 'RequestDetailsCard', 'selector': 'app-request-details-card'},{'name': 'RequestInfo', 'selector': 'app-request-info'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'ResetPassword', 'selector': 'app-reset-password'},{'name': 'ReviewActions', 'selector': 'app-review-actions'},{'name': 'TotalProgressBar', 'selector': 'app-total-progress-bar'},{'name': 'TotalRequestedApproved', 'selector': 'app-total-requested-approved'},{'name': 'UserManagement', 'selector': 'app-user-management'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Home'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Home.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

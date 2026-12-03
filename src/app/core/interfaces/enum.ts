@@ -1,3 +1,12 @@
+/**
+ * Enum definitions for user roles, expense categories, and request statuses.
+ * 
+ * UserRole: Defines the roles a user can have within the application.
+ * ExpenseCategoryName: Defines the different categories of expenses.
+ * RequestStatus: Defines the possible statuses of a request.
+ */
+
+
 export enum UserRole {
     EMPLOYEE = 'EMPLOYEE', 
     HR = 'HR'

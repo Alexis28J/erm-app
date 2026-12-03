@@ -3,6 +3,13 @@ import { RefundRequest } from '../interfaces/refund-request';
 import { User } from '../interfaces/user';
 import * as XLSX from 'xlsx';
 
+
+/**
+ * Service for exporting data to Excel files within the application.
+ * It provides methods for exporting refund requests and employee data to Excel format.
+ */
+
+
 @Injectable({
     providedIn: 'root'
 })
@@ -10,6 +17,13 @@ import * as XLSX from 'xlsx';
 export class ExcelExportService {
 
     /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
+    /**
+     * Exports the refund requests to an Excel file, including request details 
+     * like employee (who made the request), reference month, status, requested amount, approved amount, 
+     * creation date, and last update date.
+     * @param requests The list of refund requests to be exported.
+     * @param users The list of users to match with the refund requests.
+     */
     exportRequests(requests: RefundRequest[], users: User[]): void {
 
         const data = requests.map(request => {
@@ -105,6 +119,13 @@ export class ExcelExportService {
 
 
     /** METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL */
+    /**
+     * Exports the list of employees to an Excel file. 
+     * The exported file includes employee details such as name, surname, email, 
+     * and active status.
+     * 
+     * @param users The list of users to be exported.
+     */
     exportEmployees(users: User[]): void {
         const data = users.map(user => ({
             Name: user.name,

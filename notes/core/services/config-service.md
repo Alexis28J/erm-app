@@ -6,19 +6,23 @@ import { environment } from '../../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
 import { AppConfig } from '../interfaces/app-config';
 
+
+// * NOTA SUL RECORD "CONFIG"": all'interno della risorsa User, il record identificato come "config" è un record di configurazione di sistema (System Configuration Record) (non un utente standard né un account di servizio). 
+// Viene utilizzato esclusivamente per memorizzare impostazioni dell'applicazione (limiti di     spesa per ogni categoria), leggibili dagli utenti autenticati, ed è escluso dagli elenchi degli utenti standard. 
+
+// Tenendo conto di ciò, questo servizio è progettato specificamente per gestire il recupero e l'aggiornamento del record di configurazione di sistema, garantendo che venga trattato separatamente dagli account utente standard.
+
+
 @Injectable({
     providedIn: 'root'
 })
 
-// Questo servizio serve per gestire la configurazione degli utenti, permettendo di ottenere e aggiornare le impostazioni tramite richieste HTTP.
-// La configurazione degli utenti include tutte le impostazioni relative agli utenti, come i limiti di spesa e altre preferenze specifiche.
-// Di solito, gli agenti HR utilizzano questa configurazione per gestire centralmente le impostazioni degli utenti all'interno dell'applicazione.
-
-
 export class ConfigService {
 
-    private readonly apiUrl = `${environment.apiUrl}/users/config`;  // Endpoint per la configurazione degli utenti
-    // config rappresenta la configurazione degli utenti che si trova all'interno dell'endpoint specificato.
+    /** URL API PER LA CONFIGURAZIONE DEL SISTEMA */
+    private readonly apiUrl = `${environment.apiUrl}/users/config`;  
+    // Endpoint per la configurazione di sistema relativa ai limite di spesa.
+    // config rappresenta la configurazione di sistema che si trova all'interno dell'endpoint specificato.
     // Nel mio caso dentro la resource "users" del servizio MockAPI.
 
 
@@ -29,14 +33,14 @@ export class ConfigService {
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // // METODO PER OTTENERE LA CONFIGURAZIONE DEGLI UTENTI
+    // // METODO PER OTTENERE LA CONFIGURAZIONE DI SISTEMA
     // getConfig() {  
-    //     return this.http.get<AppConfig>(this.apiUrl);  // Effettua una richiesta GET per ottenere la configurazione degli utenti
+    //     return this.http.get<AppConfig>(this.apiUrl);  // Effettua una richiesta GET per ottenere la configurazione di sistema
     //     // <AppConfig> indica il tipo di dati attesi come risposta dalla richiesta GET 
     // }
 
 
-    // SIGNAL PER MEMORIZZARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** SIGNAL CHE MEMORIZZA LA CONFIGURAZIONE DEL SISTEMA */
     readonly config = signal<AppConfig | null>(null);
 
 
@@ -49,18 +53,18 @@ export class ConfigService {
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     
-    // METODO PER AGGIORNARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** METODO PER AGGIORNARE LA CONFIGURAZIONE DEL SISTEMA */
     updateConfig(config: AppConfig) {
-        return this.http.put<AppConfig>(  // Effettua una richiesta PUT per aggiornare la configurazione degli utenti
-            // <AppConfig> indica il tipo (modello) di dati attesi come risposta dalla richiesta PUT cioè la configurazione aggiornata degli utenti
+        return this.http.put<AppConfig>(  // Effettua una richiesta PUT per aggiornare la configurazione di sistema
+            // <AppConfig> indica il tipo (modello) di dati attesi come risposta dalla richiesta PUT cioè la configurazione di sistema aggiornata 
             this.apiUrl,  // Endpoint per la configurazione degli utenti
             config   // Dati da inviare al server per aggiornare la configurazione
-        )  // Effettua una richiesta PUT per aggiornare la configurazione degli utenti
+        )  // Effettua una richiesta PUT per aggiornare la configurazione di sistema
     }
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // METODO PER CARICARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** METODO PER CARICARE LA CONFIGURAZIONE DEL SISTEMA */
     loadConfig(){
         return this.http.get<AppConfig>(this.apiUrl);  // get<AppConfig> indica che ci aspettiamo una risposta di tipo AppConfig dal server.
         // Quindi, non c'è modo di ottenere per sbaglio una risposta di tipo diverso da AppConfig.
@@ -73,7 +77,7 @@ export class ConfigService {
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // METODO PER IMPOSTARE LA CONFIGURAZIONE DEGLI UTENTI
+    /** METODO PER IMPOSTARE LA CONFIGURAZIONE DEL SISTEMA */
     setConfig(config: AppConfig){
         this.config.set(config);
     }
@@ -81,8 +85,7 @@ export class ConfigService {
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // Prima il servizio faceva solo richieste HTTP per ottenere e aggiornare la configurazione degli utenti, 
-    // ora utilizza anche un signal per memorizzare localmente la configurazione.
+    // Prima il servizio faceva solo richieste HTTP per ottenere e aggiornare la configurazione del sistema, ora utilizza anche un signal per memorizzare localmente la configurazione.
 
     // ConfigService deve mantenere la configurazione in memoria (signal) per poterla utilizzare senza dover fare sempre richieste HTTP.
 

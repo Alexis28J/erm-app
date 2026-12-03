@@ -1,0 +1,996 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  EmployeeNavbar</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/shared/layouts/employee-navbar/employee-navbar.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-employee-navbar</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>    <code>MatToolbarModule</code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>    <code>MatTooltipModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                        <div>    <code>MatCardModule</code>
+</div>
+                        <div>    <code>MatMenuModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>TranslatePipe</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./employee-navbar.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./employee-navbar.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../components/EmployeeLayout.html" target="_self" >EmployeeLayout</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                        <code>MatToolbarModule</code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                        <code>MatTooltipModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                                <li>
+                                        <code>MatCardModule</code>
+                                </li>
+                                <li>
+                                        <code>MatMenuModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>TranslatePipe</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#currentUser" >currentUser</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#dialog" >dialog</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Protected</span>
+                                <a href="#languageService" >languageService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#notificationService" >notificationService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#logout" >logout</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logout"></a>
+                    <span class="name">
+                        <span ><b>logout</b></span>
+                        <a href="#logout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>logout()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>LOGOUT DELL&#39;UTENTE</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIEZIONI DELLE DIPENDENZE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUser"></a>
+                    <span class="name">
+                        <span ><b>currentUser</b></span>
+                        <a href="#currentUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/User.html" target="_self" >User | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.authService.getCurrentUser()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>UTENTE CORRENTE: VARIABILE CHE CONTIENE LE INFORMAZIONI DELL&#39;UTENTE LOGGATO</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialog"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>dialog</b></span>
+                        <a href="#dialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(MatDialog)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="languageService"></a>
+                    <span class="name">
+                            <span class="modifier">Protected</span>
+                        <span ><b>languageService</b></span>
+                        <a href="#languageService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(LanguageService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notificationService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>notificationService</b></span>
+                        <a href="#notificationService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Notification)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
+import { MatToolbarModule } from &#x27;@angular/material/toolbar&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+import { ConfirmAction } from &#x27;../../../shared/dialogs/confirm-action/confirm-action&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { LanguageService } from &#x27;../../../core/services/language.service&#x27;;
+import { TranslatePipe } from &#x27;../../pipes/translate-pipe&#x27;;
+
+@Component({
+  imports: [MatToolbarModule, MatButtonModule, MatTooltipModule,
+    MatIconModule, MatCardModule, MatMenuModule,
+    RouterLink, TranslatePipe],
+  selector: &#x27;app-employee-navbar&#x27;,
+  styleUrls: [&#x27;./employee-navbar.scss&#x27;],
+  templateUrl: &#x27;./employee-navbar.html&#x27;,
+})
+export class EmployeeNavbar {
+
+  /** INIEZIONI DELLE DIPENDENZE */
+  private authService &#x3D; inject(AuthService);
+  private router &#x3D; inject(Router);
+  private dialog &#x3D; inject(MatDialog);
+  private notificationService &#x3D; inject(Notification);
+  protected languageService &#x3D; inject(LanguageService);
+
+
+  /** UTENTE CORRENTE: VARIABILE CHE CONTIENE LE INFORMAZIONI DELL&#x27;UTENTE LOGGATO */
+  currentUser: User | null &#x3D; this.authService.getCurrentUser();
+
+
+  /** LOGOUT DELL&#x27;UTENTE */
+  logout(): void {
+
+    /** Chiamata al dialogo di conferma per il logout */
+    const dialogRef &#x3D; this.dialog.open(ConfirmAction, {
+      autoFocus: false,
+      data: {
+        title: &#x27;Logout&#x27;,
+        message: &#x27;Are you sure you want to log out?&#x27;
+      },
+      width: &#x27;400px&#x27;
+    });
+
+
+    /** Gestione del risultato del dialogo di conferma */
+    dialogRef.afterClosed().subscribe(result &#x3D;&gt; {
+
+
+      /** Se l&#x27;utente conferma il logout, eseguo il logout 
+       * e mostro una notifica */
+      if (result &#x3D;&#x3D;&#x3D; true) {
+        this.authService.logout();
+        this.router.navigate([&#x27;/login&#x27;]);
+        this.notificationService.success(&#x27;Successfully logged out&#x27;);
+      }
+
+    });
+
+  };
+
+};
+
+
+///////////////////////////////////////////////////////////////////////////
+
+// COMMENTI:
+// QUESTO COMPONENTE DEFINISCE LA NAVBAR PER LE PAGINE DELL&#x27;EMPLOYEE,
+// INCLUDENDO LE FUNZIONALITÀ DI LOGOUT E NOTIFICHE.
+
+//////////////////////////////////////////////////////////////////////////
+
+
+// VS Code Counter:  code lines (/11/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;mat-toolbar color&#x3D;&quot;primary&quot;&gt;
+
+    &lt;!-- Logo dell&#x27;applicazione --&gt;
+    &lt;a routerLink&#x3D;&quot;/employee/dashboard&quot;&gt;
+        &lt;img src&#x3D;&quot;https://techjobsfair.it/prod/wp-content/uploads/2022/10/DGS_logo.png&quot; alt&#x3D;&quot;ERM Logo&quot; class&#x3D;&quot;app-logo&quot;
+            matTooltip&#x3D;&quot;BUILDING THE FUTURE&quot; matTooltipPosition&#x3D;&quot;right&quot; aria-label&#x3D;&quot;Link to dashboard&quot;&gt;
+    &lt;/a&gt;
+
+
+    &lt;!-- Separatore --&gt;
+    &lt;span class&#x3D;&quot;spacer&quot;&gt;&lt;/span&gt;
+
+
+    &lt;!-- PULSANTE PER CAMBIARE LA LINGUA CORRENTE --&gt;
+    &lt;button mat-icon-button (click)&#x3D;&quot;languageService.toggleLanguage()&quot; class&#x3D;&quot;flag-btn&quot;
+        matTooltip&#x3D;&quot;Change the language (Italian/English)&quot; matTooltipPosition&#x3D;&quot;left&quot;
+        aria-label&#x3D;&quot;Click to change language. Available options: Italian and English&quot;&gt;
+        {{languageService.language() &#x3D;&#x3D;&#x3D; &#x27;it&#x27; ? &#x27;🇬🇧&#x27; : &#x27;🇮🇹&#x27;}}
+    &lt;/button&gt;
+
+
+    &lt;!-- INFORMAZIONI DELL&#x27;UTENTE CORRENTE --&gt;
+    &lt;div class&#x3D;&quot;user-info&quot;&gt;
+        &lt;mat-card-title&gt;
+            {{currentUser?.name}}
+            {{currentUser?.surname}}
+        &lt;/mat-card-title&gt;
+
+        &lt;mat-card-subtitle&gt;
+            ({{currentUser?.email}})
+        &lt;/mat-card-subtitle&gt;
+    &lt;/div&gt;
+
+
+    &lt;!-- MENU A TENDINA PER SPORTARSI --&gt;
+    &lt;button mat-button [matMenuTriggerFor]&#x3D;&quot;userMenu&quot; matTooltip&#x3D;&quot;You can navigate to different sections&quot;
+        matTooltipPosition&#x3D;&quot;right&quot; class&#x3D;&quot;arrow-btn&quot;&gt;
+        &lt;mat-icon&gt;arrow_drop_down&lt;/mat-icon&gt;
+    &lt;/button&gt;
+
+    &lt;mat-menu #userMenu&#x3D;&quot;matMenu&quot;&gt;
+
+        &lt;button mat-menu-item routerLink&#x3D;&quot;/employee/dashboard&quot; aria-label&#x3D;&quot;Navigate to dashboard&quot;&gt;
+            Dashboard
+            &lt;mat-icon&gt;dashboard&lt;/mat-icon&gt;
+        &lt;/button&gt;
+
+
+        &lt;button mat-menu-item routerLink&#x3D;&quot;/employee/request-list&quot; aria-label&#x3D;&quot;Navigate to my requests&quot;&gt;
+            {{ &#x27;employee.menu.myRequests&#x27; | translate }}
+            &lt;mat-icon&gt;list&lt;/mat-icon&gt;
+        &lt;/button&gt;
+
+
+        &lt;button mat-menu-item routerLink&#x3D;&quot;/employee/new-request&quot; aria-label&#x3D;&quot;Navigate to new request form&quot;&gt;
+            {{ &#x27;employee.menu.newRequest&#x27; | translate }}
+            &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+        &lt;/button&gt;
+
+    &lt;/mat-menu&gt;
+
+
+    &lt;!-- Separatore --&gt;
+    &lt;span class&#x3D;&quot;spacer&quot;&gt;&lt;/span&gt;
+
+
+    &lt;!-- PULSANTE DI LOGOUT --&gt;
+    &lt;button mat-button (click)&#x3D;&quot;logout()&quot; matTooltip&#x3D;&quot;Logout&quot; matTooltipPosition&#x3D;&quot;left&quot; class&#x3D;&quot;exit-btn&quot;
+        aria-label&#x3D;&quot;Logout (Close session)&quot;&gt;
+        &lt;mat-icon&gt;logout&lt;/mat-icon&gt;
+        {{ &#x27;employee.navbar.exit&#x27; | translate }}
+    &lt;/button&gt;
+
+&lt;/mat-toolbar&gt;
+
+
+
+&lt;!-- VS Code Counter: 45 code lines (13/11/2026) --&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./employee-navbar.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.spacer {
+  flex: 1 1 auto;
+}
+
+
+.app-logo {
+  height: 120px;
+  margin-right: 10px;
+}
+
+
+.flag-btn {
+  right: 20px;
+
+  &amp;:hover,
+  &amp;:focus {
+    background-color: rgb(191, 210, 252);
+  }
+}
+
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  mat-card-title,
+  mat-card-subtitle {
+    font-family: &quot;Zen Dots&quot;, sans-serif;
+    padding: 0;
+  }
+}
+
+
+.arrow-btn,
+.mat-mdc-icon-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+}
+
+.arrow-btn,
+.mat-mdc-icon-button,
+.exit-btn,
+.app-logo {
+
+  &amp;:hover,
+  &amp;:focus {
+    color: #005cbb !important;
+    transform: scale(1.1) !important;
+    transition: transform 0.3s ease-in-out !important;
+  }
+}
+
+
+.arrow-btn,
+.mat-mdc-icon-button,
+.mat-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 24px !important;
+  margin-left: 6px !important;
+}
+
+
+.mat-menu-item,
+.mat-mdc-menu-item {
+  margin-right: 1rem !important;
+}
+
+
+
+// VS Code Counter: 55 code lines (13/11/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><mat-toolbar color="primary">    <!-- Logo dell\'applicazione -->    <a routerLink="/employee/dashboard">        <img src="https://techjobsfair.it/prod/wp-content/uploads/2022/10/DGS_logo.png" alt="ERM Logo" class="app-logo"            matTooltip="BUILDING THE FUTURE" matTooltipPosition="right" aria-label="Link to dashboard">    </a>    <!-- Separatore -->    <span class="spacer"></span>    <!-- PULSANTE PER CAMBIARE LA LINGUA CORRENTE -->    <button mat-icon-button (click)="languageService.toggleLanguage()" class="flag-btn"        matTooltip="Change the language (Italian/English)" matTooltipPosition="left"        aria-label="Click to change language. Available options: Italian and English">        {{languageService.language() === \'it\' ? \'🇬🇧\' : \'🇮🇹\'}}    </button>    <!-- INFORMAZIONI DELL\'UTENTE CORRENTE -->    <div class="user-info">        <mat-card-title>            {{currentUser?.name}}            {{currentUser?.surname}}        </mat-card-title>        <mat-card-subtitle>            ({{currentUser?.email}})        </mat-card-subtitle>    </div>    <!-- MENU A TENDINA PER SPORTARSI -->    <button mat-button [matMenuTriggerFor]="userMenu" matTooltip="You can navigate to different sections"        matTooltipPosition="right" class="arrow-btn">        <mat-icon>arrow_drop_down</mat-icon>    </button>    <mat-menu #userMenu="matMenu">        <button mat-menu-item routerLink="/employee/dashboard" aria-label="Navigate to dashboard">            Dashboard            <mat-icon>dashboard</mat-icon>        </button>        <button mat-menu-item routerLink="/employee/request-list" aria-label="Navigate to my requests">            {{ \'employee.menu.myRequests\' | translate }}            <mat-icon>list</mat-icon>        </button>        <button mat-menu-item routerLink="/employee/new-request" aria-label="Navigate to new request form">            {{ \'employee.menu.newRequest\' | translate }}            <mat-icon>add</mat-icon>        </button>    </mat-menu>    <!-- Separatore -->    <span class="spacer"></span>    <!-- PULSANTE DI LOGOUT -->    <button mat-button (click)="logout()" matTooltip="Logout" matTooltipPosition="left" class="exit-btn"        aria-label="Logout (Close session)">        <mat-icon>logout</mat-icon>        {{ \'employee.navbar.exit\' | translate }}    </button></mat-toolbar><!-- VS Code Counter: 45 code lines (13/11/2026) --></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'AttachmentList', 'selector': 'app-attachment-list'},{'name': 'ConfirmAction', 'selector': 'app-confirm-action'},{'name': 'CustomDatepicker', 'selector': 'app-custom-datepicker'},{'name': 'EditRequest', 'selector': 'app-edit-request'},{'name': 'EmployeeDashboard', 'selector': 'app-employee-dashboard'},{'name': 'EmployeeDetails', 'selector': 'app-employee-details'},{'name': 'EmployeeLayout', 'selector': 'app-employee-layout'},{'name': 'EmployeeList', 'selector': 'app-employee-list'},{'name': 'EmployeeNavbar', 'selector': 'app-employee-navbar'},{'name': 'EmployeeNote', 'selector': 'app-employee-note'},{'name': 'EmployeeRequestHistory', 'selector': 'app-employee-request-history'},{'name': 'EmployeeStatistics', 'selector': 'app-employee-statistics'},{'name': 'ExpenseEditor', 'selector': 'app-expense-editor'},{'name': 'ExpenseLimitsSettings', 'selector': 'app-expense-limits-settings'},{'name': 'ExpenseList', 'selector': 'app-expense-list'},{'name': 'Home', 'selector': 'app-home'},{'name': 'HrDashboard', 'selector': 'app-hr-dashboard'},{'name': 'HrLayout', 'selector': 'app-hr-layout'},{'name': 'HrNavbar', 'selector': 'app-hr-navbar'},{'name': 'HrNotes', 'selector': 'app-hr-notes'},{'name': 'HrSettings', 'selector': 'app-hr-settings'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NewRequest', 'selector': 'app-new-request'},{'name': 'ProgressBar', 'selector': 'app-progress-bar'},{'name': 'RequestDetail', 'selector': 'app-request-detail'},{'name': 'RequestDetails', 'selector': 'app-request-details'},{'name': 'RequestDetailsCard', 'selector': 'app-request-details-card'},{'name': 'RequestInfo', 'selector': 'app-request-info'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'ResetPassword', 'selector': 'app-reset-password'},{'name': 'ReviewActions', 'selector': 'app-review-actions'},{'name': 'TotalProgressBar', 'selector': 'app-total-progress-bar'},{'name': 'TotalRequestedApproved', 'selector': 'app-total-requested-approved'},{'name': 'UserManagement', 'selector': 'app-user-management'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'EmployeeNavbar'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'EmployeeNavbar.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

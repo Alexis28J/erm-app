@@ -1,0 +1,2036 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  RequestDetail</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/hr/request-detail/request-detail.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-request-detail</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>    <code>MatCardModule</code>
+</div>
+                        <div>    <code>MatInputModule</code>
+</div>
+                        <div>    <code>MatFormFieldModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                        <div>    <code>MatTooltipModule</code>
+</div>
+                        <div>        <code><a href="../components/ExpenseList.html" target="_self" >ExpenseList</a></code>
+</div>
+                        <div>    <code>A11yModule</code>
+</div>
+                        <div>        <code><a href="../components/RequestInfo.html" target="_self" >RequestInfo</a></code>
+</div>
+                        <div>        <code><a href="../components/EmployeeNote.html" target="_self" >EmployeeNote</a></code>
+</div>
+                        <div>        <code><a href="../components/HrNotes.html" target="_self" >HrNotes</a></code>
+</div>
+                        <div>        <code><a href="../components/TotalRequestedApproved.html" target="_self" >TotalRequestedApproved</a></code>
+</div>
+                        <div>        <code><a href="../components/ReviewActions.html" target="_self" >ReviewActions</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./request-detail.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./request-detail.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                        <code>MatCardModule</code>
+                                </li>
+                                <li>
+                                        <code>MatInputModule</code>
+                                </li>
+                                <li>
+                                        <code>MatFormFieldModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                                <li>
+                                        <code>MatTooltipModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/ExpenseList.html" target="_self" >ExpenseList</a></code>
+                                </li>
+                                <li>
+                                        <code>A11yModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/RequestInfo.html" target="_self" >RequestInfo</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/EmployeeNote.html" target="_self" >EmployeeNote</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/HrNotes.html" target="_self" >HrNotes</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/TotalRequestedApproved.html" target="_self" >TotalRequestedApproved</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/ReviewActions.html" target="_self" >ReviewActions</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#approvedTotal" >approvedTotal</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#config" >config</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#expenseCategories" >expenseCategories</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#fb" >fb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#formError" >formError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#refundRequestService" >refundRequestService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#request" >request</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#requestData" >requestData</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#requestId" >requestId</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#requestResource" >requestResource</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#reviewMode" >reviewMode</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#route" >route</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#totalAllowedAmount" >totalAllowedAmount</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#totalRequestedAmount" >totalRequestedAmount</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#userService" >userService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#approveRequest" >approveRequest</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#getMaxAmount" >getMaxAmount</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#rejectRequest" >rejectRequest</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#startReview" >startReview</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#updatedApprovedAmount" >updatedApprovedAmount</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:39</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="approveRequest"></a>
+                    <span class="name">
+                        <span ><b>approveRequest</b></span>
+                        <a href="#approveRequest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>approveRequest()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER APPROVARE LA RICHIESTA DI RIMBORSO</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMaxAmount"></a>
+                    <span class="name">
+                        <span ><b>getMaxAmount</b></span>
+                        <a href="#getMaxAmount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getMaxAmount(categoryName: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="273"
+                                    class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:273</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER OTTENERE L&#39;IMPORTO MASSIMO CONSENTITO PER UNA CATEGORIA DI SPESA</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>categoryName</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="64"
+                                    class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>CICLO DI VITA DEL COMPONENTE: INIZIALIZZAZIONE DEL COMPONENTE</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rejectRequest"></a>
+                    <span class="name">
+                        <span ><b>rejectRequest</b></span>
+                        <a href="#rejectRequest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>rejectRequest()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="220"
+                                    class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:220</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER RIFIUTARE LA RICHIESTA DI RIMBORSO</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="startReview"></a>
+                    <span class="name">
+                        <span ><b>startReview</b></span>
+                        <a href="#startReview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>startReview()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="315"
+                                    class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:315</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER INIZIARE LA REVISIONE DI UNA RICHIESTA</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updatedApprovedAmount"></a>
+                    <span class="name">
+                        <span ><b>updatedApprovedAmount</b></span>
+                        <a href="#updatedApprovedAmount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updatedApprovedAmount(expenseId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:129</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER AGGIORNARE L&#39;IMPORTO APPROVATO DI UNA SINGOLA SPESA</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>expenseId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="approvedTotal"></a>
+                    <span class="name">
+                        <span ><b>approvedTotal</b></span>
+                        <a href="#approvedTotal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return;
+    }
+
+    return request.expenses.reduce(
+      (sum, expense) &#x3D;&gt; sum + (expense.approvedAmount ?? 0),
+      0
+    );
+
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="112" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:112</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE COMPUTED CHE CONTIENE L&#39;IMPORTO TOTALE APPROVATO DI TUTTE LE SPESE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="config"></a>
+                    <span class="name">
+                        <span ><b>config</b></span>
+                        <a href="#config"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;AppConfig&gt;(
+    this.route.snapshot.data[&#x27;config&#x27;]
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="261" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:261</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>SIGNAL PER LA CONFIGURAZIONE DELL&#39;APPLICAZIONE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="expenseCategories"></a>
+                    <span class="name">
+                        <span ><b>expenseCategories</b></span>
+                        <a href="#expenseCategories"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(
+    () &#x3D;&gt; this.config().expenseLimits
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="267" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:267</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>COMPUTED DELLE CATEGORIE DI SPESA</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fb"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>fb</b></span>
+                        <a href="#fb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.fb.group({
+    noteHr: [&#x27;&#x27;]
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:106</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>FORM PER LE NOTE DELLA RISORSA HR</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formError"></a>
+                    <span class="name">
+                        <span ><b>formError</b></span>
+                        <a href="#formError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="155" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:155</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE PER IL MESSAGGIO DI ERRORE DEL FORM</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refundRequestService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>refundRequestService</b></span>
+                        <a href="#refundRequestService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(RefundRequestService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="request"></a>
+                    <span class="name">
+                        <span ><b>request</b></span>
+                        <a href="#request"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;RefundRequest | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="94" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:94</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE CHE CONTIENE LA RICHIESTA DI RIMBORSO CORRENTE (AGGIORNATA IN BASE ALLA RISORSA)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requestData"></a>
+                    <span class="name">
+                        <span ><b>requestData</b></span>
+                        <a href="#requestData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;RequestWithUser | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:98</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE CHE CONTIENE I DATI DELLA RICHIESTA ARRICCHITI CON I DATI DELL&#39;UTENTE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requestId"></a>
+                    <span class="name">
+                        <span ><b>requestId</b></span>
+                        <a href="#requestId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.route.snapshot.paramMap.get(&#x27;id&#x27;) ?? &#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:81</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE CHE CONTIENE L&#39;ID DELLA RICHIESTA DI RIMBORSO (PRESA DALL&#39;URL)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requestResource"></a>
+                    <span class="name">
+                        <span ><b>requestResource</b></span>
+                        <a href="#requestResource"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toSignal(
+    this.refundRequestService.getRequestById(this.requestId!),
+    {
+      initialValue: null
+    }
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:85</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE CHE CONTIENE LA RISORSA (OGGETTO GREZZO) DELLA RICHIESTA DI RIMBORSO (OTTENUTA DAL SERVIZIO)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reviewMode"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>reviewMode</b></span>
+                        <a href="#reviewMode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:102</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE CHE INDICA SE SI È IN MODALITÀ DI REVISIONE DELLA RICHIESTA</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="route"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>route</b></span>
+                        <a href="#route"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:73</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIEZIONI DI DIPENDENZE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalAllowedAmount"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>totalAllowedAmount</b></span>
+                        <a href="#totalAllowedAmount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return 0;
+    }
+
+    return request.expenses.reduce((total, expense) &#x3D;&gt; {
+      const category &#x3D; this.expenseCategories().find(
+        c &#x3D;&gt; c.name &#x3D;&#x3D;&#x3D; expense.category
+      )
+      return total + (category?.maxAmount ?? 0);
+    }, 0
+    );
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="280" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:280</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>CALCOLO DELL&#39;IMPORTO CONSENTITO TOTALE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalRequestedAmount"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>totalRequestedAmount</b></span>
+                        <a href="#totalRequestedAmount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return 0;
+    }
+
+    return request.expenses.reduce(
+      (sum, expense) &#x3D;&gt; sum + expense.requestedAmount,
+      0
+    );
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="299" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:299</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>CALCOLO DELL&#39;IMPORTO RICHIESTO TOTALE</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>userService</b></span>
+                        <a href="#userService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(UserService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/features/hr/request-detail/request-detail.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, effect, inject, signal, OnInit } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { RefundRequestService } from &#x27;../../../core/services/refund-request.service&#x27;;
+import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
+import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
+import { RequestStatus } from &#x27;../../../core/interfaces/enum&#x27;;
+import { FormBuilder } from &#x27;@angular/forms&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatInputModule } from &quot;@angular/material/input&quot;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { AppConfig } from &#x27;../../../core/interfaces/app-config&#x27;;
+import { ExpenseList } from &#x27;../../../features/hr/request-detail/expense-list/expense-list&#x27;;
+import { RequestInfo } from &#x27;../../../features/hr/request-detail/request-info/request-info&#x27;;
+import { EmployeeNote } from &#x27;../../../features/hr/request-detail/employee-note/employee-note&#x27;;
+import { A11yModule } from &#x27;@angular/cdk/a11y&#x27;;
+import { HrNotes } from &#x27;../../../features/hr/request-detail/hr-notes/hr-notes&#x27;;
+import { TotalRequestedApproved } from &#x27;../../../features/hr/request-detail/total-requested-approved/total-requested-approved&#x27;;
+import { ReviewActions } from &#x27;../../../features/hr/request-detail/review-actions/review-actions&#x27;;
+import { RequestWithUser } from &#x27;../../../core/interfaces/user&#x27;;
+import { UserService } from &#x27;../../../core/services/user.service&#x27;;
+
+
+
+@Component({
+  imports: [MatCardModule, MatInputModule, MatFormFieldModule,
+    CommonModule, ReactiveFormsModule, MatButtonModule,
+    MatIconModule, MatTooltipModule, ExpenseList,
+    A11yModule, RequestInfo, EmployeeNote,
+    HrNotes, TotalRequestedApproved, ReviewActions],
+  selector: &#x27;app-request-detail&#x27;,
+  styleUrls: [&#x27;./request-detail.scss&#x27;],
+  templateUrl: &#x27;./request-detail.html&#x27;,
+})
+export class RequestDetail implements OnInit {
+
+  constructor() {
+
+    /** EFFECT PER SINCRONIZZARE LA RISORSA DELLA RICHIESTA CON IL FORM E IL SEGNALE DELLA RICHIESTA CORRENTE */
+    effect(() &#x3D;&gt; {
+
+      const request &#x3D; this.requestResource();
+
+      if (!request) {
+        return;
+      }
+
+      this.request.set(request);
+
+      this.form.patchValue({
+        noteHr: request.noteHr ?? &#x27;&#x27;
+      });
+
+    })
+
+  }
+
+
+  /** CICLO DI VITA DEL COMPONENTE: INIZIALIZZAZIONE DEL COMPONENTE */
+  ngOnInit() {
+    this.userService.getRequestDetails(this.requestId).subscribe({
+      next: (data) &#x3D;&gt; this.requestData.set(data),
+      error: (err) &#x3D;&gt; console.error(&#x27;Error fetching request details&#x27;, err)
+    })
+  }
+
+
+  /** INIEZIONI DI DIPENDENZE */
+  private route &#x3D; inject(ActivatedRoute);
+  private router &#x3D; inject(Router);
+  private refundRequestService &#x3D; inject(RefundRequestService);
+  private fb &#x3D; inject(FormBuilder);
+  private userService &#x3D; inject(UserService);
+
+
+  /** VARIABILE CHE CONTIENE L&#x27;ID DELLA RICHIESTA DI RIMBORSO (PRESA DALL&#x27;URL) */
+  requestId &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;) ?? &#x27;&#x27;;
+
+
+  /** VARIABILE CHE CONTIENE LA RISORSA (OGGETTO GREZZO) DELLA RICHIESTA DI RIMBORSO (OTTENUTA DAL SERVIZIO) */
+  requestResource &#x3D; toSignal(
+    this.refundRequestService.getRequestById(this.requestId!),
+    {
+      initialValue: null
+    }
+  );
+
+
+  /** VARIABILE CHE CONTIENE LA RICHIESTA DI RIMBORSO CORRENTE (AGGIORNATA IN BASE ALLA RISORSA) */
+  request &#x3D; signal&lt;RefundRequest | null&gt;(null);
+
+
+  /** VARIABILE CHE CONTIENE I DATI DELLA RICHIESTA ARRICCHITI CON I DATI DELL&#x27;UTENTE */
+  requestData &#x3D; signal&lt;RequestWithUser | null&gt;(null);
+
+
+  /** VARIABILE CHE INDICA SE SI È IN MODALITÀ DI REVISIONE DELLA RICHIESTA */
+  readonly reviewMode &#x3D; signal(false);
+
+
+  /** FORM PER LE NOTE DELLA RISORSA HR */
+  form &#x3D; this.fb.group({
+    noteHr: [&#x27;&#x27;]
+  });
+
+
+  /** VARIABILE COMPUTED CHE CONTIENE L&#x27;IMPORTO TOTALE APPROVATO DI TUTTE LE SPESE */
+  approvedTotal &#x3D; computed(() &#x3D;&gt; {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return;
+    }
+
+    return request.expenses.reduce(
+      (sum, expense) &#x3D;&gt; sum + (expense.approvedAmount ?? 0),
+      0
+    );
+
+  });
+
+
+  /** METODO PER AGGIORNARE L&#x27;IMPORTO APPROVATO DI UNA SINGOLA SPESA */
+  updatedApprovedAmount(expenseId: string, value: number): void {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return;
+    }
+
+    const updatedRequest: RefundRequest &#x3D; {
+
+      ...request,
+      expenses: request.expenses.map(expense &#x3D;&gt;
+        expense.id &#x3D;&#x3D;&#x3D; expenseId
+          ? {
+            ...expense,
+            approvedAmount: value
+          }
+          : expense
+      )
+    };
+
+    this.request.set(updatedRequest);
+  };
+
+
+  /** VARIABILE PER IL MESSAGGIO DI ERRORE DEL FORM */
+  formError &#x3D; &#x27;&#x27;;
+
+
+  /** METODO PER APPROVARE LA RICHIESTA DI RIMBORSO */
+  approveRequest(): void {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return;
+    }
+
+    /** Variabile che contiene l&#x27;importo totale approvato delle spese */
+    const approvedAmount &#x3D; this.approvedTotal() ?? 0;
+
+
+    /** Controllo se la richiesta ha spese approvate (caso provvisorio in fase di sviluppo) */
+    if (this.approvedTotal() &#x3D;&#x3D;&#x3D; 0) {
+      this.formError &#x3D; &#x27;No expenses have been approved for this request!&#x27;;
+      return;
+    }
+
+
+    /** Variabile che conterrà lo stato della richiesta in base all&#x27;importo approvato */
+    let status: RequestStatus;
+
+
+    /** Controllo se l&#x27;importo approvato è inferiore all&#x27;importo totale richiesto */
+    if (approvedAmount &lt; request.totalRequestedAmount) {
+      status &#x3D; RequestStatus.PARTIAL_APPROVED;
+    } else {
+      status &#x3D; RequestStatus.APPROVED;
+    }
+
+
+    /** Aggiorno la richiesta con lo stato calcolato (parziale o approvato) e l&#x27;importo approvato */
+    const updatedRequest: RefundRequest &#x3D; {
+
+      ...request,
+
+      status,
+      noteHr: this.form.value.noteHr ?? &#x27;&#x27;,
+      totalApprovedAmount: approvedAmount,
+      lastUpdateDate: new Date().toISOString()
+
+    };
+
+
+    /** Aggiorno lo stato della richiesta nell&#x27;interfaccia utente */
+    this.request.set(updatedRequest);
+
+
+    /** Invio la richiesta aggiornata al server per salvare le modifiche */
+    this.refundRequestService
+      .updateRequest(updatedRequest.id!, updatedRequest)
+      .subscribe({
+        next: () &#x3D;&gt; {
+          this.router.navigate([&#x27;/hr/request-list&#x27;]);
+        }
+      });
+
+  }
+
+
+  /** METODO PER RIFIUTARE LA RICHIESTA DI RIMBORSO */
+  rejectRequest(): void {
+
+    /** Ottengo la richiesta corrente dal contesto locale (interfaccia utente) */
+    const request &#x3D; this.request();
+
+
+    /** Controllo se la richiesta esiste, altrimenti esco dal metodo */
+    if (!request) {
+      return;
+    }
+
+
+    /** Creo un nuovo oggetto RefundRequest aggiornato con lo stato rifiutato e le info dal form */
+    const updatedRequest: RefundRequest &#x3D; {
+
+      ...request,
+
+      status: RequestStatus.REJECTED,
+      noteHr: this.form.value.noteHr ?? &#x27;No HR Notes&#x27;,
+      totalApprovedAmount: 0,
+      lastUpdateDate: new Date().toISOString()
+    };
+
+
+    /** Aggiorno lo stato della richiesta nell&#x27;interfaccia utente prima di inviarla al server */
+    this.request.set(updatedRequest);
+
+
+    /** Invio la richiesta aggiornata al server per salvare le modifiche */
+    this.refundRequestService
+      .updateRequest(updatedRequest.id!, updatedRequest)
+      .subscribe({
+        next: () &#x3D;&gt; {
+          this.router.navigate([&#x27;/hr/request-list&#x27;]);
+        }
+      });
+
+  }
+
+
+  /** SIGNAL PER LA CONFIGURAZIONE DELL&#x27;APPLICAZIONE */
+  config &#x3D; signal&lt;AppConfig&gt;(
+    this.route.snapshot.data[&#x27;config&#x27;]
+  )
+
+
+  /** COMPUTED DELLE CATEGORIE DI SPESA */
+  expenseCategories &#x3D; computed(
+    () &#x3D;&gt; this.config().expenseLimits
+  )
+
+
+  /** METODO PER OTTENERE L&#x27;IMPORTO MASSIMO CONSENTITO PER UNA CATEGORIA DI SPESA */
+  getMaxAmount(categoryName: string): number {
+    return this.expenseCategories()
+      .find(c &#x3D;&gt; c.name &#x3D;&#x3D;&#x3D; categoryName)?.maxAmount ?? 0;
+  }
+
+
+  /** CALCOLO DELL&#x27;IMPORTO CONSENTITO TOTALE */
+  readonly totalAllowedAmount &#x3D; computed(() &#x3D;&gt; {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return 0;
+    }
+
+    return request.expenses.reduce((total, expense) &#x3D;&gt; {
+      const category &#x3D; this.expenseCategories().find(
+        c &#x3D;&gt; c.name &#x3D;&#x3D;&#x3D; expense.category
+      )
+      return total + (category?.maxAmount ?? 0);
+    }, 0
+    );
+  });
+
+
+  /** CALCOLO DELL&#x27;IMPORTO RICHIESTO TOTALE */
+  readonly totalRequestedAmount &#x3D; computed(() &#x3D;&gt; {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return 0;
+    }
+
+    return request.expenses.reduce(
+      (sum, expense) &#x3D;&gt; sum + expense.requestedAmount,
+      0
+    );
+  });
+
+
+  /** METODO PER INIZIARE LA REVISIONE DI UNA RICHIESTA */
+  startReview(): void {
+
+    const request &#x3D; this.request();
+
+    if (!request) {
+      return;
+    }
+
+    this.reviewMode.set(true);
+
+
+    /** Auto-compilazione degli importi approvati e cambio stato */
+    if (request.status &#x3D;&#x3D;&#x3D; RequestStatus.PENDING) {
+
+      const updatedRequest: RefundRequest &#x3D; {
+        ...request,
+        status: RequestStatus.IN_PROGRESS,
+        lastUpdateDate: new Date().toISOString(),
+        expenses: request.expenses.map(expense &#x3D;&gt; ({
+          ...expense,
+          approvedAmount: Math.min(
+            expense.requestedAmount,
+            this.getMaxAmount(expense.category)
+          )
+        }))
+      };
+
+      this.request.set(updatedRequest);
+
+      this.refundRequestService
+        .updateRequest(updatedRequest.id!, updatedRequest)
+        .subscribe();
+    }
+
+  };
+
+};
+
+
+
+// VS Code Counter: 213 code lines (29/10/2026)
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">@if (request(); as request) {
+
+&lt;div class&#x3D;&quot;page-container&quot;&gt;
+
+    &lt;!-- AREA DELL&#x27;INFORMAZIONE DELLA RICHIESTA --&gt;
+    &lt;app-request-info [request]&#x3D;&quot;request&quot; [reviewMode]&#x3D;&quot;reviewMode()&quot; [requestData]&#x3D;&quot;requestData()&quot;&gt;&lt;/app-request-info&gt;
+
+
+    &lt;!-- AREA NOTE DIPENDENTE --&gt;
+    &lt;app-employee-note [note]&#x3D;&quot;request.noteEmployee!&quot;&gt;&lt;/app-employee-note&gt;
+
+
+    &lt;!-- AREA DELLA LISTA DELLE SPESE --&gt;
+    &lt;app-expense-list [request]&#x3D;&quot;request&quot; [reviewMode]&#x3D;&quot;reviewMode()&quot; [formError]&#x3D;&quot;formError&quot;
+        [expenseLimits]&#x3D;&quot;expenseCategories()&quot; (approvedAmountChanged)&#x3D;&quot;updatedApprovedAmount(
+        $event.expenseId,
+        $event.value
+    )&quot;&gt;
+    &lt;/app-expense-list&gt;
+
+
+    &lt;!-- AREA DELLE NOTE DI HR --&gt;
+    &lt;app-hr-notes [form]&#x3D;&quot;form&quot; [reviewMode]&#x3D;&quot;reviewMode()&quot; [request]&#x3D;&quot;request&quot;&gt;&lt;/app-hr-notes&gt;
+
+
+    &lt;!-- QUANTITÀ TOTALE RICHIESTA E APPROVATA --&gt;
+    &lt;app-total-requested-approved [requestedAmount]&#x3D;&quot;totalRequestedAmount()&quot; [allowedAmount]&#x3D;&quot;totalAllowedAmount()&quot;
+        [approvedAmount]&#x3D;&quot;approvedTotal()!&quot;&gt;&lt;/app-total-requested-approved&gt;
+
+
+    &lt;!-- PULSANTI ACTIONS --&gt;
+    &lt;app-review-actions [request]&#x3D;&quot;request&quot; [reviewMode]&#x3D;&quot;reviewMode()&quot; (approve)&#x3D;&quot;approveRequest()&quot;
+        (reject)&#x3D;&quot;rejectRequest()&quot; (startReview)&#x3D;&quot;startReview()&quot; (exitReview)&#x3D;&quot;reviewMode.set(false)&quot;&gt;
+    &lt;/app-review-actions&gt;
+
+&lt;/div&gt;
+
+}
+
+
+
+&lt;!-- VS Code Counter: 18 code lines (21/10/2026) --&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./request-detail.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">// CONTENITORE PRINCIPALE DELLA PAGINA
+.page-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+mat-card-content {
+  font-size: 1.1rem !important;
+}
+
+
+mat-card-header {
+  margin-bottom: 16px;
+  padding-top: 8px;
+
+  mat-card-title {
+    padding-left: 0;
+  }
+}
+
+
+
+// VS Code Counter: 15 code lines (21/10/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div>@if (request(); as request) {<div class="page-container">    <!-- AREA DELL\'INFORMAZIONE DELLA RICHIESTA -->    <app-request-info [request]="request" [reviewMode]="reviewMode()" [requestData]="requestData()"></app-request-info>    <!-- AREA NOTE DIPENDENTE -->    <app-employee-note [note]="request.noteEmployee!"></app-employee-note>    <!-- AREA DELLA LISTA DELLE SPESE -->    <app-expense-list [request]="request" [reviewMode]="reviewMode()" [formError]="formError"        [expenseLimits]="expenseCategories()" (approvedAmountChanged)="updatedApprovedAmount(        $event.expenseId,        $event.value    )">    </app-expense-list>    <!-- AREA DELLE NOTE DI HR -->    <app-hr-notes [form]="form" [reviewMode]="reviewMode()" [request]="request"></app-hr-notes>    <!-- QUANTITÀ TOTALE RICHIESTA E APPROVATA -->    <app-total-requested-approved [requestedAmount]="totalRequestedAmount()" [allowedAmount]="totalAllowedAmount()"        [approvedAmount]="approvedTotal()!"></app-total-requested-approved>    <!-- PULSANTI ACTIONS -->    <app-review-actions [request]="request" [reviewMode]="reviewMode()" (approve)="approveRequest()"        (reject)="rejectRequest()" (startReview)="startReview()" (exitReview)="reviewMode.set(false)">    </app-review-actions></div>}<!-- VS Code Counter: 18 code lines (21/10/2026) --></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'AttachmentList', 'selector': 'app-attachment-list'},{'name': 'ConfirmAction', 'selector': 'app-confirm-action'},{'name': 'CustomDatepicker', 'selector': 'app-custom-datepicker'},{'name': 'EditRequest', 'selector': 'app-edit-request'},{'name': 'EmployeeDashboard', 'selector': 'app-employee-dashboard'},{'name': 'EmployeeDetails', 'selector': 'app-employee-details'},{'name': 'EmployeeLayout', 'selector': 'app-employee-layout'},{'name': 'EmployeeList', 'selector': 'app-employee-list'},{'name': 'EmployeeNavbar', 'selector': 'app-employee-navbar'},{'name': 'EmployeeNote', 'selector': 'app-employee-note'},{'name': 'EmployeeRequestHistory', 'selector': 'app-employee-request-history'},{'name': 'EmployeeStatistics', 'selector': 'app-employee-statistics'},{'name': 'ExpenseEditor', 'selector': 'app-expense-editor'},{'name': 'ExpenseLimitsSettings', 'selector': 'app-expense-limits-settings'},{'name': 'ExpenseList', 'selector': 'app-expense-list'},{'name': 'Home', 'selector': 'app-home'},{'name': 'HrDashboard', 'selector': 'app-hr-dashboard'},{'name': 'HrLayout', 'selector': 'app-hr-layout'},{'name': 'HrNavbar', 'selector': 'app-hr-navbar'},{'name': 'HrNotes', 'selector': 'app-hr-notes'},{'name': 'HrSettings', 'selector': 'app-hr-settings'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NewRequest', 'selector': 'app-new-request'},{'name': 'ProgressBar', 'selector': 'app-progress-bar'},{'name': 'RequestDetail', 'selector': 'app-request-detail'},{'name': 'RequestDetails', 'selector': 'app-request-details'},{'name': 'RequestDetailsCard', 'selector': 'app-request-details-card'},{'name': 'RequestInfo', 'selector': 'app-request-info'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'ResetPassword', 'selector': 'app-reset-password'},{'name': 'ReviewActions', 'selector': 'app-review-actions'},{'name': 'TotalProgressBar', 'selector': 'app-total-progress-bar'},{'name': 'TotalRequestedApproved', 'selector': 'app-total-requested-approved'},{'name': 'UserManagement', 'selector': 'app-user-management'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'RequestDetail'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'RequestDetail.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

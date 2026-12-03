@@ -1,0 +1,1227 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  EditRequest</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/employee/edit-request/edit-request.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                                <code><a href="../injectables/RequestFormFacade.html" target="_self" >RequestFormFacade</a></code>
+                                <code><a href="../injectables/EditRequestFacade.html" target="_self" >EditRequestFacade</a></code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-edit-request</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>    <code>MatCardModule</code>
+</div>
+                        <div>    <code>MatFormFieldModule</code>
+</div>
+                        <div>    <code>MatInputModule</code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>    <code>MatProgressSpinnerModule</code>
+</div>
+                        <div>    <code>MatSelectModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="../components/TotalProgressBar.html" target="_self" >TotalProgressBar</a></code>
+</div>
+                        <div>    <code>MatTooltipModule</code>
+</div>
+                        <div>        <code><a href="../components/ExpenseEditor.html" target="_self" >ExpenseEditor</a></code>
+</div>
+                        <div>        <code><a href="../components/RequestDetailsCard.html" target="_self" >RequestDetailsCard</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./edit-request.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./edit-request.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatCardModule</code>
+                                </li>
+                                <li>
+                                        <code>MatFormFieldModule</code>
+                                </li>
+                                <li>
+                                        <code>MatInputModule</code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                        <code>MatProgressSpinnerModule</code>
+                                </li>
+                                <li>
+                                        <code>MatSelectModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/TotalProgressBar.html" target="_self" >TotalProgressBar</a></code>
+                                </li>
+                                <li>
+                                        <code>MatTooltipModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/ExpenseEditor.html" target="_self" >ExpenseEditor</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/RequestDetailsCard.html" target="_self" >RequestDetailsCard</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/RequestFormFacade.html" target="_self" >RequestFormFacade</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/EditRequestFacade.html" target="_self" >EditRequestFacade</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Protected</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#editFacade" >editFacade</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#editRequestFacade" >editRequestFacade</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#formError" >formError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#notificationService" >notificationService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#route" >route</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#saveDraft" >saveDraft</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#submitRequest" >submitRequest</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:33</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FACADE CON I DATI DELLA RICHIESTA</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveDraft"></a>
+                    <span class="name">
+                        <span ><b>saveDraft</b></span>
+                        <a href="#saveDraft"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveDraft()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="64"
+                                    class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della modifica della richiesta)</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitRequest"></a>
+                    <span class="name">
+                        <span ><b>submitRequest</b></span>
+                        <a href="#submitRequest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submitRequest()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="88"
+                                    class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER INVIARE LA RICHIESTA (tramite il facade della modifica della richiesta)</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editFacade"></a>
+                    <span class="name">
+                            <span class="modifier">Protected</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>editFacade</b></span>
+                        <a href="#editFacade"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.editRequestFacade.formFacade</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:50</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>FACADE PROTETTO PER LA MODIFICA DELLA RICHIESTA</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editRequestFacade"></a>
+                    <span class="name">
+                        <span ><b>editRequestFacade</b></span>
+                        <a href="#editRequestFacade"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(EditRequestFacade)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:46</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIEZIONE DEL FACADE PER LA MODIFICA DELLA RICHIESTA</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formError"></a>
+                    <span class="name">
+                        <span ><b>formError</b></span>
+                        <a href="#formError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:60</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notificationService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>notificationService</b></span>
+                        <a href="#notificationService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Notification)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="route"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>route</b></span>
+                        <a href="#route"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIEZIONE DEL ROUTER, DELLA ROUTE ATTIVA E DEL SERVIZIO DI NOTIFICA</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
+import { EditRequestFacade } from &#x27;../../../core/services/facades/edit-request.facade&#x27;;
+import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatProgressSpinnerModule } from &#x27;@angular/material/progress-spinner&#x27;;
+import { MatSelectModule } from &#x27;@angular/material/select&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { ActivatedRoute, Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { TotalProgressBar } from &#x27;../../../shared/total-progress-bar/total-progress-bar&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { ExpenseEditor } from &#x27;../../../shared/expense-editor/expense-editor&#x27;;
+import { RequestDetailsCard } from &#x27;../../../shared/request-details-card/request-details-card&#x27;;
+import { RequestFormFacade } from &#x27;../../../core/services/facades/request-form.facade&#x27;;
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
+
+@Component({
+  imports: [ReactiveFormsModule, MatCardModule, MatFormFieldModule,
+    MatInputModule, MatButtonModule, MatProgressSpinnerModule,
+    MatSelectModule, MatIconModule, RouterLink,
+    CommonModule, TotalProgressBar, MatTooltipModule,
+    ExpenseEditor, RequestDetailsCard],
+  providers: [RequestFormFacade, EditRequestFacade],
+  selector: &#x27;app-edit-request&#x27;,
+  styleUrls: [&#x27;./edit-request.scss&#x27;],
+  templateUrl: &#x27;./edit-request.html&#x27;,
+})
+
+export class EditRequest {
+
+  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FACADE CON I DATI DELLA RICHIESTA */
+  constructor() {
+
+    const request &#x3D; this.route.snapshot.data[&#x27;request&#x27;] as RefundRequest;
+
+    this.editRequestFacade.initialize(request);
+
+  }
+
+
+  /** INIEZIONE DEL FACADE PER LA MODIFICA DELLA RICHIESTA */
+  editRequestFacade &#x3D; inject(EditRequestFacade);
+
+
+  /** FACADE PROTETTO PER LA MODIFICA DELLA RICHIESTA */
+  protected readonly editFacade &#x3D; this.editRequestFacade.formFacade;
+
+
+  /** INIEZIONE DEL ROUTER, DELLA ROUTE ATTIVA E DEL SERVIZIO DI NOTIFICA */
+  private route &#x3D; inject(ActivatedRoute);
+  private router &#x3D; inject(Router);
+  private notificationService &#x3D; inject(Notification);
+
+
+  /** VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM */
+  formError &#x3D; &#x27;&#x27;;
+
+
+  /** METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della modifica della richiesta) */
+  saveDraft(): void {
+
+    this.formError &#x3D; &#x27;&#x27;;
+
+    this.editRequestFacade.saveDraft()
+      .subscribe({
+        next: () &#x3D;&gt; {
+          this.notificationService.success(
+            &#x27;Request saved as draft successfully&#x27;
+          );
+
+          this.router.navigate([
+            &#x27;/employee/request-list&#x27;
+          ]);
+        },
+
+        error: error &#x3D;&gt; {
+          this.formError &#x3D; error.message;
+        }
+      });
+  }
+
+
+  /** METODO PER INVIARE LA RICHIESTA (tramite il facade della modifica della richiesta) */
+  submitRequest(): void {
+
+    this.formError &#x3D; &#x27;&#x27;;
+
+    this.editRequestFacade.submitRequest()
+      .subscribe({
+        next: () &#x3D;&gt; {
+          this.notificationService.success(
+            &#x27;Request submitted sucessfully&#x27;
+          );
+
+          this.router.navigate([
+            &#x27;/employee/request-list&#x27;
+          ]);
+        },
+        error: error &#x3D;&gt; {
+          this.formError &#x3D; error.message;
+        }
+      });
+  }
+
+}
+
+
+
+// VS Code Counter: 76 code lines (20/11/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- CONTROLLA SE LA RICHIESTA ESISTE --&gt;
+@if (editRequestFacade.request(); as requestData) {
+
+&lt;!-- CONTENITORE PRINCIPALE --&gt;
+&lt;div class&#x3D;&quot;page-container&quot;&gt;
+
+  &lt;!-- TITOLO DELLA PAGINA --&gt;
+  &lt;mat-card-title&gt;Edit Request
+    &lt;mat-icon&gt;edit_document&lt;/mat-icon&gt;
+  &lt;/mat-card-title&gt;
+
+
+  @if (formError) {
+  &lt;span class&#x3D;&quot;error-message&quot;&gt;{{ formError }}&lt;/span&gt;
+  }
+
+
+  &lt;!---------------------------------------- SEZIONE DI DETTAGLI DELLA RICHIESTA ----------------------------------------&gt;
+  &lt;form [formGroup]&#x3D;&quot;editFacade.requestForm&quot;&gt;
+
+    &lt;div class&#x3D;&quot;form-section&quot;&gt;
+
+      &lt;app-request-details-card [form]&#x3D;&quot;editFacade.requestForm&quot; [request]&#x3D;&quot;editRequestFacade.request()&quot;&gt;
+      &lt;/app-request-details-card&gt;
+
+
+      &lt;!---------------------------------------- SEZIONE DELLE SPESE ----------------------------------------&gt;
+      &lt;app-expense-editor [form]&#x3D;&quot;editFacade.requestForm&quot; [expenses]&#x3D;&quot;editFacade.expenses&quot;
+        [expenseProgressData]&#x3D;&quot;editFacade.expenseProgressData()&quot; [expenseCategories]&#x3D;&quot;editFacade.expenseCategories()&quot;
+        (addExpense)&#x3D;&quot;editFacade.addExpense()&quot; (removeExpense)&#x3D;&quot;editFacade.removeExpense($event)&quot; (filesSelected)&#x3D;&quot;editFacade.onFilesSelected(
+    $event.event,
+    $event.index
+  )&quot; (removeAttachment)&#x3D;&quot;editFacade.removeAttachment(
+    $event.expenseIndex,
+    $event.attachmentIndex
+  )&quot;&gt;
+      &lt;/app-expense-editor&gt;
+
+
+      &lt;!-------------------------------- SEZIONE DI RIEPILOGO DEL TOTALE RICHIESTO ---------------------------------&gt;
+      &lt;mat-card&gt;
+
+        &lt;div class&#x3D;&quot;total-section&quot;&gt;
+          &lt;mat-card-subtitle&gt;
+            Total Requested Amount
+            &lt;mat-icon&gt;payments&lt;/mat-icon&gt;
+          &lt;/mat-card-subtitle&gt;
+
+          &lt;strong&gt;
+            {{ editFacade.totalRequestedAmount() | number:&#x27;1.2-2&#x27; }} €
+          &lt;/strong&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;total-expense-container&quot;&gt;
+
+          &lt;div class&#x3D;&quot;expense-grid&quot;&gt;
+
+            &lt;app-total-progress-bar [allowedAmount]&#x3D;&quot;editFacade.totalAllowedAmount()&quot;
+              [requestedAmount]&#x3D;&quot;editFacade.totalRequestedAmount()&quot;&gt;
+            &lt;/app-total-progress-bar&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/mat-card&gt;
+
+
+      &lt;!-- SEZIONE DEI PULSANTI DI AZIONE --&gt;
+      &lt;div class&#x3D;&quot;actions&quot;&gt;
+
+        &lt;!-- Pulsante per tornare indietro --&gt;
+        &lt;div class&#x3D;&quot;cancel-btn&quot;&gt;
+          &lt;button mat-stroked-button color&#x3D;&quot;primary&quot; type&#x3D;&quot;button&quot; routerLink&#x3D;&quot;/employee/request-list&quot;
+            aria-label&#x3D;&quot;Cancel and go back to request list&quot;&gt;
+            Cancel
+            &lt;mat-icon&gt;cancel&lt;/mat-icon&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Pulsante per salvare la richiesta come bozza --&gt;
+        &lt;button mat-stroked-button color&#x3D;&quot;primary&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;saveDraft()&quot; class&#x3D;&quot;draft-btn&quot;
+          aria-label&#x3D;&quot;Save draft of the request&quot;&gt;
+          Save Draft
+          &lt;mat-icon&gt;save&lt;/mat-icon&gt;
+        &lt;/button&gt;
+
+        &lt;!-- Pulsante per inviare la richiesta --&gt;
+        &lt;button mat-raised-button color&#x3D;&quot;accent&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;submitRequest()&quot;
+          aria-label&#x3D;&quot;Submit the request&quot;&gt;
+          Submit Request
+          &lt;mat-icon&gt;send&lt;/mat-icon&gt;
+        &lt;/button&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/form&gt;
+
+&lt;/div&gt;
+
+} @else {
+
+&lt;div class&#x3D;&quot;loading-spinner centered-spinner&quot;&gt;
+  &lt;mat-spinner&gt;&lt;/mat-spinner&gt;
+&lt;/div&gt;
+
+}
+
+
+
+&lt;!-- VS Code Counter: 67 code lines (17/11/2026) --&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./edit-request.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">// CONTAINER PRINCIPALE DELLA PAGINA
+.page-container {
+    padding: 16px;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+// MESSAGGIO DI ERRORE DEL FORM
+.error-message {
+    color: red;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+// SEZIONE DEL FORM
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+// SOTTOTITOLO DELLE CARDS 
+mat-card-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.7rem;
+    font-weight: bold;
+    padding: 0.5rem 1.2rem 1rem 1rem;
+}
+
+
+// VALORE TOTALE RICHIESTO
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0 1rem 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    strong {
+        color: rgb(23, 47, 140);
+        margin-right: 1rem;
+    }
+}
+
+
+// CONTENITORE DEL TOTALE DELLE SPESE
+.total-expense-container {
+    padding: 0 1rem 1rem 1rem;
+}
+
+
+// GRIGLIA DELLE SINGOLE SPESE
+.expense-grid {
+    border: 2px outset rgba(22, 80, 195, 0.212);
+    border-radius: 8px;
+    padding: 30px 20px 20px 20px;
+    margin-bottom: 16px;
+    background-color: #f5f5f572;
+
+    &amp;:hover {
+        border-color: rgba(60, 98, 250, 0.6);
+        transform: translateY(-0.5px);
+        background-color: rgba(255, 255, 255, 0.688);
+    }
+}
+
+
+// SEZIONE DELLE AZIONI
+.actions {
+    margin: 0 1rem 0.8rem 1rem;
+    gap: 12px;
+
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+// PULSANTE DI RITORNO 
+.cancel-btn {
+    margin-right: auto;
+
+    button {
+        color: red !important;
+        border-color: red !important;
+    }
+
+    button:hover {
+        background-color: rgb(249, 190, 190);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+}
+
+
+// PULSANTE DI SALVATAGGIO BOZZA
+.draft-btn {
+    background-color: rgb(234, 232, 232);
+    color: black !important;
+
+    &amp;:hover {
+        background-color: rgb(236, 235, 235);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+}
+
+
+// SPINNER CENTRATO
+.centered-spinner {
+    margin: 250px auto !important;
+    /* Centra verticalmente con margine superiore e inferiore */
+}
+
+
+
+// VS Code Counter:  81 code lines (05/11/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- CONTROLLA SE LA RICHIESTA ESISTE -->@if (editRequestFacade.request(); as requestData) {<!-- CONTENITORE PRINCIPALE --><div class="page-container">  <!-- TITOLO DELLA PAGINA -->  <mat-card-title>Edit Request    <mat-icon>edit_document</mat-icon>  </mat-card-title>  @if (formError) {  <span class="error-message">{{ formError }}</span>  }  <!---------------------------------------- SEZIONE DI DETTAGLI DELLA RICHIESTA ---------------------------------------->  <form [formGroup]="editFacade.requestForm">    <div class="form-section">      <app-request-details-card [form]="editFacade.requestForm" [request]="editRequestFacade.request()">      </app-request-details-card>      <!---------------------------------------- SEZIONE DELLE SPESE ---------------------------------------->      <app-expense-editor [form]="editFacade.requestForm" [expenses]="editFacade.expenses"        [expenseProgressData]="editFacade.expenseProgressData()" [expenseCategories]="editFacade.expenseCategories()"        (addExpense)="editFacade.addExpense()" (removeExpense)="editFacade.removeExpense($event)" (filesSelected)="editFacade.onFilesSelected(    $event.event,    $event.index  )" (removeAttachment)="editFacade.removeAttachment(    $event.expenseIndex,    $event.attachmentIndex  )">      </app-expense-editor>      <!-------------------------------- SEZIONE DI RIEPILOGO DEL TOTALE RICHIESTO --------------------------------->      <mat-card>        <div class="total-section">          <mat-card-subtitle>            Total Requested Amount            <mat-icon>payments</mat-icon>          </mat-card-subtitle>          <strong>            {{ editFacade.totalRequestedAmount() | number:\'1.2-2\' }} €          </strong>        </div>        <div class="total-expense-container">          <div class="expense-grid">            <app-total-progress-bar [allowedAmount]="editFacade.totalAllowedAmount()"              [requestedAmount]="editFacade.totalRequestedAmount()">            </app-total-progress-bar>          </div>        </div>      </mat-card>      <!-- SEZIONE DEI PULSANTI DI AZIONE -->      <div class="actions">        <!-- Pulsante per tornare indietro -->        <div class="cancel-btn">          <button mat-stroked-button color="primary" type="button" routerLink="/employee/request-list"            aria-label="Cancel and go back to request list">            Cancel            <mat-icon>cancel</mat-icon>          </button>        </div>        <!-- Pulsante per salvare la richiesta come bozza -->        <button mat-stroked-button color="primary" type="button" (click)="saveDraft()" class="draft-btn"          aria-label="Save draft of the request">          Save Draft          <mat-icon>save</mat-icon>        </button>        <!-- Pulsante per inviare la richiesta -->        <button mat-raised-button color="accent" type="button" (click)="submitRequest()"          aria-label="Submit the request">          Submit Request          <mat-icon>send</mat-icon>        </button>      </div>    </div>  </form></div>} @else {<div class="loading-spinner centered-spinner">  <mat-spinner></mat-spinner></div>}<!-- VS Code Counter: 67 code lines (17/11/2026) --></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'AttachmentList', 'selector': 'app-attachment-list'},{'name': 'ConfirmAction', 'selector': 'app-confirm-action'},{'name': 'CustomDatepicker', 'selector': 'app-custom-datepicker'},{'name': 'EditRequest', 'selector': 'app-edit-request'},{'name': 'EmployeeDashboard', 'selector': 'app-employee-dashboard'},{'name': 'EmployeeDetails', 'selector': 'app-employee-details'},{'name': 'EmployeeLayout', 'selector': 'app-employee-layout'},{'name': 'EmployeeList', 'selector': 'app-employee-list'},{'name': 'EmployeeNavbar', 'selector': 'app-employee-navbar'},{'name': 'EmployeeNote', 'selector': 'app-employee-note'},{'name': 'EmployeeRequestHistory', 'selector': 'app-employee-request-history'},{'name': 'EmployeeStatistics', 'selector': 'app-employee-statistics'},{'name': 'ExpenseEditor', 'selector': 'app-expense-editor'},{'name': 'ExpenseLimitsSettings', 'selector': 'app-expense-limits-settings'},{'name': 'ExpenseList', 'selector': 'app-expense-list'},{'name': 'Home', 'selector': 'app-home'},{'name': 'HrDashboard', 'selector': 'app-hr-dashboard'},{'name': 'HrLayout', 'selector': 'app-hr-layout'},{'name': 'HrNavbar', 'selector': 'app-hr-navbar'},{'name': 'HrNotes', 'selector': 'app-hr-notes'},{'name': 'HrSettings', 'selector': 'app-hr-settings'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NewRequest', 'selector': 'app-new-request'},{'name': 'ProgressBar', 'selector': 'app-progress-bar'},{'name': 'RequestDetail', 'selector': 'app-request-detail'},{'name': 'RequestDetails', 'selector': 'app-request-details'},{'name': 'RequestDetailsCard', 'selector': 'app-request-details-card'},{'name': 'RequestInfo', 'selector': 'app-request-info'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'ResetPassword', 'selector': 'app-reset-password'},{'name': 'ReviewActions', 'selector': 'app-review-actions'},{'name': 'TotalProgressBar', 'selector': 'app-total-progress-bar'},{'name': 'TotalRequestedApproved', 'selector': 'app-total-requested-approved'},{'name': 'UserManagement', 'selector': 'app-user-management'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'EditRequest'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'EditRequest.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,1748 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>erm-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">erm-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  UserManagement</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/hr/user-management/user-management.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-user-management</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>    <code>MatCardModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                        <div>    <code>MatTableModule</code>
+</div>
+                        <div>    <code>MatSlideToggleModule</code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>MatTooltipModule</code>
+</div>
+                        <div>    <code>MatSortModule</code>
+</div>
+                        <div>    <code>MatPaginatorModule</code>
+</div>
+                        <div>    <code>MatFormFieldModule</code>
+</div>
+                        <div>    <code>MatLabel</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>    <code>MatInputModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./user-management.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./user-management.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                        <code>MatCardModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                                <li>
+                                        <code>MatTableModule</code>
+                                </li>
+                                <li>
+                                        <code>MatSlideToggleModule</code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>MatTooltipModule</code>
+                                </li>
+                                <li>
+                                        <code>MatSortModule</code>
+                                </li>
+                                <li>
+                                        <code>MatPaginatorModule</code>
+                                </li>
+                                <li>
+                                        <code>MatFormFieldModule</code>
+                                </li>
+                                <li>
+                                        <code>MatLabel</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatInputModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#cdr" >cdr</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#dataSource" >dataSource</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#filteredEmployees" >filteredEmployees</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#notification" >notification</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier"></span>
+                                <a href="#paginatorComponent" >paginatorComponent</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#search" >search</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#searchControl" >searchControl</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier"></span>
+                                <a href="#sortComponent" >sortComponent</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#users" >users</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#userService" >userService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#usersResource" >usersResource</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#importActiveUsers" >importActiveUsers</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadUsers" >loadUsers</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#toggleUsers" >toggleUsers</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:35</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="importActiveUsers"></a>
+                    <span class="name">
+                        <span ><b>importActiveUsers</b></span>
+                        <a href="#importActiveUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>importActiveUsers(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="192"
+                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:192</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER IMPORTARE GLI UTENTI ATTIVI DA UN FILE EXCEL
+(VERSIONE CON forkJoin PER AGGIORNARE TUTTI GLI UTENTI INSIEME)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadUsers"></a>
+                    <span class="name">
+                        <span ><b>loadUsers</b></span>
+                        <a href="#loadUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadUsers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="145"
+                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:145</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER CARICARE GLI UTENTI DAL SERVIZIO</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleUsers"></a>
+                    <span class="name">
+                        <span ><b>toggleUsers</b></span>
+                        <a href="#toggleUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleUsers(user: <a href="../interfaces/User.html" target="_self">User</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>METODO PER ATTIVARE/DISATTIVARE GLI UTENTI</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../interfaces/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cdr"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cdr</b></span>
+                        <a href="#cdr"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:108</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dataSource"></a>
+                    <span class="name">
+                        <span ><b>dataSource</b></span>
+                        <a href="#dataSource"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new MatTableDataSource&lt;User&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:102</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>DATA SOURCE DELLA TABELLA</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    &#x27;employeeCode&#x27;,
+    &#x27;name&#x27;,
+    &#x27;email&#x27;,
+    &#x27;active&#x27;
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="182" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:182</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredEmployees"></a>
+                    <span class="name">
+                        <span ><b>filteredEmployees</b></span>
+                        <a href="#filteredEmployees"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const term &#x3D; this.search().toLowerCase();
+
+    return this.users().filter(u &#x3D;&gt;
+      u.name.toLowerCase().includes(term)
+      || u.surname.toLowerCase().includes(term)
+      || u.email.toLowerCase().includes(term)
+    );
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="133" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:133</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notification"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>notification</b></span>
+                        <a href="#notification"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Notification)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="107" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:107</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="paginatorComponent"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>paginatorComponent</b></span>
+                        <a href="#paginatorComponent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatPaginator</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(MatPaginator)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:98</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="search"></a>
+                    <span class="name">
+                        <span ><b>search</b></span>
+                        <a href="#search"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="129" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:129</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>SEGNALE DI RICERCA (MEMORIZZA IL TERMINE DI RICERCA DIGITATO DALL&#39;UTENTE)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchControl"></a>
+                    <span class="name">
+                        <span ><b>searchControl</b></span>
+                        <a href="#searchControl"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormControl(&#x27;&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:125</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>CONTROLLO DI RICERCA (CATTURA QUELLO CHE L&#39;UTENTE DIGITA)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sortComponent"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>sortComponent</b></span>
+                        <a href="#sortComponent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatSort</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(MatSort)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:97</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="users"></a>
+                    <span class="name">
+                        <span ><b>users</b></span>
+                        <a href="#users"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;User[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="112" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:112</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>userService</b></span>
+                        <a href="#userService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(UserService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:106</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>INIEZIONE DEI SERVIZI NECESSARI</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usersResource"></a>
+                    <span class="name">
+                        <span ><b>usersResource</b></span>
+                        <a href="#usersResource"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toSignal(
+    this.userService.getUsers(),
+    {
+      initialValue: []
+    }
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="116" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:116</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, computed, effect, inject, signal, ViewChild } from &#x27;@angular/core&#x27;;
+import { UserService } from &#x27;../../../core/services/user.service&#x27;;
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatTableDataSource, MatTableModule } from &#x27;@angular/material/table&#x27;;
+import { MatSlideToggleModule } from &#x27;@angular/material/slide-toggle&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import * as XLSX from &#x27;xlsx&#x27;;
+import { UserRole } from &#x27;../../../core/interfaces/enum&#x27;;
+import { forkJoin } from &#x27;rxjs&#x27;;
+import { MatSort, MatSortModule } from &#x27;@angular/material/sort&#x27;;
+import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
+import { MatPaginator, MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
+import { FormControl } from &#x27;@angular/forms&#x27;;
+import { MatLabel } from &#x27;@angular/material/input&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+
+@Component({
+  imports: [MatCardModule, MatIconModule, MatTableModule,
+    MatSlideToggleModule, MatButtonModule, RouterLink,
+    MatTooltipModule, MatSortModule, MatPaginatorModule,
+    MatFormFieldModule, MatLabel, ReactiveFormsModule,
+    MatInputModule, CommonModule],
+  selector: &#x27;app-user-management&#x27;,
+  styleUrls: [&#x27;./user-management.scss&#x27;],
+  templateUrl: &#x27;./user-management.html&#x27;,
+})
+export class UserManagement {
+
+  constructor() {
+
+    this.loadUsers()
+
+    /** Sottoscrizione ai cambiamenti del controllo di ricerca 
+     * per aggiornare il filtro degli utenti in tempo reale */
+    this.searchControl.valueChanges.subscribe(value &#x3D;&gt; {
+      this.search.set(value ?? &#x27;&#x27;);
+    })
+
+
+    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA */
+    effect(() &#x3D;&gt; {
+
+      /** Aggiorna i dati della tabella in base al filtro di ricerca corrente */
+      this.dataSource.data &#x3D; this.filteredEmployees();
+
+      /** Se non ci sono risultati filtrati, esci dall&#x27;effetto */
+      if (!this.filteredEmployees() || this.filteredEmployees().length &#x3D;&#x3D;&#x3D; 0) {
+        return;
+      }
+
+      /** Forza l&#x27;aggiornamento della vista per riflettere i cambiamenti nei dati della tabella */
+      this.cdr.detectChanges();
+
+      /** Se il sortingDataAccessor non è ancora stato impostato, impostalo ora */
+      if (!this.dataSource.sortingDataAccessor) {
+
+        this.dataSource.sortingDataAccessor &#x3D; (item, property) &#x3D;&gt; {
+          switch (property) {
+            case &quot;employeeCode&quot;: return item.employeeCode;
+            case &quot;name&quot;: return item.name;
+            case &quot;email&quot;: return item.email;
+            default: return item[property as keyof User] as any;
+          }
+        };
+
+      }
+
+      /** Imposta il sorting della tabella se non è già stato impostato */
+      if (this.sortComponent &amp;&amp; !this.dataSource.sort) {
+        this.dataSource.sort &#x3D; this.sortComponent;
+      }
+
+      /** Imposta il paginatore della tabella se non è già stato impostato */
+      if (this.paginatorComponent &amp;&amp; !this.dataSource.paginator) {
+        this.dataSource.paginator &#x3D; this.paginatorComponent;
+      }
+
+      /** Applica il sorting iniziale della tabella se il sorting è già stato impostato */
+      if (this.dataSource.sort) {
+        this.dataSource.sort.sort({ id: &quot;employeeCode&quot;, start: &quot;asc&quot;, disableClear: false })
+      }
+
+    });
+
+  };
+
+
+  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
+  @ViewChild(MatSort) sortComponent!: MatSort;
+  @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
+
+
+  /** DATA SOURCE DELLA TABELLA */
+  dataSource &#x3D; new MatTableDataSource&lt;User&gt;();
+
+
+  /** INIEZIONE DEI SERVIZI NECESSARI */
+  private readonly userService &#x3D; inject(UserService);
+  private readonly notification &#x3D; inject(Notification);
+  private cdr &#x3D; inject(ChangeDetectorRef);
+
+
+  /** SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI */
+  users &#x3D; signal&lt;User[]&gt;([]);
+
+
+  /** SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO */
+  usersResource &#x3D; toSignal(
+    this.userService.getUsers(),
+    {
+      initialValue: []
+    }
+  );
+
+
+  /** CONTROLLO DI RICERCA (CATTURA QUELLO CHE L&#x27;UTENTE DIGITA) */
+  searchControl &#x3D; new FormControl(&#x27;&#x27;);
+
+
+  /** SEGNALE DI RICERCA (MEMORIZZA IL TERMINE DI RICERCA DIGITATO DALL&#x27;UTENTE) */
+  search &#x3D; signal(&#x27;&#x27;);
+
+
+  /** COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA */
+  filteredEmployees &#x3D; computed(() &#x3D;&gt; {
+    const term &#x3D; this.search().toLowerCase();
+
+    return this.users().filter(u &#x3D;&gt;
+      u.name.toLowerCase().includes(term)
+      || u.surname.toLowerCase().includes(term)
+      || u.email.toLowerCase().includes(term)
+    );
+  });
+
+
+  /** METODO PER CARICARE GLI UTENTI DAL SERVIZIO */
+  loadUsers(): void {
+
+    this.userService
+      .getUsers()
+      .subscribe(users &#x3D;&gt; {
+        this.users.set(
+          users.filter(user &#x3D;&gt; !user.systemConfig &amp;&amp; user.role &#x3D;&#x3D;&#x3D; UserRole.EMPLOYEE)
+        );
+      });
+
+  }
+
+
+  /** METODO PER ATTIVARE/DISATTIVARE GLI UTENTI */
+  toggleUsers(user: User): void {
+
+    const updateUser: User &#x3D; {
+      ...user,
+      active: !user.active
+    };
+
+    this.userService
+      .updateUser(user.id, updateUser)
+      .subscribe(savedUser &#x3D;&gt; {
+
+        this.users.update(users &#x3D;&gt;
+          users.map(u &#x3D;&gt;
+            u.id &#x3D;&#x3D;&#x3D; savedUser.id
+              ? savedUser
+              : u
+          )
+        );
+      });
+  }
+
+
+  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI */
+  displayedColumns &#x3D; [
+    &#x27;employeeCode&#x27;,
+    &#x27;name&#x27;,
+    &#x27;email&#x27;,
+    &#x27;active&#x27;
+  ]
+
+
+  /** METODO PER IMPORTARE GLI UTENTI ATTIVI DA UN FILE EXCEL 
+  * (VERSIONE CON forkJoin PER AGGIORNARE TUTTI GLI UTENTI INSIEME) */
+  importActiveUsers(event: Event): void {
+
+    const file &#x3D; (event.target as HTMLInputElement).files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    const reader &#x3D; new FileReader();
+
+    reader.onload &#x3D; (e) &#x3D;&gt; {
+
+      try {
+
+        const arrayBuffer &#x3D; e.target?.result as ArrayBuffer;
+
+        const workbook &#x3D; XLSX.read(
+          arrayBuffer,
+          {
+            type: &#x27;array&#x27;
+          }
+        );
+
+        const worksheet &#x3D; workbook.Sheets[
+          workbook.SheetNames[0]
+        ];
+
+        const rawData &#x3D; XLSX.utils.sheet_to_json(
+          worksheet
+        );
+
+
+        /** CONVERSIONE: Trasforma i dati grezzi del foglio Excel in oggetti utente con proprietà specifiche */
+        const importedUsers &#x3D; rawData.map(
+          (row: any) &#x3D;&gt; ({
+
+            employeeCode: row.EmployeeCode.trim(),
+            fullName: row.Name.trim(),
+            active: row.Active &#x3D;&#x3D;&#x3D; true || row.Active &#x3D;&#x3D;&#x3D; &#x27;true&#x27;
+          })
+        );
+
+
+        /** VALIDAZIONE: Controlla che tutti gli utenti importati abbiano codice dipendente e nome completo validi */
+        const hasInvalidRows &#x3D; importedUsers.some(
+          user &#x3D;&gt;
+            !user.employeeCode ||
+            !user.fullName
+        )
+
+        if (hasInvalidRows) {
+          this.notification.error(&#x27;The Excel file contains invalid data&#x27;);
+          return;
+        }
+
+
+        /** VALIDAZIONE: Controlla che tutti gli utenti importati esistano già nel sistema */
+        const unknownEmployees &#x3D; importedUsers.filter(
+          imported &#x3D;&gt; !this.users().some(
+            existing &#x3D;&gt; existing.employeeCode &#x3D;&#x3D;&#x3D; imported.employeeCode &amp;&amp;
+              &#x60;${existing.name} ${existing.surname}&#x60; &#x3D;&#x3D;&#x3D; imported.fullName
+          )
+        );
+
+        if (unknownEmployees.length &gt; 0) {
+          this.notification.error(&#x27;The Excel file contains unknown employees.&#x27;);
+          return;
+        }
+
+
+        /** MERGE: Aggiorna lo stato degli utenti esistenti con i dati importati */
+        const usersToUpdate &#x3D; this.users()
+          .map(existingUser &#x3D;&gt; {
+
+            const importedUser &#x3D; importedUsers.find(
+              user &#x3D;&gt; user.employeeCode &#x3D;&#x3D;&#x3D; existingUser.employeeCode &amp;&amp;
+                user.fullName &#x3D;&#x3D;&#x3D; &#x60;${existingUser.name} ${existingUser.surname}&#x60;
+            );
+
+            if (!importedUser) {
+              return null;
+            }
+
+            return {
+              ...existingUser,
+              active: importedUser.active
+            };
+
+
+          })
+          .filter(Boolean) as User[];
+
+
+        /** CHIAMATE HTTP: Invia richieste di aggiornamento per gli utenti modificati
+         * PREPARAZIONE (updatedRequests): Crea un array di richieste HTTP per aggiornare gli utenti modificati
+         * updatedRequests conterrà le chiamate HTTP per aggiornare ciascun utente modificato
+         */
+        const updatedRequests &#x3D; usersToUpdate.map(
+          user &#x3D;&gt;
+            this.userService.updateUser(
+              user.id,
+              user
+            )
+        );
+
+        if (updatedRequests.length &#x3D;&#x3D;&#x3D; 0) {
+          this.notification.error(
+            &#x27;Not matching users found.&#x27;
+          );
+          return;
+        }
+
+
+        /** ESECUZIONE: Invia tutte le richieste di aggiornamento in parallelo e gestisce il risultato
+         * forkJoin: Combina tutte le richieste HTTP in un&#x27;unica osservabile che emette quando tutte le richieste sono completate
+         */
+        forkJoin(updatedRequests)
+          .subscribe({
+            next: () &#x3D;&gt; {
+              this.notification.success(
+                &#x27;Users imported succesfully.&#x27;
+              );
+
+              this.loadUsers();
+            },
+
+            error: () &#x3D;&gt; {
+              this.notification.error(
+                &#x27;Error importing users.&#x27;
+              );
+            }
+          });
+
+      }
+
+      catch (error) {
+        console.error(error);
+        this.notification.error(
+          &#x27;Unable to read the Excel file&#x27;
+        );
+      }
+
+
+    };
+
+    reader.readAsArrayBuffer(file);
+
+  }
+
+
+}
+
+
+
+// VS Code Counter: 221 code lines (28/10/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;mat-card&gt;
+
+    &lt;mat-card-header&gt;
+        &lt;mat-card-title
+            matTooltip&#x3D;&quot;Manages if a user is active or inactive.&amp;#10;If you prefer, import them from a file.&quot;
+            matTooltipPosition&#x3D;&quot;right&quot; matTooltipClass&#x3D;&quot;tooltip-multiline&quot;&gt;
+            User Management
+            &lt;mat-icon&gt;group&lt;/mat-icon&gt;
+        &lt;/mat-card-title&gt;
+
+        &lt;button mat-raised-button color&#x3D;&quot;primary&quot; class&#x3D;&quot;excel&quot; (click)&#x3D;&quot;fileInput.click()&quot;
+            matTooltip&#x3D;&quot;File must be .xlsx or .xls&quot; matTooltipPosition&#x3D;&quot;left&quot;&gt;
+            Import
+            &lt;mat-icon&gt;upload_file&lt;/mat-icon&gt;
+        &lt;/button&gt;
+        &lt;input hidden #fileInput type&#x3D;&quot;file&quot; accept&#x3D;&quot;.xlsx, .xls&quot; (change)&#x3D;&quot;importActiveUsers($event)&quot;&gt;
+    &lt;/mat-card-header&gt;
+
+
+    &lt;mat-card-content&gt;
+
+        &lt;!-- Campo di ricerca per filtrare gli impiegati --&gt;
+        &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+            &lt;mat-label&gt;Search Employee (by name or email)&lt;/mat-label&gt;
+            &lt;input matInput [formControl]&#x3D;&quot;searchControl&quot;
+                aria-label&#x3D;&quot;Write the name or email of the employee to search&quot;&gt;
+        &lt;/mat-form-field&gt;
+
+
+        &lt;!-- &lt;table mat-table [dataSource]&#x3D;&quot;users()&quot; class&#x3D;&quot;equal-width-table&quot;&gt; --&gt;
+        &lt;table mat-table [dataSource]&#x3D;&quot;dataSource&quot; matSort class&#x3D;&quot;equal-width-table&quot;&gt;
+
+            &lt;ng-container matColumnDef&#x3D;&quot;employeeCode&quot;&gt;
+
+                &lt;th mat-header-cell *matHeaderCellDef mat-sort-header&#x3D;&quot;employeeCode&quot;&gt;
+                    Employee Code
+                &lt;/th&gt;
+
+                &lt;td mat-cell *matCellDef&#x3D;&quot;let user&quot;&gt;
+                    {{user.employeeCode}}
+                &lt;/td&gt;
+
+            &lt;/ng-container&gt;
+
+            &lt;ng-container matColumnDef&#x3D;&quot;name&quot;&gt;
+
+                &lt;th mat-header-cell *matHeaderCellDef mat-sort-header&#x3D;&quot;name&quot;&gt;
+                    Name
+                &lt;/th&gt;
+
+                &lt;td mat-cell *matCellDef&#x3D;&quot;let user&quot;&gt;
+                    {{user.name}}
+                    {{user.surname}}
+                &lt;/td&gt;
+
+            &lt;/ng-container&gt;
+
+            &lt;ng-container matColumnDef&#x3D;&quot;email&quot;&gt;
+
+                &lt;th mat-header-cell *matHeaderCellDef mat-sort-header&#x3D;&quot;email&quot;&gt;
+                    Email
+                &lt;/th&gt;
+
+                &lt;td mat-cell *matCellDef&#x3D;&quot;let user&quot;&gt;
+                    {{user.email}}
+                &lt;/td&gt;
+
+            &lt;/ng-container&gt;
+
+            &lt;ng-container matColumnDef&#x3D;&quot;active&quot;&gt;
+
+                &lt;th mat-header-cell *matHeaderCellDef matTooltip&#x3D;&quot;(✓) Active / (−) Inactive&quot; matTooltipPosition&#x3D;&quot;above&quot;&gt;
+                    Active
+                &lt;/th&gt;
+
+                &lt;td mat-cell *matCellDef&#x3D;&quot;let user&quot;&gt;
+
+                    &lt;mat-slide-toggle [checked]&#x3D;&quot;user.active&quot; (change)&#x3D;&quot;toggleUsers(user)&quot;
+                        aria-label&#x3D;&quot;Toggle User Active Status&quot;&gt;
+                    &lt;/mat-slide-toggle&gt;
+
+                &lt;/td&gt;
+
+            &lt;/ng-container&gt;
+
+            &lt;tr mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns&quot;&gt;&lt;/tr&gt;
+            &lt;tr mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns;&quot;&gt;&lt;/tr&gt;
+
+        &lt;/table&gt;
+
+        &lt;mat-paginator [pageSize]&#x3D;&quot;5&quot; [pageSizeOptions]&#x3D;&quot;[5, 10, 15]&quot; showFirstLastButtons
+            aria-label&#x3D;&quot;Select page&quot;&gt;&lt;/mat-paginator&gt;
+
+    &lt;/mat-card-content&gt;
+
+
+&lt;/mat-card&gt;
+
+
+&lt;div&gt;
+    &lt;button mat-raised-button color&#x3D;&quot;primary&quot; class&#x3D;&quot;back-button&quot; routerLink&#x3D;&quot;/hr/settings&quot;
+        aria-label&#x3D;&quot;Back to HR Settings&quot;&gt;
+        &lt;mat-icon&gt;arrow_back&lt;/mat-icon&gt;
+        Back to HR Settings
+    &lt;/button&gt;
+&lt;/div&gt;
+
+
+
+&lt;!-- VS Code Counter: 71 code lines (28/10/2026) --&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./user-management.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">mat-card {
+    margin: 2rem !important;
+}
+
+mat-card-header {
+    display: flex;
+    justify-content: space-between;
+
+    mat-card-title {
+        padding-left: 0;
+    }
+}
+
+
+.excel {
+    color: green;
+    border: 2px solid green !important;
+    bottom: 5px;
+
+    &amp;:hover,
+    &amp;:focus {
+        color: darkgreen;
+        border-color: darkgreen !important;
+        background-color: rgba(144, 238, 144, 0.218);
+    }
+}
+
+
+.mat-mdc-form-field {
+    width: 100%;
+    padding-top: 1rem;
+}
+
+
+.equal-width-table {
+    table-layout: fixed;
+
+    th {
+        font-size: 1rem;
+    }
+}
+
+/* Distribuisce lo spazio equamente (es. 3 colonne &#x3D; 33.33% ciascuna) */
+.equal-width-table th {
+    width: calc(100% / 3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+.back-button {
+    margin-left: 2rem;
+    width: calc(100% - 4rem);
+}
+
+
+
+// VS Code Counter: 41 code lines (28/10/2026)</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><mat-card>    <mat-card-header>        <mat-card-title            matTooltip="Manages if a user is active or inactive.&#10;If you prefer, import them from a file."            matTooltipPosition="right" matTooltipClass="tooltip-multiline">            User Management            <mat-icon>group</mat-icon>        </mat-card-title>        <button mat-raised-button color="primary" class="excel" (click)="fileInput.click()"            matTooltip="File must be .xlsx or .xls" matTooltipPosition="left">            Import            <mat-icon>upload_file</mat-icon>        </button>        <input hidden #fileInput type="file" accept=".xlsx, .xls" (change)="importActiveUsers($event)">    </mat-card-header>    <mat-card-content>        <!-- Campo di ricerca per filtrare gli impiegati -->        <mat-form-field appearance="outline">            <mat-label>Search Employee (by name or email)</mat-label>            <input matInput [formControl]="searchControl"                aria-label="Write the name or email of the employee to search">        </mat-form-field>        <!-- <table mat-table [dataSource]="users()" class="equal-width-table"> -->        <table mat-table [dataSource]="dataSource" matSort class="equal-width-table">            <ng-container matColumnDef="employeeCode">                <th mat-header-cell *matHeaderCellDef mat-sort-header="employeeCode">                    Employee Code                </th>                <td mat-cell *matCellDef="let user">                    {{user.employeeCode}}                </td>            </ng-container>            <ng-container matColumnDef="name">                <th mat-header-cell *matHeaderCellDef mat-sort-header="name">                    Name                </th>                <td mat-cell *matCellDef="let user">                    {{user.name}}                    {{user.surname}}                </td>            </ng-container>            <ng-container matColumnDef="email">                <th mat-header-cell *matHeaderCellDef mat-sort-header="email">                    Email                </th>                <td mat-cell *matCellDef="let user">                    {{user.email}}                </td>            </ng-container>            <ng-container matColumnDef="active">                <th mat-header-cell *matHeaderCellDef matTooltip="(✓) Active / (−) Inactive" matTooltipPosition="above">                    Active                </th>                <td mat-cell *matCellDef="let user">                    <mat-slide-toggle [checked]="user.active" (change)="toggleUsers(user)"                        aria-label="Toggle User Active Status">                    </mat-slide-toggle>                </td>            </ng-container>            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>        </table>        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons            aria-label="Select page"></mat-paginator>    </mat-card-content></mat-card><div>    <button mat-raised-button color="primary" class="back-button" routerLink="/hr/settings"        aria-label="Back to HR Settings">        <mat-icon>arrow_back</mat-icon>        Back to HR Settings    </button></div><!-- VS Code Counter: 71 code lines (28/10/2026) --></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'AttachmentList', 'selector': 'app-attachment-list'},{'name': 'ConfirmAction', 'selector': 'app-confirm-action'},{'name': 'CustomDatepicker', 'selector': 'app-custom-datepicker'},{'name': 'EditRequest', 'selector': 'app-edit-request'},{'name': 'EmployeeDashboard', 'selector': 'app-employee-dashboard'},{'name': 'EmployeeDetails', 'selector': 'app-employee-details'},{'name': 'EmployeeLayout', 'selector': 'app-employee-layout'},{'name': 'EmployeeList', 'selector': 'app-employee-list'},{'name': 'EmployeeNavbar', 'selector': 'app-employee-navbar'},{'name': 'EmployeeNote', 'selector': 'app-employee-note'},{'name': 'EmployeeRequestHistory', 'selector': 'app-employee-request-history'},{'name': 'EmployeeStatistics', 'selector': 'app-employee-statistics'},{'name': 'ExpenseEditor', 'selector': 'app-expense-editor'},{'name': 'ExpenseLimitsSettings', 'selector': 'app-expense-limits-settings'},{'name': 'ExpenseList', 'selector': 'app-expense-list'},{'name': 'Home', 'selector': 'app-home'},{'name': 'HrDashboard', 'selector': 'app-hr-dashboard'},{'name': 'HrLayout', 'selector': 'app-hr-layout'},{'name': 'HrNavbar', 'selector': 'app-hr-navbar'},{'name': 'HrNotes', 'selector': 'app-hr-notes'},{'name': 'HrSettings', 'selector': 'app-hr-settings'},{'name': 'Login', 'selector': 'app-login'},{'name': 'NewRequest', 'selector': 'app-new-request'},{'name': 'ProgressBar', 'selector': 'app-progress-bar'},{'name': 'RequestDetail', 'selector': 'app-request-detail'},{'name': 'RequestDetails', 'selector': 'app-request-details'},{'name': 'RequestDetailsCard', 'selector': 'app-request-details-card'},{'name': 'RequestInfo', 'selector': 'app-request-info'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'RequestList', 'selector': 'app-request-list'},{'name': 'ResetPassword', 'selector': 'app-reset-password'},{'name': 'ReviewActions', 'selector': 'app-review-actions'},{'name': 'TotalProgressBar', 'selector': 'app-total-progress-bar'},{'name': 'TotalRequestedApproved', 'selector': 'app-total-requested-approved'},{'name': 'UserManagement', 'selector': 'app-user-management'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'UserManagement'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'UserManagement.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
