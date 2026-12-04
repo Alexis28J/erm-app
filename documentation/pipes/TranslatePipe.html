@@ -152,6 +152,14 @@
     <div class="tab-pane fade active in" id="info">
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Translate pipe is a custom Angular pipe that translates keys into the corresponding
+values from the current language dictionary provided by the LanguageService.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -279,15 +287,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="14"
-                                    class="link-to-prism">src/app/shared/pipes/translate-pipe.ts:14</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/app/shared/pipes/translate-pipe.ts:32</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER TRADURRE UNA CHIAVE IN BASE AL DIZIONARIO DELLA LINGUA CORRENTE</p>
+                        <div class="io-description"><p>Translates the given key based on the current language dictionary.
+If the key is not found, it returns the key itself.</p>
 </div>
 
                             <div class="io-description">
@@ -299,6 +308,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -313,6 +323,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The key to translate.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -322,7 +336,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The translated string or the key if not found.</p>
+
                             </div>
                 </td>
             </tr>
@@ -361,10 +376,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/shared/pipes/translate-pipe.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/shared/pipes/translate-pipe.ts:22</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Language service instance for accessing the current language dictionary</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -374,7 +395,16 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { inject, Pipe, PipeTransform } from &#x27;@angular/core&#x27;;
+
+/** Services */
 import { LanguageService } from &#x27;../../core/services/language.service&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Translate pipe is a custom Angular pipe that translates keys into the corresponding
+ * values from the current language dictionary provided by the LanguageService.
+ */
 
 @Pipe({
   name: &#x27;translate&#x27;,
@@ -383,9 +413,17 @@ import { LanguageService } from &#x27;../../core/services/language.service&#x27;
 
 export class TranslatePipe implements PipeTransform {
 
+  /** Language service instance for accessing the current language dictionary */
   private readonly languageService &#x3D; inject(LanguageService);
 
-  /** METODO PER TRADURRE UNA CHIAVE IN BASE AL DIZIONARIO DELLA LINGUA CORRENTE */
+
+  /** 
+   * Translates the given key based on the current language dictionary.
+   * If the key is not found, it returns the key itself.
+   * 
+   * @param key The key to translate.
+   * @returns The translated string or the key if not found.
+   */
   transform(key: string): string {
 
     const dictionary &#x3D; this.languageService.dictionary();

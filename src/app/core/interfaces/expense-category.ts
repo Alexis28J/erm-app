@@ -2,8 +2,8 @@ import { ExpenseCategoryName } from './enum';
 
 /**
  * Interface representing an expense category.
- * The expense category defines the properties and constraints 
- * for a specific type of expense.
+ * 
+ * The expense category defines the properties and constraints for a specific type of expense.
  */
 
 export interface ExpenseCategory {

@@ -17,7 +17,9 @@ import { RefundRequest } from '../interfaces/refund-request';
 
 /**
  * This service is responsible for managing user-related operations within the application.
+ * 
  * It provides methods to retrieve, update, and manage user data, including fetching
+ * 
  * user details, employees, and associated refund request information.
  */
 
@@ -29,12 +31,15 @@ export class UserService {
 
   /**
    * The base URL for the users API endpoint used to manage user data.
+   * 
    * It is constructed using the environment's API URL.
    */
   private readonly apiUrl = `${environment.apiUrl}/users`;
 
 
-  /** Injection of HttpClient via the constructor */
+  /** 
+   * Injection of HttpClient via the constructor for making HTTP requests to the API.
+  */
   constructor(private http: HttpClient) { }
 
 
@@ -54,6 +59,7 @@ export class UserService {
    * This method retrieves a user by their ID.
    * 
    * @param id The ID of the user to retrieve.
+   * 
    * @returns An observable containing the user with the specified ID.
    */
   getUserById(id: string): Observable<User> {
@@ -65,6 +71,7 @@ export class UserService {
    * This method retrieves a user by their email address.
    * 
    * @param email The email of the user to retrieve.
+   * 
    * @returns An observable containing the user with the specified email, or undefined if not found.
    */
   getUserByEmail(email: string): Observable<User | undefined> {
@@ -90,10 +97,13 @@ export class UserService {
 
   /**
    * This method updates an existing user by their ID.
+   * 
    * It sends a PUT request to the API with the updated user data.
    * 
    * @param id The ID of the user to update.
+   * 
    * @param user The updated user data.
+   * 
    * @returns An observable containing the updated user.
    */
   updateUser(id: string, user: User): Observable<User> {
@@ -108,6 +118,7 @@ export class UserService {
    * This method retrieves the details of a refund request along with the associated user data.
    * 
    * @param requestId The ID of the refund request to retrieve.
+   * 
    * @returns An observable containing the refund request with the associated user data.
    */
   getRequestDetails(requestId: string): Observable<RequestWithUser> {

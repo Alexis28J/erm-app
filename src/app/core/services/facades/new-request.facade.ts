@@ -20,12 +20,17 @@ import { Expense } from '../../interfaces/expense';
  * Facade responsible for creating new refund requests.
  * 
  * This facade coordinates:
+ * 
  * - managing request creation
+ * 
  * - validating the request form before submission
+ * 
  * - saving drafts of the request
+ * 
  * - submitting the request for approval
  * 
- * It acts as an intermediary between the component and the underlying services. 
+ * It acts as an intermediary between the component and the underlying services
+ * 
  * i.e., it handles the business logic while the component focuses on the UI.
  */
 
@@ -43,10 +48,13 @@ export class NewRequestFacade {
 
     /**
      * Builds a new RefundRequest object from the current form values.
+     * 
      * The authenticated user is automatically assigned as the request owner.
      * 
      * @param status Target request status.
+     * 
      * @returns New RefundRequest object.
+     * 
      * @throws Error when the user is not found.
      */
     private buildRequest(
@@ -93,6 +101,7 @@ export class NewRequestFacade {
 
     /** 
      * Creates a new refund request in "draft" status.
+     * 
      * Draft requests can be modified later before submission.
      * 
      * @returns Observable returned by the refund request service.
@@ -109,6 +118,7 @@ export class NewRequestFacade {
     /** Validates and submits a new refund request.
      * 
      * If validation succeeds, the request is created (stored) with "pending" status
+     * 
      * and becomes available for approval workflow.
      * 
      * @returns Observable returned by the refund request service.

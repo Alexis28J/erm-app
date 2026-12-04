@@ -1,19 +1,37 @@
+/** Angular modules */
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../../core/services/auth.service';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
-import { Notification } from '../../../shared/notification-service/notification';
-import { User } from '../../../core/interfaces/user';
-import { ConfirmAction } from '../../../shared/dialogs/confirm-action/confirm-action';
 import { MatCardModule } from '@angular/material/card';
 import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink } from '@angular/router';
+
+/** Interfaces */
+import { User } from '../../../core/interfaces/user';
+
+/** Services */
+import { Notification } from '../../../shared/notification-service/notification';
+import { AuthService } from '../../../core/services/auth.service';
 import { LanguageService } from '../../../core/services/language.service';
+
+/** Dialogs */
+import { ConfirmAction } from '../../../shared/dialogs/confirm-action/confirm-action';
+
+/** Pipes */
 import { TranslatePipe } from '../../pipes/translate-pipe';
+
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee Navbar component
+ * Provides the navigation bar for employee pages, including logout functionality and notifications.
+ * This navigation bar is specifically designed for employee-related pages within the application 
+ * and is persistently available across employee pages.
+ */
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatTooltipModule,
@@ -25,7 +43,7 @@ import { TranslatePipe } from '../../pipes/translate-pipe';
 })
 export class EmployeeNavbar {
 
-  /** INIEZIONI DELLE DIPENDENZE */
+  /** Dependency injections */
   private authService = inject(AuthService);
   private router = inject(Router);
   private dialog = inject(MatDialog);
@@ -33,14 +51,18 @@ export class EmployeeNavbar {
   protected languageService = inject(LanguageService);
 
 
-  /** UTENTE CORRENTE: VARIABILE CHE CONTIENE LE INFORMAZIONI DELL'UTENTE LOGGATO */
+  /** Current logged-in user */
   currentUser: User | null = this.authService.getCurrentUser();
 
 
-  /** LOGOUT DELL'UTENTE */
+  /** 
+   * This method handles the logout process for the current user.
+   * It opens a confirmation dialog and, if confirmed, logs out the user
+   * and shows a success notification.
+   */
   logout(): void {
 
-    /** Chiamata al dialogo di conferma per il logout */
+    /** Call to the confirmation dialog for logout */
     const dialogRef = this.dialog.open(ConfirmAction, {
       autoFocus: false,
       data: {
@@ -51,12 +73,12 @@ export class EmployeeNavbar {
     });
 
 
-    /** Gestione del risultato del dialogo di conferma */
+    /** Handling the result of the confirmation dialog */
     dialogRef.afterClosed().subscribe(result => {
 
 
-      /** Se l'utente conferma il logout, eseguo il logout 
-       * e mostro una notifica */
+      /** If the user confirms the logout, perform the logout 
+       * and show a notification */
       if (result === true) {
         this.authService.logout();
         this.router.navigate(['/login']);
@@ -69,14 +91,6 @@ export class EmployeeNavbar {
 
 };
 
-
-///////////////////////////////////////////////////////////////////////////
-
-// COMMENTI:
-// QUESTO COMPONENTE DEFINISCE LA NAVBAR PER LE PAGINE DELL'EMPLOYEE,
-// INCLUDENDO LE FUNZIONALITÀ DI LOGOUT E NOTIFICHE.
-
-//////////////////////////////////////////////////////////////////////////
 
 
 // VS Code Counter:  code lines (/11/2026)

@@ -3,30 +3,46 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatDialogModule } from '@angular/material/dialog';
 
+/////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Confirm action dialog component
+ * Provides a dialog interface to confirm or cancel an action.
+ * 
+ * This component is typically used to prompt the user for confirmation
+ * before performing a critical action.
+ */
+
 @Component({
-  imports: [ MatDialogModule, MatButtonModule ],
+  imports: [MatDialogModule, MatButtonModule],
   selector: 'app-confirm-action',
   styleUrls: ['./confirm-action.scss'],
   templateUrl: './confirm-action.html',
 })
 export class ConfirmAction {
 
-  /** RIFERIMENTO AL DIALOGO */
+  /** Injection of the MatDialogRef to access the dialog instance */
   readonly dialogRef = inject(MatDialogRef<ConfirmAction>);
 
 
-  /** DATI PASSATI AL DIALOGO */
+  /** Injection of the data passed to the dialog */
   readonly data = inject(MAT_DIALOG_DATA);
 
 
-  /** METODO PER CHIUDERE IL DIALOGO SENZA CONFERMA (CANCELLAZIONE) */
+  /** 
+   * Closes the dialog without confirming the action.
+   * This method is typically called when the user cancels the action.
+   */
   onCancel(): void {
     this.dialogRef.close(false);
   }
 
-  
-  /** METODO PER CHIUDERE IL DIALOGO CON CONFERMA */
-  onConfirm(): void{
+
+  /** 
+   * Closes the dialog with confirmation of the action.
+   * This method is typically called when the user confirms the action.
+   */
+  onConfirm(): void {
     this.dialogRef.close(true);
   }
 

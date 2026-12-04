@@ -9,7 +9,9 @@ import { translations } from '../i18n/translations';
 
 /**
  * Service for managing the application's language settings.
+ * 
  * It provides methods for setting, toggling, and observing the current language.
+ * 
  * For now, it supports toggling between Italian ('it') and English ('en').
  */
 
@@ -29,6 +31,7 @@ export class LanguageService {
 
     /**
      * Signal that exposes as readonly the current language setting.
+     * 
      * It provides a way to observe the current language without allowing direct modification.
      */
     readonly language = this._language.asReadonly();
@@ -36,6 +39,7 @@ export class LanguageService {
 
     /**
      * Signal that contains the dictionary of the current language.
+     * 
      * It provides the translations for the current language setting.
      */
     readonly dictionary = computed(
@@ -45,6 +49,7 @@ export class LanguageService {
 
     /**
      * Sets the current language. It updates both the local storage and the internal signal.
+     * 
      * @param language The new language to be set.
      */
     setLanguage(language: Language): void {
@@ -55,6 +60,7 @@ export class LanguageService {
 
     /**
      * Toggles the current language between 'it' and 'en'.
+     * 
      * If the current language is 'it', it switches to 'en', and vice versa.
      */
     toggleLanguage(): void {

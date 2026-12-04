@@ -33,8 +33,11 @@ import { TotalProgressBar } from '../../../shared/total-progress-bar/total-progr
  * Request Details Component
  *
  * This component displays the details of a refund request, including the requested expenses,
+ * 
  * the maximum allowed amounts for each expense category, and the total allowed and requested amounts.
+ * 
  * It also manages focus for the request card and interacts with the relevant services to fetch
+ * 
  * and display the request data.
  */
 
@@ -51,16 +54,14 @@ export class RequestDetails {
 
   /** 
    * This constructor initializes the effect that monitors the focusCard signal
+   * 
    * and sets the custom focus target when the card appears in the DOM.
    */
   constructor() {
 
-    /** 2. Effect that monitors the focusCard signal */
     effect(() => {
       const card = this.focusCard();
 
-      /** 3. As soon as the card appears in the DOM (becomes different from undefined), 
-       * act accordingly */
       if (card) {
         this.focusService.setCustomTarget(card);
       }
@@ -74,29 +75,37 @@ export class RequestDetails {
   private focusService = inject(FocusService);
 
 
-  /** 1. Remove .required() -> Now returns ElementRef or undefined */
-  /** Signal for the focus card */
+  /** 
+   * Signal for the focus card 
+  */
   private focusCard = viewChild<ElementRef<HTMLElement>>('focusCard');
 
 
-  /** Signal for the System configuration */
+  /** 
+   * Signal for the System configuration 
+  */
   config = signal<AppConfig>(
     this.route.snapshot.data['config']
   )
 
 
-  /** Signal for the expense categories */
+  /** 
+   * Signal for the expense categories 
+  */
   expenseCategories = computed(() =>
     this.config().expenseLimits
   )
 
 
-  /** Retrieval of the refund request ID */
+  /** 
+   * Retrieval of the refund request ID 
+  */
   private requestId = this.route.snapshot.paramMap.get('id');
 
 
   /** 
    * Conversion of the observable into a signal.
+   * 
    * This signal is read-only and represents the current state of the refund request.
   */
   request = toSignal<RefundRequest | null>(
@@ -110,9 +119,11 @@ export class RequestDetails {
 
   /**  
    * This method returns the maximum allowed amount for a specific expense category.
+   * 
    * It looks up the expense category by name and retrieves its maximum allowed amount.
    * 
    * @param categoryName The name of the expense category.
+   * 
    * @returns The maximum allowed amount for the specified category.
   */
   getMaxAmount(categoryName: string): number {
@@ -123,7 +134,9 @@ export class RequestDetails {
 
   /** 
    * This computed signal calculates the total allowed amount for the expenses in the request.
+   * 
    * It iterates over each expense in the request and sums up the maximum allowed amounts 
+   * 
    * based on the expense categories.
    * 
    * @returns The total allowed amount for the expenses in the request.
@@ -154,6 +167,7 @@ export class RequestDetails {
 
   /** 
    * This computed signal calculates the total requested amount for the expenses in the request.
+   * 
    * It iterates over each expense and sums up the requested amounts.
    * 
    * @returns The total requested amount for the expenses in the request.

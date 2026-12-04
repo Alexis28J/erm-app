@@ -2,6 +2,7 @@ import { ExpenseLimit } from './expense-limit'
 
 /**
  * Interface representing the application configuration.
+ * 
  * This configuration allows managing the expense limits rules for each expense category.
  */
 

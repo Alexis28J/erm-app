@@ -12,12 +12,17 @@ import { AppConfig } from '../interfaces/app-config';
 
 /** 
  * Note on config record: Within the User resource, the record identified as config 
+ * 
  * is a System Configuration Record (not a standard user or a service account). 
+ * 
  * It is used solely to store application settings (expense limits for each category) 
+ * 
  * readable by authenticated users and is filtered out from standard user lists. 
  * 
  * Taking this into account, this service is designed to specifically 
+ * 
  * handle the retrieval and updating of the system configuration record, 
+ * 
  * ensuring it is managed separately from standard user accounts.
  */
 
@@ -29,17 +34,21 @@ export class ConfigService {
 
     /**  
      * The URL endpoint for accessing the system configuration record.
+     * 
      * It uses the base API URL defined in the environment configuration.
     */
     private readonly apiUrl = `${environment.apiUrl}/users/config`;
 
 
-    /** HttpClient instance injected using Angular's inject function */
+    /** 
+     * HttpClient instance injected using Angular's inject function 
+    */
     private readonly http = inject(HttpClient);
 
 
     /** 
      * Signal used to store the system configuration (type AppConfig) retrieved from the API.
+     * 
      * Initially set to null until the configuration is loaded from the API.
      */
     readonly config = signal<AppConfig | null>(null);

@@ -6,6 +6,7 @@ import { ExpenseCategoryName } from './enum';
  * ExpenseAttachment: Represents a file attached to an expense.
  * 
  * Expense: Represents an employee's expense with details such as category, date, 
+ * 
  * description, amounts, and attachments.
  */
 

@@ -1,8 +1,19 @@
+/** Angular modules */
 import { Component, input } from '@angular/core';
-import { ExpenseAttachment } from '../../core/interfaces/expense';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
+
+/** Interfaces */
+import { ExpenseAttachment } from '../../core/interfaces/expense';
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Attachment list component.
+ * Displays a list of attachments with an option to open them in a new tab.
+ * Also supports truncation of attachment names based on the specified truncate length.
+ */
 
 @Component({
   imports: [MatIconModule, CommonModule, MatButtonModule],
@@ -12,16 +23,28 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class AttachmentList {
 
-  /** INPUT PER MEMORIZZARE LA LISTA DEGLI ALLEGATI DA VISUALIZZARE */
+  /** 
+   * Input for the list of attachments to display. 
+   * This input expects an array of ExpenseAttachment objects 
+   * which will be rendered in the component.
+   */
   attachments =
     input<ExpenseAttachment[]>([]);
 
 
-  /** INPUT PER GESTIRE LA LUNGHEZZA DEL TAGLIO (0 SIGNIFICA NESSUN TAGLIO) */
+  /** 
+   * Input to manage the truncation length of attachment names.
+   * 
+   * Note: A value of 0 indicates no truncation.
+   */
   truncateLength = input<number>(0);
 
 
-  /** METODO PER APRIRE UN ALLEGATO IN UNA NUOVA FINESTRA DEL BROWSER (SCHEDA SEPARATA) */
+  /** 
+   * Method to open an attachment in a new browser window (separate tab).
+   * 
+   * @param attachment The attachment to be opened.
+   */
   openAttachment(attachment: ExpenseAttachment): void {
     window.open(attachment.fileContent, '_blank');
   }

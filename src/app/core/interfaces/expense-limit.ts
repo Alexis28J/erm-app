@@ -2,7 +2,9 @@ import { ExpenseCategoryName } from './enum';
 
 /**
  * Interface representing an expense limit.
+ * 
  * The expense limit defines the maximum allowable amount and receipt requirements 
+ * 
  * for a specific expense category.
  */
 

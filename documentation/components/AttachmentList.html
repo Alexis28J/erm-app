@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Attachment list component.
+Displays a list of attachments with an option to open them in a new tab.
+Also supports truncation of attachment names based on the specified truncate length.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -328,12 +342,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/shared/attachment-list/attachment-list.ts:16</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/attachment-list/attachment-list.ts:31</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>INPUT PER MEMORIZZARE LA LISTA DEGLI ALLEGATI DA VISUALIZZARE</p>
+                        <div class="io-description"><p>Input for the list of attachments to display.
+This input expects an array of ExpenseAttachment objects
+which will be rendered in the component.</p>
 </div>
                     </td>
                 </tr>
@@ -360,12 +376,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/shared/attachment-list/attachment-list.ts:21</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/shared/attachment-list/attachment-list.ts:40</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>INPUT PER GESTIRE LA LUNGHEZZA DEL TAGLIO (0 SIGNIFICA NESSUN TAGLIO)</p>
+                        <div class="io-description"><p>Input to manage the truncation length of attachment names.</p>
+<p>Note: A value of 0 indicates no truncation.</p>
 </div>
                     </td>
                 </tr>
@@ -401,15 +418,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/app/shared/attachment-list/attachment-list.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="48"
+                                    class="link-to-prism">src/app/shared/attachment-list/attachment-list.ts:48</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER APRIRE UN ALLEGATO IN UNA NUOVA FINESTRA DEL BROWSER (SCHEDA SEPARATA)</p>
+                        <div class="io-description"><p>Method to open an attachment in a new browser window (separate tab).</p>
 </div>
 
                             <div class="io-description">
@@ -421,6 +438,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -435,6 +453,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The attachment to be opened.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -458,10 +480,20 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, input } from &#x27;@angular/core&#x27;;
-import { ExpenseAttachment } from &#x27;../../core/interfaces/expense&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+
+/** Interfaces */
+import { ExpenseAttachment } from &#x27;../../core/interfaces/expense&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Attachment list component.
+ * Displays a list of attachments with an option to open them in a new tab.
+ * Also supports truncation of attachment names based on the specified truncate length.
+ */
 
 @Component({
   imports: [MatIconModule, CommonModule, MatButtonModule],
@@ -471,16 +503,28 @@ import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 })
 export class AttachmentList {
 
-  /** INPUT PER MEMORIZZARE LA LISTA DEGLI ALLEGATI DA VISUALIZZARE */
+  /** 
+   * Input for the list of attachments to display. 
+   * This input expects an array of ExpenseAttachment objects 
+   * which will be rendered in the component.
+   */
   attachments &#x3D;
     input&lt;ExpenseAttachment[]&gt;([]);
 
 
-  /** INPUT PER GESTIRE LA LUNGHEZZA DEL TAGLIO (0 SIGNIFICA NESSUN TAGLIO) */
+  /** 
+   * Input to manage the truncation length of attachment names.
+   * 
+   * Note: A value of 0 indicates no truncation.
+   */
   truncateLength &#x3D; input&lt;number&gt;(0);
 
 
-  /** METODO PER APRIRE UN ALLEGATO IN UNA NUOVA FINESTRA DEL BROWSER (SCHEDA SEPARATA) */
+  /** 
+   * Method to open an attachment in a new browser window (separate tab).
+   * 
+   * @param attachment The attachment to be opened.
+   */
   openAttachment(attachment: ExpenseAttachment): void {
     window.open(attachment.fileContent, &#x27;_blank&#x27;);
   }

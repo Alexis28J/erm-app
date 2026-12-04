@@ -1,8 +1,12 @@
 export const translations = {
 
-    /** Italian */
+    /** 
+     * Italian 
+     */
     it: {
-        /** Home */
+        /** 
+         * Home 
+         */
         home: {
             navbar: { personalArea: 'Area personale' },
             dashboard: {
@@ -14,14 +18,18 @@ export const translations = {
                 login: 'Accedi'
             }
         },
-        /** Login */
+        /** 
+         * Login 
+         */
         login: {
             title: 'Accedi a',
             login: 'Accedi',
             back: 'Torna alla Home',
             resetPassword: 'Nuova password'
         },
-        /** Employee */
+        /** 
+         * Employee Area
+         */
         employee: {
             navbar: { exit: 'Esci' },
             menu: {
@@ -39,7 +47,9 @@ export const translations = {
                 myRequests: 'Le mie richieste'
             }
         },
-        /** HR Area */
+        /** 
+         * HR Area 
+         */
         hr: {
             navbar: { exit: 'Esci' },
             menu: {
@@ -60,9 +70,13 @@ export const translations = {
         }
     },
 
-    /** English */
+    /** 
+     * English 
+     */
     en: {
-        /** HOME */
+        /** 
+         * Home 
+         */
         home: {
             navbar: { personalArea: 'Personal Area' },
             dashboard: {
@@ -74,14 +88,18 @@ export const translations = {
                 login: 'Login'
             }
         },
-        /** Login */
+        /** 
+         * Login 
+         */
         login: {
             title: 'Login to',
             login: 'Login',
             back: 'Back to Home',
             resetPassword: 'Reset Password'
         },
-        /** Employee */
+        /** 
+         * Employee Area 
+         */
         employee: {
             navbar: { exit: 'Exit' },
             menu: {
@@ -99,7 +117,9 @@ export const translations = {
                 myRequests: 'My Requests'
             }
         },
-        /** HR Area */
+        /** 
+         * HR Area 
+    */
         hr: {
             navbar: { exit: 'Exit' },
             menu: {

@@ -33,7 +33,9 @@ import { Notification } from '../../../shared/notification-service/notification'
 
 /**
  * RequestList component displays and manages the list of refund requests for the current user.
+ * 
  * It provides features such as sorting, pagination, and exporting requests to Excel.
+ * 
  * It also handles the connection of sorting and pagination components to the table.
  */
 
@@ -52,25 +54,32 @@ export class RequestList {
   constructor() {
 
     /** 
-     * This effect updates the table data and configures sorting and pagination 
-     * whenever the requests change.
-     * It ensures that the table is properly updated and sorted whenever 
-     * the underlying data changes.
+     * This effect updates the table data and configures sorting and pagination whenever the requests change.
+     * 
+     * It ensures that the table is properly updated and sorted whenever the underlying data changes.
      */
     effect(() => {
 
       const currentRequests = this.requests();
 
-      /** 1. It updates the data source with the current requests */
+      /** 
+       * 1. It updates the data source with the current requests 
+      */
       this.dataSource.data = currentRequests;
 
-      /** 2. If there are no requests, stop further processing */
+      /** 
+       * 2. If there are no requests, stop further processing 
+      */
       if (!currentRequests || currentRequests.length === 0) return;
 
-      /** 3. Force Angular to render the table DOM */
+      /** 
+       * 3. Force Angular to render the table DOM 
+      */
       this.cdr.detectChanges();
 
-      /** 4. Configure the sortingDataAccessor if it hasn't been set yet */
+      /** 
+       * 4. Configure the sortingDataAccessor if it hasn't been set yet 
+      */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor = (item, property) => {
           switch (property) {
@@ -83,22 +92,31 @@ export class RequestList {
         };
       }
 
-      /** 5. Connect Sort and Paginator if they are present in the DOM 
-       * (i.e., if the components have been rendered) */
+      /** 
+       * 5. Connect Sort and Paginator if they are present in the DOM 
+       * 
+       * (i.e., if the components have been rendered) 
+       */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
 
-        /** Set the initial sorting on the visual component */
+        /** 
+         * Set the initial sorting on the visual component 
+        */
         this.sortComponent.active = 'creationDate';
         this.sortComponent.direction = 'desc';
       }
 
-      /** 6. Connect the Paginator if it is present in the DOM */
+      /** 
+       * 6. Connect the Paginator if it is present in the DOM 
+      */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
-      /** 7. Force the initial sorting on the actual data */
+      /** 
+       * 7. Force the initial sorting on the actual data 
+      */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: 'creationDate', start: 'desc', disableClear: false });
       }
@@ -108,12 +126,16 @@ export class RequestList {
   };
 
 
-  /** References to the table's sorting and pagination components */
+  /** 
+   * References to the table's sorting and pagination components
+  */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** Data source for the refund requests table */
+  /** 
+   * Data source for the refund requests table 
+  */
   dataSource = new MatTableDataSource<RefundRequest>()
 
 
@@ -128,13 +150,17 @@ export class RequestList {
   private userService = inject(UserService);
 
 
-  /** Variable representing the current user */
+  /** 
+   * Variable representing the current user 
+  */
   currentUser: User = this.authService.getCurrentUser()!;
 
 
   /** 
    * Convertion of the refund requests observable to a signal.
+   * 
    * It allows the component to reactively track changes in the refund requests.
+   * 
    * Remember that this signal is read-only and cannot be directly modified.
    */
   requests = toSignal(
@@ -146,7 +172,11 @@ export class RequestList {
   )
 
 
-  /** Method to view the details of a refund request */
+  /** 
+   * Navigates to the details page of a specific refund request.
+   * 
+   * @param requestId The ID of the refund request to view.
+   */
   viewDetails(requestId: string): void {
     this.router.navigate([
       '/employee/request-details',
@@ -158,9 +188,11 @@ export class RequestList {
 
   /**
    * This method deletes a refund request (draft) after user confirmation.
-   * It first opens a confirmation dialog and proceeds with the deletion 
-   * only if the user confirms.
+   * 
+   * It first opens a confirmation dialog and proceeds with the deletion only if the user confirms.
+   * 
    * If the user confirms, this method calls the refundRequestService to delete the request.
+   * 
    * Otherwise, the deletion is not performed.
    * 
    * @param requestId The ID of the refund request to be deleted.
@@ -209,8 +241,8 @@ export class RequestList {
 
   /** 
    * This method loads the refund requests of the current user and 
-   * updates the data source accordingly i.e., 
-   * it refreshes the list of requests displayed to the user.
+   * 
+   * updates the data source accordingly i.e., it refreshes the list of requests displayed to the user.
    */
   loadRequests(): void {
 
@@ -234,7 +266,9 @@ export class RequestList {
   }
 
 
-  /** Columns displayed in the refund requests table */
+  /** 
+   * Columns displayed in the refund requests table 
+  */
   displayedColumns: string[] = [
     'referenceMonth',
     'creationDate',
@@ -245,7 +279,9 @@ export class RequestList {
   ];
 
 
-  /** Signal (readonly) to store the list of users (used for exporting requests to Excel) */
+  /** 
+   * Signal (readonly) to store the list of users (used for exporting requests to Excel) 
+  */
   users = toSignal(
     this.userService.getUsers(),
     {
@@ -256,6 +292,7 @@ export class RequestList {
 
   /** 
    * This method exports the refund requests of the current user to an Excel file.
+   * 
    * The export includes information about the requests and the associated user.
    */
   exportRequests(): void {

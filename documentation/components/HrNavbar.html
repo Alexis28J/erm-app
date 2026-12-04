@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>HR Navbar component
+Provides the navigation bar for HR pages, including logout and notification functionalities.
+This navigation bar is specifically designed for HR-related pages within the application
+and is persistently available across HR pages.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -381,15 +396,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="41"
-                                    class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:41</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:61</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER EFFETTUARE IL LOGOUT DELL&#39;UTENTE CORRENTE</p>
+                        <div class="io-description"><p>Logs out the current user after confirmation and shows a notification.</p>
 </div>
 
                         <div class="io-description">
@@ -432,13 +447,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:47</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONI DI DIPENDENZE</p>
+                    <div class="io-description"><p>Dependency injections</p>
 </div>
                 </td>
             </tr>
@@ -469,13 +484,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:55</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>VARIABILE CHE CONTIENE L&#39;UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE)</p>
+                    <div class="io-description"><p>Variable that contains the current user (obtained from the authentication service)</p>
 </div>
                 </td>
             </tr>
@@ -507,7 +522,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:50</a></div>
                         </td>
                     </tr>
 
@@ -539,7 +554,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:51</a></div>
                         </td>
                     </tr>
 
@@ -571,7 +586,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:49</a></div>
                         </td>
                     </tr>
 
@@ -603,7 +618,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/shared/layouts/hr-navbar/hr-navbar.ts:48</a></div>
                         </td>
                     </tr>
 
@@ -620,18 +635,35 @@
 import { MatToolbarModule } from &#x27;@angular/material/toolbar&#x27;;
 import { MatAnchor } from &#x27;@angular/material/button&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
-import { Notification } from &#x27;../../notification-service/notification&#x27;;
-import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
-import { ConfirmAction } from &#x27;../../dialogs/confirm-action/confirm-action&#x27;;
-import { User } from &#x27;../../../core/interfaces/user&#x27;;
-import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
 import { Router, RouterLink } from &#x27;@angular/router&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
+
+/** Interfaces */
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+
+/** Services */
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
 import { LanguageService } from &#x27;../../../core/services/language.service&#x27;;
+
+/** Shared components */
+import { Notification } from &#x27;../../notification-service/notification&#x27;;
+import { ConfirmAction } from &#x27;../../dialogs/confirm-action/confirm-action&#x27;;
+
+/** Pipes */
 import { TranslatePipe } from &#x27;../../pipes/translate-pipe&#x27;;
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * HR Navbar component
+ * Provides the navigation bar for HR pages, including logout and notification functionalities.
+ * This navigation bar is specifically designed for HR-related pages within the application 
+ * and is persistently available across HR pages.
+ */
 
 @Component({
   imports: [MatToolbarModule, MatAnchor, MatButtonModule,
@@ -643,7 +675,7 @@ import { TranslatePipe } from &#x27;../../pipes/translate-pipe&#x27;;
 })
 export class HrNavbar {
 
-  /** INIEZIONI DI DIPENDENZE */
+  /** Dependency injections */
   private authService &#x3D; inject(AuthService);
   private router &#x3D; inject(Router);
   private notificationService &#x3D; inject(Notification);
@@ -651,14 +683,16 @@ export class HrNavbar {
   protected languageService &#x3D; inject(LanguageService);
 
 
-  /** VARIABILE CHE CONTIENE L&#x27;UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) */
+  /** Variable that contains the current user (obtained from the authentication service) */
   currentUser: User | null &#x3D; this.authService.getCurrentUser();
 
 
-  /** METODO PER EFFETTUARE IL LOGOUT DELL&#x27;UTENTE CORRENTE */
+  /** 
+   * Logs out the current user after confirmation and shows a notification.
+   */
   logout(): void {
 
-    /** Apertura del dialogo di conferma per il logout */
+    /** Opens the confirmation dialog for logout */
     const dialogRef &#x3D; this.dialog.open(ConfirmAction, {
       autoFocus: false,
       data: {
@@ -669,12 +703,12 @@ export class HrNavbar {
     });
 
 
-    /** Gestione del risultato del dialogo di conferma */
+    /** Handles the result of the confirmation dialog */
     dialogRef.afterClosed().subscribe(result &#x3D;&gt; {
 
 
-      /** Se l&#x27;utente conferma il logout, eseguo il logout 
-       * e mostro una notifica */
+      /** If the user confirms the logout, perform the logout 
+       * and show a notification */
       if (result &#x3D;&#x3D;&#x3D; true) {
         this.authService.logout();
         this.router.navigate([&#x27;/login&#x27;]);

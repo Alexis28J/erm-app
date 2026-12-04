@@ -1,4 +1,8 @@
-import { Component, effect, ElementRef, inject, input, output, viewChild } from '@angular/core';
+/** Angular modules */
+import {
+  Component, effect, ElementRef,
+  inject, input, output, viewChild
+} from '@angular/core';
 import { FormArray, ReactiveFormsModule, FormGroup } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,11 +11,25 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+
+/** Interfaces */
+import { ExpenseLimit } from '../../core/interfaces/expense-limit';
+
+/** Services */
+import { FocusService } from '../focus-service/focus.service';
+
+/** Shared components */
 import { ProgressBar } from '../progress-bar/progress-bar';
 import { AttachmentList } from '../attachment-list/attachment-list';
-import { ExpenseLimit } from '../../core/interfaces/expense-limit';
-import { FocusService } from '../focus-service/focus.service';
 import { CustomDatepicker } from '../custom-datepicker/custom-datepicker';
+
+///////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Expense Editor Component
+ * This component is responsible for editing expenses, including managing expense groups, 
+ * attachments, and related data. 
+ */
 
 @Component({
   imports: [ReactiveFormsModule, MatCardModule, MatButtonModule,
@@ -24,10 +42,10 @@ import { CustomDatepicker } from '../custom-datepicker/custom-datepicker';
 })
 export class ExpenseEditor {
 
-  /** INIZIALIZZAZIONE DEL COMPONENTE E DEL FOCUS DELLA CARD */
+  /** Constructor that initializes the component and sets up the focus effect for the card */
   constructor() {
 
-    /** EFFETTO PER IL FOCUS DELLA CARD */
+    /** Effect for focusing the card */
     effect(() => {
 
       const card = this.focusCard();
@@ -41,48 +59,58 @@ export class ExpenseEditor {
   };
 
 
-  /** INIEZIONE DEL SERVIZIO DI FOCUS */
+  /** Injection of the focus service */
   private focusService = inject(FocusService);
 
 
-  /** VIEWCHILD PER IL RIFERIMENTO ALLA CARD DA FOCUSSARE */
+  /** ViewChild for the reference to the card to be focused */
   private focusCard = viewChild<ElementRef<HTMLElement>>('focusCard')
 
 
-  /** INPUTS */
+  /** Inputs */
   form = input.required<FormGroup>();
   expenses = input.required<FormArray>();
   expenseProgressData = input.required<any[]>();
   expenseCategories = input.required<ExpenseLimit[]>();
 
 
-  /** GETTER PER I GRUPPI DI SPESE */
+  /** 
+   * Gets the expense groups from the expenses FormArray.
+   * 
+   * @returns An array of FormGroup representing the expense groups
+   */
   get expenseGroups(): FormGroup[] {
     return this.expenses()
       .controls as FormGroup[];
   }
 
 
-  /** OUTPUT PER L'AGGIUNTA E LA RIMOZIONE DELLE SPESE */
+  /** Output for adding and removing expenses */
   addExpense = output<void>();
   removeExpense = output<number>();
 
 
-  /** OUTPUT PER I FILE SELEZIONATI */
+  /** Output for selected files */
   filesSelected = output<{
     event: Event;
     index: number;
   }>();
 
 
-  /** OUTPUT PER LA RIMOZIONE DEGLI ALLEGATI */
+  /** Output for removing attachments */
   removeAttachment = output<{
     expenseIndex: number;
     attachmentIndex: number;
   }>();
 
 
-  /** METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA */
+  /** 
+   * Gets the maximum amount for a specific expense category.
+   * If the category is not found, it returns 0.
+   * 
+   * @param categoryName The name of the expense category
+   * @returns The maximum amount for the specified category
+   */
   getMaxAmount(categoryName: string): number {
 
     return this.expenseCategories()
@@ -97,5 +125,5 @@ export class ExpenseEditor {
 
 
 
-// VS Code Counter: 59 code lines (04/11/2026)
+// VS Code Counter: 62 code lines (04/12/2026)
 

@@ -132,7 +132,7 @@ export class EmployeeList {
   search = signal('');
 
 
-  /** Reactive signal that contains the list of employees */
+  /** Read-only signal that contains the list of employees */
   employees = toSignal(
     this.userService.getEmployees(),
     {

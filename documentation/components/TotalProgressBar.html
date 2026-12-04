@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Total progress bar component that displays the usage of the requested amount relative
+to the allowed amount.</p>
+<p>It computes the percentage and determines the appropriate CSS class
+based on the usage level.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -329,7 +344,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:14</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:22</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -355,12 +370,12 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:13</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:21</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>SIGNALS PER GLI INPUT DELL&#39;IMPORTO RICHIESTO E CONSENTITO</p>
+                        <div class="io-description"><p>Inputs for the requested and allowed amounts</p>
 </div>
                     </td>
                 </tr>
@@ -415,13 +430,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:29</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL&#39;IMPORTO CONSENTITO</p>
+                    <div class="io-description"><p>Computes the percentage of the requested amount relative to the allowed amount.
+Returns 0 if the allowed amount is not defined.</p>
 </div>
                 </td>
             </tr>
@@ -464,13 +480,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:36</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/shared/total-progress-bar/total-progress-bar.ts:51</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE</p>
+                    <div class="io-description"><p>Computes the CSS class for the progress bar based on the computed percentage.
+Returns &#39;safe&#39; for percentages up to 50, &#39;warning&#39; for percentages up to 80,
+and &#39;danger&#39; for percentages above 80.</p>
 </div>
                 </td>
             </tr>
@@ -486,6 +504,14 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, input } from &#x27;@angular/core&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 
+/**
+ * Total progress bar component that displays the usage of the requested amount relative 
+ * to the allowed amount.
+ * 
+ * It computes the percentage and determines the appropriate CSS class 
+ * based on the usage level.
+ */
+
 @Component({
   imports: [CommonModule],
   selector: &#x27;app-total-progress-bar&#x27;,
@@ -494,12 +520,15 @@ import { CommonModule } from &#x27;@angular/common&#x27;;
 })
 export class TotalProgressBar {
 
-  /** SIGNALS PER GLI INPUT DELL&#x27;IMPORTO RICHIESTO E CONSENTITO */
+  /** Inputs for the requested and allowed amounts */
   requestedAmount &#x3D; input.required&lt;number&gt;();
   allowedAmount &#x3D; input.required&lt;number&gt;();
 
 
-  /** COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL&#x27;IMPORTO CONSENTITO */
+  /** 
+   * Computes the percentage of the requested amount relative to the allowed amount.
+   * Returns 0 if the allowed amount is not defined.
+   */
   percentage &#x3D; computed(() &#x3D;&gt; {
 
     const requested &#x3D; this.requestedAmount();
@@ -517,7 +546,11 @@ export class TotalProgressBar {
   });
 
 
-  /** COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE */
+  /** 
+   * Computes the CSS class for the progress bar based on the computed percentage.
+   * Returns &#x27;safe&#x27; for percentages up to 50, &#x27;warning&#x27; for percentages up to 80,
+   * and &#x27;danger&#x27; for percentages above 80.
+   */
   totalProgressClass &#x3D; computed(() &#x3D;&gt; {
     const percent &#x3D; this.percentage();
 

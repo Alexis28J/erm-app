@@ -147,9 +147,22 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>HR Layout component
+Provides the layout for HR pages, including the HR navbar and router outlet.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -244,7 +257,16 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
 import { RouterOutlet } from &#x27;@angular/router&#x27;;
+
+/** Shared components */
 import { HrNavbar } from &#x27;../hr-navbar/hr-navbar&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * HR Layout component
+ * Provides the layout for HR pages, including the HR navbar and router outlet.
+ */
 
 @Component({
   imports: [RouterOutlet, HrNavbar],
@@ -252,17 +274,7 @@ import { HrNavbar } from &#x27;../hr-navbar/hr-navbar&#x27;;
   styleUrls: [&#x27;./hr-layout.scss&#x27;],
   templateUrl: &#x27;./hr-layout.html&#x27;,
 })
-export class HrLayout {}
-
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-// COMMENTI:
-
-// Questo componente definisce il layout per le pagine dell&#x27;hr, includendo la navbar 
-// e il router outlet.
-
-///////////////////////////////////////////////////////////////////////////////////////
+export class HrLayout { }
 
 
 

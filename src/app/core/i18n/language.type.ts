@@ -1,4 +1,6 @@
-/** Supported language types */
+/** 
+ * The supported language types are Italian ('it') and English ('en')
+*/
 export type Language = 'it' | 'en';
 
 

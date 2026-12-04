@@ -4,9 +4,9 @@ import { provideHttpClient } from '@angular/common/http';
 import { routes } from './app.routes';
 
 
-/** CONFIGURAZIONE DELL'APPLICAZIONE: 
- * Questa configurazione definisce i provider principali dell'applicazione, 
- * inclusi il client HTTP, i listener globali per gli errori del browser e il router.
+/**
+ * Application configuration for the Angular app, defining the main providers.
+ * It includes the HTTP client, global error listeners, and the router configuration.
  */
 
 

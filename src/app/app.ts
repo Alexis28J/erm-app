@@ -18,14 +18,16 @@ import { filter } from 'rxjs';
 })
 export class App {
 
-  /** COSTRUTTORE DELL'APPLICAZIONE */
   constructor() {
 
-    /** INIETTAZIONE DEI SERVIZI NECESSARI */
+    /** 
+     * Navigation End Event Signal 
+     * This signal emits events whenever the navigation ends, 
+     * allowing the application to react accordingly.
+     */
     const navEnd = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd)));
 
 
-    /** EFFETTO PER RESETTARE IL TARGET DI FOCUS DOPO OGNI NAVIGAZIONE */
     /** This effect ensures that the focus target is reset after each navigation end event 
      * to maintain proper focus management 
      */
@@ -38,23 +40,21 @@ export class App {
   };
 
 
-  /** TITOLO DELL'APPLICAZIONE */
+  /** Signal for the application title */
   protected readonly title = signal('erm-app');
 
 
-  /** RIFERIMENTO AL CONTENITORE PRINCIPALE DELLA PAGINA */
   /** 
    * This is a reference to the main content container of the page, used for focus management 
    * */
   private defaultMainContent = viewChild<ElementRef<HTMLElement>>('defaultMainContent');
 
 
-  /** SERVIZI INIETTATI */
+  /** Dependency-injected services */
   private focusService = inject(FocusService);
   private router = inject(Router);
 
 
-  /** METODO PER SALTARE AL CONTENUTO PRINCIPALE (DEFAULT O CUSTOM) */
   /** 
    * This method allows jumping to the main content area, 
    * either the custom target set by the focus service or the default main content 

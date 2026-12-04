@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Progress bar component that displays the usage of a category&#39;s amount relative
+to its maximum amount.</p>
+<p>It computes the percentage and determines the appropriate CSS class based on the usage level.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -331,7 +345,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:14</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:21</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -357,12 +371,12 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:13</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:20</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>SIGNALS PER GLI INPUT DELLA CATEGORIA E DELL&#39;IMPORTO</p>
+                        <div class="io-description"><p>Input signals for the category, amount, and maximum amount</p>
 </div>
                     </td>
                 </tr>
@@ -389,7 +403,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:15</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:22</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -437,19 +451,21 @@
     return max ? Math.min(
       (amount / max) * 100,
       100
-    ) : 0;   /** Restituisce 0 se max non è definito */
+    ) : 0;
   })</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:31</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL&#39;IMPORTO MASSIMO DI UNA CATEGORIA DI SPESA</p>
+                    <div class="io-description"><p>Computes the percentage of the amount relative to the maximum amount.
+This calculation ensures that the percentage does not exceed 100.</p>
+<p>Returns 0 if the maximum amount is not defined.</p>
 </div>
                 </td>
             </tr>
@@ -493,13 +509,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:36</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/shared/progress-bar/progress-bar.ts:52</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE</p>
+                    <div class="io-description"><p>Determines the CSS class for the progress bar based on the computed percentage.
+Returns &#39;safe&#39; for percentages up to 60, &#39;warning&#39; for percentages up to 85,
+and &#39;danger&#39; for percentages above 85.</p>
 </div>
                 </td>
             </tr>
@@ -515,6 +533,13 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, input } from &#x27;@angular/core&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 
+/**
+ * Progress bar component that displays the usage of a category&#x27;s amount relative 
+ * to its maximum amount.
+ * 
+ * It computes the percentage and determines the appropriate CSS class based on the usage level.
+ */
+
 @Component({
   imports: [CommonModule],
   selector: &#x27;app-progress-bar&#x27;,
@@ -523,13 +548,18 @@ import { CommonModule } from &#x27;@angular/common&#x27;;
 })
 export class ProgressBar {
 
-  /** SIGNALS PER GLI INPUT DELLA CATEGORIA E DELL&#x27;IMPORTO */
+  /** Input signals for the category, amount, and maximum amount */
   category &#x3D; input.required&lt;string&gt;();
   amount &#x3D; input.required&lt;number&gt;();
   maxAmount &#x3D; input.required&lt;number&gt;();
 
 
-  /** COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL&#x27;IMPORTO MASSIMO DI UNA CATEGORIA DI SPESA */
+  /** 
+   * Computes the percentage of the amount relative to the maximum amount.
+   * This calculation ensures that the percentage does not exceed 100.
+   * 
+   * Returns 0 if the maximum amount is not defined.
+   */
   readonly percentage &#x3D; computed(() &#x3D;&gt; {
 
     const max &#x3D; this.maxAmount();
@@ -542,11 +572,15 @@ export class ProgressBar {
     return max ? Math.min(
       (amount / max) * 100,
       100
-    ) : 0;   /** Restituisce 0 se max non è definito */
+    ) : 0;
   });
 
 
-  /** COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE */
+  /** 
+   * Determines the CSS class for the progress bar based on the computed percentage.
+   * Returns &#x27;safe&#x27; for percentages up to 60, &#x27;warning&#x27; for percentages up to 85,
+   * and &#x27;danger&#x27; for percentages above 85.
+   */
   readonly progressClass &#x3D; computed(() &#x3D;&gt; {
     const percent &#x3D; this.percentage();
 

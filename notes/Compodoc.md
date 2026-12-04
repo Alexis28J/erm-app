@@ -50,14 +50,9 @@ Dove:
 npm run compodoc
 
 
-- Coverage documentazione (consigliata)
+- Coverage documentazione 
 
 npx compodoc -p tsconfig.json --coverageTest
-
-
-- Generazione diagrammi 
-
-npx compodoc -p tsconfig.json --graph
 
 
 

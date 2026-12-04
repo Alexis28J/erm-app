@@ -24,14 +24,19 @@ import { RequestDetailsCard } from '../../../shared/request-details-card/request
 
 /**
  * New request component for employees to create new refund requests.
+ * 
  * It provides a form for entering request details and handles saving as "draft"
+ * 
  * or submitting the request.
  * 
  * This component uses the NewRequestFacade to manage the state and operations 
+ * 
  * related to creating a new request and the RequestFormFacade which manages 
+ * 
  * the form state and validation.
  * 
  * In this way, it separates the presentation logic from the business logic, 
+ * 
  * making the component easier to maintain and test.
  */
 
@@ -48,11 +53,15 @@ import { RequestDetailsCard } from '../../../shared/request-details-card/request
 
 export class NewRequest {
 
-  /** Injection of the facade for creating a new request */
+  /** 
+   * Injection of the facade for creating a new request 
+  */
   newRequestFacade = inject(NewRequestFacade);
 
 
-  /** Protected facade for creating a new request */
+  /** 
+   * Protected facade for creating a new request 
+  */
   protected readonly newFacade = this.newRequestFacade.formFacade;
 
 
@@ -61,12 +70,15 @@ export class NewRequest {
   private notificationService = inject(Notification);
 
 
-  /** Variable to store any form errors */
+  /** 
+   * Variable to store any form errors 
+  */
   formError = '';
 
 
   /**
    * This method saves the current request as a draft using the new request facade.
+   * 
    * It also handles success and error notifications accordingly.
    */
   saveDraft(): void {
@@ -95,6 +107,7 @@ export class NewRequest {
 
   /**
    * This method submits the current request using the new request facade.
+   * 
    * It also handles success and error notifications accordingly.
    */
   submitRequest(): void {

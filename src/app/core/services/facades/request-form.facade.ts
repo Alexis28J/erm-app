@@ -19,12 +19,17 @@ import { Expense } from '../../interfaces/expense';
  * Shared facade responsible for managing the refund request form.
  * 
  * This facade provides: 
+ * 
  * - form creation
+ * 
  * - expense management
+ * 
  * - attachment management
+ * 
  * - validation logic - computes totals and checks limits
  * 
  * Both NewRequestFacade and EditRequestFacade depend on this shared facade 
+ * 
  * for form management.
  */
 
@@ -40,7 +45,9 @@ export class RequestFormFacade {
     private attachmentService = inject(AttachmentService);
 
 
-    /** Main reactive form used to create and edit refund requests. */
+    /** 
+     * Main reactive form used to create and edit refund requests. 
+    */
     readonly requestForm = this.fb.group({
         referenceMonth: ['', Validators.required],
         noteEmployee: [''],
@@ -62,9 +69,11 @@ export class RequestFormFacade {
      * This method creates a FormGroup representing a single expense. 
      * 
      * Existing values are used when populating the form with an existing expense,
+     * 
      * otherwise default values are assigned.
      * 
      * @param expense Optional expense data used to populate the form.
+     * 
      * @returns expense FormGroup representing the single expense.
      */
     private createExpenseForm(
@@ -127,6 +136,7 @@ export class RequestFormFacade {
 
     /**
      * This signal contains and tracks the current values of the expenses in the form.
+     * 
      * It's read-only and reflects the current state of the expenses in the form.
      */
     readonly expensesValue = toSignal(
@@ -141,6 +151,7 @@ export class RequestFormFacade {
 
     /**
      * This signal contains the current configuration of the application 
+     * 
      * loaded from the config service.
      * 
      * When the configuration changes, this signal will automatically update.
@@ -150,6 +161,7 @@ export class RequestFormFacade {
 
     /**
      * This computed signal returns the list of limits for each expense category.
+     * 
      * It reflects the current expense limits based on the configuration.
      * 
      * If no expense limits are defined or available, it will return an empty array.
@@ -161,7 +173,9 @@ export class RequestFormFacade {
 
     /**
      * This computed signal returns the progress data for each expense.
+     * 
      * Each entry i.e., each item in the array, represents an expense with its category 
+     * 
      * and the requested amount.
      */
     readonly expenseProgressData = computed(
@@ -177,6 +191,7 @@ export class RequestFormFacade {
 
     /**
      * This computed signal calculates the total requested amount for all expenses.
+     * 
      * Returns the sum of all requested amounts for the expenses.
      */
     readonly totalRequestedAmount = computed(
@@ -194,6 +209,7 @@ export class RequestFormFacade {
 
     /** 
      * This computed signal calculates the maximum reimbursable amount 
+     * 
      * according to configured expense limits.
      */
     readonly totalAllowedAmount = computed(
@@ -215,6 +231,7 @@ export class RequestFormFacade {
 
     /**
      * This method validates the refund request form.
+     * 
      * It checks that all required fields are filled and that there is at least one expense added.
      * 
      * @returns Validation error message if the form is invalid, otherwise null.
@@ -236,10 +253,10 @@ export class RequestFormFacade {
 
 
     /**
-     * This method converts uploaded files into attachments and associates them with 
-     * the specified expense.
+     * This method converts uploaded files into attachments and associates them with the specified expense.
      * 
      * @param event File input change event containing the selected files.
+     * 
      * @param expendeIndex Target expense index to associate the attachments with.
      */
     async onFilesSelected(
@@ -274,6 +291,7 @@ export class RequestFormFacade {
      * This method removes an attachment from the specified expense.
      * 
      * @param expenseIndex Index of the expense from which to remove the attachment.
+     * 
      * @param attachmentIndex Index of the attachment to be removed.
      */
     removeAttachment(

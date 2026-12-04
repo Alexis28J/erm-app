@@ -151,6 +151,16 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Custom datepicker component
+Provides a custom datepicker with calendar functionality and integration with Angular forms.
+This component allows users to select dates from a calendar interface
+and ensures proper form control integration.</p>
+
+    </p>
 
 
     <p class="comment">
@@ -160,6 +170,11 @@
                     <code><a href="https://angular.dev/api/forms/ControlValueAccessor" target="_blank" >ControlValueAccessor</a></code>
     </p>
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -428,12 +443,15 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:36</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Injection of the ElementRef to access the host element.
+It allows direct access to the host element (the DOM element) of the component.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -495,15 +513,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="130"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:130</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="179"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:179</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>LISTENER PER I CLICK SUL DOCUMENTO, PER CHIUDERE IL CALENDARIO SE SI CLICCA FUORI</p>
+                        <div class="io-description"><p>Host listener for document clicks (closes the calendar if clicked outside)</p>
 </div>
 
                 </td>
@@ -537,15 +555,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="143"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:143</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="196"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:196</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ATTIVARE IL BORDO DEL DIV QUANDO VI SI CLICCA DENTRO</p>
+                        <div class="io-description"><p>Activates the border of the div when it is clicked.</p>
 </div>
 
                             <div class="io-description">
@@ -557,6 +575,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -571,6 +590,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The event triggered by the click.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -606,21 +629,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="210"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:210</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="276"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:276</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE IL NOME DEL MESE CORRENTE</p>
+                        <div class="io-description"><p>Gets the name of the currently displayed month.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>The name of the currently displayed month.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -645,21 +672,26 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="95"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:95</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:129</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE LA DATA FORMATTATA</p>
+                        <div class="io-description"><p>Returns the formatted date as a string in the local date format.
+If no date is selected, an empty string is returned.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>The formatted date string in the local date format.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -684,15 +716,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="177"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:177</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="235"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:235</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ANDARE AL MESE SUCCESSIVO</p>
+                        <div class="io-description"><p>Navigates to the next month in the calendar view.
+If the next month is beyond the current month, it will not navigate further.</p>
 </div>
 
                         <div class="io-description">
@@ -723,15 +756,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="161"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:161</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="216"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:216</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ANDARE AL MESE PRECEDENTE</p>
+                        <div class="io-description"><p>Navigates to the previous month in the calendar view.</p>
 </div>
 
                         <div class="io-description">
@@ -762,15 +795,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="311"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:311</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="395"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:395</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER VERIFICARE SE UN GIORNO APPARTIENE AL MESE CORRENTE</p>
+                        <div class="io-description"><p>Checks if the given date belongs to the current month</p>
 </div>
 
                             <div class="io-description">
@@ -782,6 +815,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -796,6 +830,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date to check</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -805,7 +843,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>True if the date belongs to the current month, false otherwise</p>
+
                             </div>
                 </td>
             </tr>
@@ -831,15 +870,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="295"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:295</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="374"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:374</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER VERIFICARE SE UN GIORNO È SELEZIONATO</p>
+                        <div class="io-description"><p>Checks if the given date is the currently selected date</p>
 </div>
 
                             <div class="io-description">
@@ -851,6 +890,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -865,6 +905,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date to check</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -874,7 +918,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>True if the date is selected, false otherwise</p>
+
                             </div>
                 </td>
             </tr>
@@ -900,21 +945,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="203"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:203</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="265"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:265</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER VERIFICARE SE IL MESE SUCCESSIVO È DISABILITATO</p>
+                        <div class="io-description"><p>Checks if the next month is disabled.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>True if the next month is disabled, false otherwise.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -939,15 +988,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="320"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:320</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="409"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:409</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER VERIFICARE SE è DOMENICA</p>
+                        <div class="io-description"><p>Checks if the given date is a Sunday</p>
 </div>
 
                             <div class="io-description">
@@ -959,6 +1008,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -973,6 +1023,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date to check</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -982,7 +1036,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>True if the date is a Sunday, false otherwise</p>
+
                             </div>
                 </td>
             </tr>
@@ -1017,15 +1072,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="130"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:130</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="179"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:179</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>LISTENER PER I CLICK SUL DOCUMENTO, PER CHIUDERE IL CALENDARIO SE SI CLICCA FUORI</p>
+                        <div class="io-description"><p>Host listener for document clicks (closes the calendar if clicked outside)</p>
 </div>
 
                             <div class="io-description">
@@ -1086,15 +1141,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="55"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:55</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="77"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:77</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI CAMBIO VALORE</p>
+                        <div class="io-description"><p>Method called by Angular to register the change function</p>
 </div>
 
                             <div class="io-description">
@@ -1155,15 +1210,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="61"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:61</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="83"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:83</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI TOUCH DEL DATEPICKER</p>
+                        <div class="io-description"><p>Method called by Angular to register the touch function of the datepicker</p>
 </div>
 
                             <div class="io-description">
@@ -1224,15 +1279,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="70"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:70</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:99</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER SELEZIONARE UNA DATA</p>
+                        <div class="io-description"><p>This method is used to select a date from the calendar.
+This method updates the internal value and triggers
+the necessary change and touch events.</p>
 </div>
 
                             <div class="io-description">
@@ -1244,6 +1301,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1258,6 +1316,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The date to be selected.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>event</td>
@@ -1270,6 +1332,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The event triggered by the selection.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1305,15 +1371,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="330"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:330</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="423"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:423</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ATTIVARE LO STATO TOUCHED</p>
+                        <div class="io-description"><p>Sets the touched state of the form control.
+If the control is already touched, it remains touched.
+If the control has a value, it resets the touched state.</p>
 </div>
 
                         <div class="io-description">
@@ -1344,15 +1412,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="116"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:116</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="155"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:155</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER TOGGLE DEL CALENDARIO</p>
+                        <div class="io-description"><p>Toggles the visibility of the calendar.
+If the calendar is open, it will be closed, and vice versa.</p>
 </div>
 
                             <div class="io-description">
@@ -1364,6 +1433,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1378,6 +1448,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The event triggered by the toggle action.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1413,15 +1487,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="39"
-                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:39</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:61</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO CHIAMATO DA ANGULAR PER AGGIORNARE IL VALORE DEL DATEPICKER</p>
+                        <div class="io-description"><p>Method called by Angular to update the datepicker value</p>
 </div>
 
                             <div class="io-description">
@@ -1490,7 +1564,7 @@
                     <td class="col-md-4">
                         <i>Default value : </i><code>computed(() &#x3D;&gt; {
 
-    /** Numero totale di giorni nel mese corrente */
+    /** Total number of days in the current month */
     const totalDays &#x3D; new Date(
       this.viewDate().getFullYear(),
       this.viewDate().getMonth() + 1,
@@ -1498,7 +1572,7 @@
     ).getDate();
 
 
-    /** L&#x27;indice del primo giorno del mese corrente (0 &#x3D; domenica, 6 &#x3D; sabato) */
+    /** Index of the first day of the current month (0 &#x3D; Sunday, 6 &#x3D; Saturday) */
     let firstDayIndex &#x3D; new Date(
       this.viewDate().getFullYear(),
       this.viewDate().getMonth(),
@@ -1506,11 +1580,11 @@
     ).getDay();
 
 
-    /** Adattamento dell&#x27;indice del primo giorno del mese corrente (0 &#x3D; lunedì, 6 &#x3D; domenica) */
+    /** Adjustment of the first day index of the current month (0 &#x3D; Monday, 6 &#x3D; Sunday) */
     firstDayIndex &#x3D; firstDayIndex &#x3D;&#x3D;&#x3D; 0 ? 6 : firstDayIndex - 1;
 
 
-    /** L&#x27;ultimo giorno del mese precedente */
+    /** Last day of the previous month */
     const previousMonthLastDay &#x3D;
       new Date(
         this.viewDate().getFullYear(),
@@ -1519,7 +1593,7 @@
       ).getDate();
 
 
-    /** Giorni del mese precedente */
+    /** Days of the previous month */
     const previousMonthDays &#x3D; Array.from(
       { length: firstDayIndex },
       (_, i) &#x3D;&gt;
@@ -1531,7 +1605,7 @@
     );
 
 
-    /** Giorni del mese corrente */
+    /** Days of the current month */
     const currentMonthDays &#x3D; Array.from(
       { length: totalDays },
       (_, i) &#x3D;&gt; new Date(
@@ -1542,15 +1616,15 @@
     );
 
 
-    /** Somma dei giorni del mese precedente e del mese corrente */
+    /** Sum of the days of the previous and current month */
     const allDays &#x3D; [...previousMonthDays, ...currentMonthDays];
 
 
-    /** Numero di celle disponibili nella griglia del calendario (6 righe x 7 colonne &#x3D; 42 celle) */
+    /** Number of available cells in the calendar grid (6 rows x 7 columns &#x3D; 42 cells) */
     const remainingCells &#x3D; 42 - allDays.length;
 
 
-    /** Giorni del mese successivo */
+    /** Days of the next month */
     const nextMonthDays &#x3D; Array.from(
       { length: remainingCells },
       (_, i) &#x3D;&gt; new Date(
@@ -1561,20 +1635,23 @@
     );
 
 
-    /** Restituzione dell&#x27;array completo dei giorni */
+    /** Return the complete array of days */
     return [...previousMonthDays, ...currentMonthDays, ...nextMonthDays];
   })</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="216" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:216</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="290" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:290</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>CALCOLO DINAMICO DEI GIORNI DEL MESE CORRENTE</p>
+                    <div class="io-description"><p>Computes the days of the currently displayed month.</p>
+<p>The array includes days from the previous and next months to ensure the calendar grid
+is always filled with 42 cells (6 weeks).</p>
+<p>in the calendar grid.</p>
 </div>
                 </td>
             </tr>
@@ -1605,13 +1682,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="112" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:112</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="146" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:146</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>PROPRIETÀ PER TRACCIARE LO STATO DEL BORDO ATTIVO DEL DIV</p>
+                    <div class="io-description"><p>Boolean indicating if the div border is active</p>
 </div>
                 </td>
             </tr>
@@ -1642,13 +1719,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:108</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="142" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:142</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>PROPRIETÀ PER LO STATO DEL CALENDARIO</p>
+                    <div class="io-description"><p>Boolean indicating if the calendar is open</p>
 </div>
                 </td>
             </tr>
@@ -1679,13 +1756,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="326" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:326</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="415" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:415</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>VARIABILE DI STATO PER SIMULARE IL TOUCHED DEL FORM CONTROL</p>
+                    <div class="io-description"><p>Boolean flag to simulate the touched state of the form control</p>
 </div>
                 </td>
             </tr>
@@ -1716,13 +1793,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="157" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:157</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="210" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:210</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>ARRAY DEI NOMI DEI MESI</p>
+                    <div class="io-description"><p>Array of month names</p>
 </div>
                 </td>
             </tr>
@@ -1753,13 +1830,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:53</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>FUNZIONE CHIAMATA QUANDO IL VALORE DEL DATEPICKER CAMBIA</p>
+                    <div class="io-description"><p>Function called when the datepicker value changes</p>
 </div>
                 </td>
             </tr>
@@ -1790,13 +1867,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:35</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:57</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>FUNZIONE CHIAMATA QUANDO IL DATEPICKER VIENE TOCCATO (INTERAGITO)</p>
+                    <div class="io-description"><p>Function called when the datepicker is touched (interacted with)</p>
 </div>
                 </td>
             </tr>
@@ -1827,13 +1904,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="153" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:153</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="206" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:206</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>DATA CORRENTE</p>
+                    <div class="io-description"><p>The current date</p>
 </div>
                 </td>
             </tr>
@@ -1864,13 +1941,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:46</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>VARIABILE INTERNA PER MEMORIZZARE IL VALORE DEL DATEPICKER</p>
+                    <div class="io-description"><p>Variable to store the internal value of the datepicker</p>
 </div>
                 </td>
             </tr>
@@ -1901,13 +1978,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="149" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:149</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="202" class="link-to-prism">src/app/shared/custom-datepicker/custom-datepicker.ts:202</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL CHE RAPPRESENTA LA DATA VISUALIZZATA NEL CALENDARIO</p>
+                    <div class="io-description"><p>Signal representing the currently displayed date in the calendar</p>
 </div>
                 </td>
             </tr>
@@ -1920,9 +1997,21 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, computed, ElementRef, forwardRef, HostListener, signal } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Component, computed, ElementRef,
+  forwardRef, HostListener, signal
+} from &#x27;@angular/core&#x27;;
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from &#x27;@angular/forms&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Custom datepicker component 
+ * Provides a custom datepicker with calendar functionality and integration with Angular forms.
+ * This component allows users to select dates from a calendar interface 
+ * and ensures proper form control integration.
+ */
 
 
 @Component({
@@ -1930,6 +2019,11 @@ import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
   selector: &#x27;app-custom-datepicker&#x27;,
   styleUrls: [&#x27;./custom-datepicker.scss&#x27;],
   templateUrl: &#x27;./custom-datepicker.html&#x27;,
+  /** 
+   * The &quot;providers&quot; array is used to register the ControlValueAccessor for this component.
+   * This allows the component to integrate with Angular forms 
+   * and handle form control values correctly.
+  */
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -1940,24 +2034,29 @@ import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 })
 export class CustomDatepicker implements ControlValueAccessor {
 
+  /** 
+   * Injection of the ElementRef to access the host element.
+   * It allows direct access to the host element (the DOM element) of the component.
+  */
   constructor(private elementRef: ElementRef) { }
 
-  /** VARIABILE INTERNA PER MEMORIZZARE IL VALORE DEL DATEPICKER */
+
+  /** Variable to store the internal value of the datepicker */
   value &#x3D; &#x27;&#x27;;
 
   /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  /** METODI DI CONTROL VALUE ACCESSOR CHE SERVONO PER INTEGRARE IL MIO DATEPICKER CON ANGULAR FORMS */
+  /** ControlValueAccessor methods to integrate the datepicker with Angular forms */
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  /** FUNZIONE CHIAMATA QUANDO IL VALORE DEL DATEPICKER CAMBIA */
+  /** Function called when the datepicker value changes */
   onChange &#x3D; (_: string) &#x3D;&gt; { };
 
 
-  /** FUNZIONE CHIAMATA QUANDO IL DATEPICKER VIENE TOCCATO (INTERAGITO) */
+  /** Function called when the datepicker is touched (interacted with) */
   onTouched &#x3D; () &#x3D;&gt; { };
 
 
-  /** METODO CHIAMATO DA ANGULAR PER AGGIORNARE IL VALORE DEL DATEPICKER */
+  /** Method called by Angular to update the datepicker value */
   writeValue(value: string): void {
 
     this.value &#x3D; value;
@@ -1973,22 +2072,29 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI CAMBIO VALORE */
+  /** Method called by Angular to register the change function */
   registerOnChange(fn: any): void {
     this.onChange &#x3D; fn;
   }
 
 
-  /** METODO CHIAMATO DA ANGULAR PER REGISTRARE LA FUNZIONE DI TOUCH DEL DATEPICKER */
+  /** Method called by Angular to register the touch function of the datepicker */
   registerOnTouched(fn: any): void {
     this.onTouched &#x3D; fn;
   }
 
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  /// /** FINE METODI DI CONTROL VALUE ACCESSOR */
+  /// /** End of ControlValueAccessor methods */
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  /** METODO PER SELEZIONARE UNA DATA */
+  /** 
+   * This method is used to select a date from the calendar.
+   * This method updates the internal value and triggers 
+   * the necessary change and touch events.
+   * 
+   * @param date The date to be selected.
+   * @param event The event triggered by the selection.
+   */
   selectDate(date: Date, event: Event): void {
 
     this.today.setHours(0, 0, 0, 0);
@@ -2013,7 +2119,12 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** METODO PER OTTENERE LA DATA FORMATTATA */
+  /** 
+   * Returns the formatted date as a string in the local date format.
+   * If no date is selected, an empty string is returned.
+   * 
+   * @returns The formatted date string in the local date format.
+   */
   formattedDate(): string {
 
     if (!this.value) {
@@ -2026,15 +2137,20 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** PROPRIETÀ PER LO STATO DEL CALENDARIO */
+  /** Boolean indicating if the calendar is open */
   isOpen: boolean &#x3D; false;
 
 
-  /** PROPRIETÀ PER TRACCIARE LO STATO DEL BORDO ATTIVO DEL DIV */
+  /** Boolean indicating if the div border is active */
   isClicked: boolean &#x3D; false;
 
 
-  /** METODO PER TOGGLE DEL CALENDARIO */
+  /** 
+   * Toggles the visibility of the calendar.
+   * If the calendar is open, it will be closed, and vice versa.
+   * 
+   * @param event The event triggered by the toggle action.
+   */
   toggleCalendar(event: Event): void {
 
     event.stopPropagation();
@@ -2047,8 +2163,18 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** LISTENER PER I CLICK SUL DOCUMENTO, PER CHIUDERE IL CALENDARIO SE SI CLICCA FUORI */
+  /** Host listener for document clicks (closes the calendar if clicked outside) */
   @HostListener(&#x27;document:click&#x27;, [&#x27;$event&#x27;])
+
+
+  /**
+   * Handles document click events to close the calendar if clicked outside.
+   * This method uses the event to determine if the click occurred outside the calendar 
+   * and closes it if necessary.
+   * Note: HostListener ensures this method is called for all document clicks.
+   * 
+   * @param event The mouse event triggered by the click.
+   */
   onDocumentClick(event: MouseEvent): void {
 
     const clickedInside &#x3D; this.elementRef.nativeElement.contains(event.target);
@@ -2061,25 +2187,31 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** METODO PER ATTIVARE IL BORDO DEL DIV QUANDO VI SI CLICCA DENTRO */
+  /** 
+   * Activates the border of the div when it is clicked.
+   * 
+   * @param event The event triggered by the click.
+   */
   activateBorder(event: Event): void {
     this.isClicked &#x3D; true;
   }
 
 
-  /** SIGNAL CHE RAPPRESENTA LA DATA VISUALIZZATA NEL CALENDARIO */
+  /** Signal representing the currently displayed date in the calendar */
   viewDate &#x3D; signal(new Date());
 
 
-  /** DATA CORRENTE */
+  /** The current date */
   today &#x3D; new Date();
 
 
-  /** ARRAY DEI NOMI DEI MESI */
+  /** Array of month names */
   months &#x3D; [&#x27;January&#x27;, &#x27;February&#x27;, &#x27;March&#x27;, &#x27;April&#x27;, &#x27;May&#x27;, &#x27;June&#x27;, &#x27;July&#x27;, &#x27;August&#x27;, &#x27;September&#x27;, &#x27;October&#x27;, &#x27;November&#x27;, &#x27;December&#x27;];
 
 
-  /** METODO PER ANDARE AL MESE PRECEDENTE */
+  /** 
+   * Navigates to the previous month in the calendar view.
+   */
   goToPreviousMonth(): void {
     const current &#x3D; this.viewDate();
 
@@ -2095,7 +2227,10 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** METODO PER ANDARE AL MESE SUCCESSIVO */
+  /** 
+   * Navigates to the next month in the calendar view.
+   * If the next month is beyond the current month, it will not navigate further.
+   */
   goToNextMonth(): void {
 
     const current &#x3D; this.viewDate();
@@ -2121,23 +2256,39 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** METODO PER VERIFICARE SE IL MESE SUCCESSIVO È DISABILITATO */
+  /** 
+   * Checks if the next month is disabled.
+   * 
+   * @returns True if the next month is disabled, false otherwise.
+   */
   isNextMonthDisabled() {
     return (this.viewDate().getFullYear() &#x3D;&#x3D;&#x3D; this.today.getFullYear()
       &amp;&amp; this.viewDate().getMonth() &#x3D;&#x3D;&#x3D; this.today.getMonth());
   }
 
 
-  /** METODO PER OTTENERE IL NOME DEL MESE CORRENTE */
+  /** 
+   * Gets the name of the currently displayed month.
+   * 
+   * @returns The name of the currently displayed month.
+   */
   currentMonthName(): string {
     return this.months[this.viewDate().getMonth()];
   }
 
 
-  /** CALCOLO DINAMICO DEI GIORNI DEL MESE CORRENTE */
+  /** 
+   * Computes the days of the currently displayed month.
+   * 
+   * The array includes days from the previous and next months to ensure the calendar grid 
+   * is always filled with 42 cells (6 weeks).
+   * 
+   * @returns An array of Date objects representing all the days to be displayed 
+   * in the calendar grid.
+   */
   daysInMonth &#x3D; computed(() &#x3D;&gt; {
 
-    /** Numero totale di giorni nel mese corrente */
+    /** Total number of days in the current month */
     const totalDays &#x3D; new Date(
       this.viewDate().getFullYear(),
       this.viewDate().getMonth() + 1,
@@ -2145,7 +2296,7 @@ export class CustomDatepicker implements ControlValueAccessor {
     ).getDate();
 
 
-    /** L&#x27;indice del primo giorno del mese corrente (0 &#x3D; domenica, 6 &#x3D; sabato) */
+    /** Index of the first day of the current month (0 &#x3D; Sunday, 6 &#x3D; Saturday) */
     let firstDayIndex &#x3D; new Date(
       this.viewDate().getFullYear(),
       this.viewDate().getMonth(),
@@ -2153,11 +2304,11 @@ export class CustomDatepicker implements ControlValueAccessor {
     ).getDay();
 
 
-    /** Adattamento dell&#x27;indice del primo giorno del mese corrente (0 &#x3D; lunedì, 6 &#x3D; domenica) */
+    /** Adjustment of the first day index of the current month (0 &#x3D; Monday, 6 &#x3D; Sunday) */
     firstDayIndex &#x3D; firstDayIndex &#x3D;&#x3D;&#x3D; 0 ? 6 : firstDayIndex - 1;
 
 
-    /** L&#x27;ultimo giorno del mese precedente */
+    /** Last day of the previous month */
     const previousMonthLastDay &#x3D;
       new Date(
         this.viewDate().getFullYear(),
@@ -2166,7 +2317,7 @@ export class CustomDatepicker implements ControlValueAccessor {
       ).getDate();
 
 
-    /** Giorni del mese precedente */
+    /** Days of the previous month */
     const previousMonthDays &#x3D; Array.from(
       { length: firstDayIndex },
       (_, i) &#x3D;&gt;
@@ -2178,7 +2329,7 @@ export class CustomDatepicker implements ControlValueAccessor {
     );
 
 
-    /** Giorni del mese corrente */
+    /** Days of the current month */
     const currentMonthDays &#x3D; Array.from(
       { length: totalDays },
       (_, i) &#x3D;&gt; new Date(
@@ -2189,15 +2340,15 @@ export class CustomDatepicker implements ControlValueAccessor {
     );
 
 
-    /** Somma dei giorni del mese precedente e del mese corrente */
+    /** Sum of the days of the previous and current month */
     const allDays &#x3D; [...previousMonthDays, ...currentMonthDays];
 
 
-    /** Numero di celle disponibili nella griglia del calendario (6 righe x 7 colonne &#x3D; 42 celle) */
+    /** Number of available cells in the calendar grid (6 rows x 7 columns &#x3D; 42 cells) */
     const remainingCells &#x3D; 42 - allDays.length;
 
 
-    /** Giorni del mese successivo */
+    /** Days of the next month */
     const nextMonthDays &#x3D; Array.from(
       { length: remainingCells },
       (_, i) &#x3D;&gt; new Date(
@@ -2208,12 +2359,17 @@ export class CustomDatepicker implements ControlValueAccessor {
     );
 
 
-    /** Restituzione dell&#x27;array completo dei giorni */
+    /** Return the complete array of days */
     return [...previousMonthDays, ...currentMonthDays, ...nextMonthDays];
   });
 
 
-  /** METODO PER VERIFICARE SE UN GIORNO È SELEZIONATO */
+  /** 
+   * Checks if the given date is the currently selected date
+   * 
+   * @param date The date to check
+   * @returns True if the date is selected, false otherwise
+   */
   isDaySelected(date: Date): boolean {
     if (!this.value) {
       return false;
@@ -2229,7 +2385,12 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** METODO PER VERIFICARE SE UN GIORNO APPARTIENE AL MESE CORRENTE */
+  /** 
+   * Checks if the given date belongs to the current month
+   * 
+   * @param date The date to check
+   * @returns True if the date belongs to the current month, false otherwise
+   */
   isCurrentMonth(date: Date): boolean {
     return (
       date.getMonth() &#x3D;&#x3D;&#x3D; this.viewDate().getMonth() &amp;&amp;
@@ -2238,17 +2399,26 @@ export class CustomDatepicker implements ControlValueAccessor {
   }
 
 
-  /** METODO PER VERIFICARE SE è DOMENICA */
+  /** 
+   * Checks if the given date is a Sunday
+   * 
+   * @param date The date to check
+   * @returns True if the date is a Sunday, false otherwise
+   */
   isSunday(date: Date): boolean {
     return date.getDay() &#x3D;&#x3D;&#x3D; 0;
   }
 
 
-  /** VARIABILE DI STATO PER SIMULARE IL TOUCHED DEL FORM CONTROL */
+  /** Boolean flag to simulate the touched state of the form control */
   isTouched &#x3D; false;
 
 
-  /** METODO PER ATTIVARE LO STATO TOUCHED */
+  /** 
+   * Sets the touched state of the form control.
+   * If the control is already touched, it remains touched.
+   * If the control has a value, it resets the touched state.
+   */
   setTouched() {
 
     if (!this.isTouched) {
@@ -2265,7 +2435,7 @@ export class CustomDatepicker implements ControlValueAccessor {
 
 
 
-// VS Code Counter: 193 code lines (06/11/2026)</code></pre>
+// VS Code Counter: 196 code lines (04/12/2026)</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">

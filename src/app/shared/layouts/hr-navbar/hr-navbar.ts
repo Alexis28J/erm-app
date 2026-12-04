@@ -1,19 +1,37 @@
+/** Angular modules */
 import { Component, inject } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatAnchor } from '@angular/material/button';
 import { MatButtonModule } from '@angular/material/button';
-import { Notification } from '../../notification-service/notification';
-import { MatDialog } from '@angular/material/dialog';
-import { ConfirmAction } from '../../dialogs/confirm-action/confirm-action';
-import { User } from '../../../core/interfaces/user';
-import { AuthService } from '../../../core/services/auth.service';
 import { Router, RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog } from '@angular/material/dialog';
+
+/** Interfaces */
+import { User } from '../../../core/interfaces/user';
+
+/** Services */
+import { AuthService } from '../../../core/services/auth.service';
 import { LanguageService } from '../../../core/services/language.service';
+
+/** Shared components */
+import { Notification } from '../../notification-service/notification';
+import { ConfirmAction } from '../../dialogs/confirm-action/confirm-action';
+
+/** Pipes */
 import { TranslatePipe } from '../../pipes/translate-pipe';
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * HR Navbar component
+ * Provides the navigation bar for HR pages, including logout and notification functionalities.
+ * This navigation bar is specifically designed for HR-related pages within the application 
+ * and is persistently available across HR pages.
+ */
 
 @Component({
   imports: [MatToolbarModule, MatAnchor, MatButtonModule,
@@ -25,7 +43,7 @@ import { TranslatePipe } from '../../pipes/translate-pipe';
 })
 export class HrNavbar {
 
-  /** INIEZIONI DI DIPENDENZE */
+  /** Dependency injections */
   private authService = inject(AuthService);
   private router = inject(Router);
   private notificationService = inject(Notification);
@@ -33,14 +51,16 @@ export class HrNavbar {
   protected languageService = inject(LanguageService);
 
 
-  /** VARIABILE CHE CONTIENE L'UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) */
+  /** Variable that contains the current user (obtained from the authentication service) */
   currentUser: User | null = this.authService.getCurrentUser();
 
 
-  /** METODO PER EFFETTUARE IL LOGOUT DELL'UTENTE CORRENTE */
+  /** 
+   * Logs out the current user after confirmation and shows a notification.
+   */
   logout(): void {
 
-    /** Apertura del dialogo di conferma per il logout */
+    /** Opens the confirmation dialog for logout */
     const dialogRef = this.dialog.open(ConfirmAction, {
       autoFocus: false,
       data: {
@@ -51,12 +71,12 @@ export class HrNavbar {
     });
 
 
-    /** Gestione del risultato del dialogo di conferma */
+    /** Handles the result of the confirmation dialog */
     dialogRef.afterClosed().subscribe(result => {
 
 
-      /** Se l'utente conferma il logout, eseguo il logout 
-       * e mostro una notifica */
+      /** If the user confirms the logout, perform the logout 
+       * and show a notification */
       if (result === true) {
         this.authService.logout();
         this.router.navigate(['/login']);

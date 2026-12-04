@@ -17,14 +17,17 @@ export const authGuard: CanActivateFn = () => {
 
   /** 
    * This guard checks if the user is logged in and allows (returns true)
-   *  or denies (returns false or a UrlTree) access accordingly 
+   * 
+   * or denies (returns false or a UrlTree) access accordingly 
    */
   if (authService.isLoggedIn()) {
     return true;
   }
 
 
-  /**  Redirects the user to the login page if they are not logged in */
+  /**  
+   * Redirects the user to the login page if they are not logged in 
+  */
   return router.createUrlTree(['/login']);
 
 };

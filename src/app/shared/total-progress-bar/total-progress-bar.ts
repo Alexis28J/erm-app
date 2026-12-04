@@ -1,6 +1,14 @@
 import { Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+/**
+ * Total progress bar component that displays the usage of the requested amount relative 
+ * to the allowed amount.
+ * 
+ * It computes the percentage and determines the appropriate CSS class 
+ * based on the usage level.
+ */
+
 @Component({
   imports: [CommonModule],
   selector: 'app-total-progress-bar',
@@ -9,12 +17,15 @@ import { CommonModule } from '@angular/common';
 })
 export class TotalProgressBar {
 
-  /** SIGNALS PER GLI INPUT DELL'IMPORTO RICHIESTO E CONSENTITO */
+  /** Inputs for the requested and allowed amounts */
   requestedAmount = input.required<number>();
   allowedAmount = input.required<number>();
 
 
-  /** COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL'IMPORTO CONSENTITO */
+  /** 
+   * Computes the percentage of the requested amount relative to the allowed amount.
+   * Returns 0 if the allowed amount is not defined.
+   */
   percentage = computed(() => {
 
     const requested = this.requestedAmount();
@@ -32,7 +43,11 @@ export class TotalProgressBar {
   });
 
 
-  /** COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE */
+  /** 
+   * Computes the CSS class for the progress bar based on the computed percentage.
+   * Returns 'safe' for percentages up to 50, 'warning' for percentages up to 80,
+   * and 'danger' for percentages above 80.
+   */
   totalProgressClass = computed(() => {
     const percent = this.percentage();
 

@@ -4,8 +4,11 @@ import { RefundRequest } from './refund-request';
 
 /**
  * Interface representing a user within the application.
+ * 
  * The user contains personal details, role, and system configuration information.
+ * 
  * User represents an individual using the application, including their personal 
+ * 
  * and role-related information.
  */
 
@@ -25,8 +28,11 @@ export interface User {
 
 /**
  * Interface representing a refund request along with the associated user.
+ * 
  * Extends the RefundRequest interface and adds a user property.
+ * 
  * Is useful for scenarios where both the refund request and the 
+ * 
  * associated user information are needed together.
  */
 export interface RequestWithUser extends RefundRequest {

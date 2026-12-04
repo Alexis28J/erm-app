@@ -4,7 +4,9 @@ import { Expense } from "./expense";
 
 /**
  * Interface representing a refund request.
+ * 
  * The refund request contains details about the user, reference month, 
+ * 
  * creation and update dates, status, total amounts, notes, and associated expenses.
  */
 

@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Employee Navbar component
+Provides the navigation bar for employee pages, including logout functionality and notifications.
+This navigation bar is specifically designed for employee-related pages within the application
+and is persistently available across employee pages.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -376,15 +391,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="41"
-                                    class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:41</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="63"
+                                    class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:63</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>LOGOUT DELL&#39;UTENTE</p>
+                        <div class="io-description"><p>This method handles the logout process for the current user.
+It opens a confirmation dialog and, if confirmed, logs out the user
+and shows a success notification.</p>
 </div>
 
                         <div class="io-description">
@@ -427,13 +444,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:47</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONI DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Dependency injections</p>
 </div>
                 </td>
             </tr>
@@ -464,13 +481,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:55</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>UTENTE CORRENTE: VARIABILE CHE CONTIENE LE INFORMAZIONI DELL&#39;UTENTE LOGGATO</p>
+                    <div class="io-description"><p>Current logged-in user</p>
 </div>
                 </td>
             </tr>
@@ -502,7 +519,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:49</a></div>
                         </td>
                     </tr>
 
@@ -534,7 +551,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:51</a></div>
                         </td>
                     </tr>
 
@@ -566,7 +583,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:50</a></div>
                         </td>
                     </tr>
 
@@ -598,7 +615,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/shared/layouts/employee-navbar/employee-navbar.ts:48</a></div>
                         </td>
                     </tr>
 
@@ -612,21 +629,38 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
-import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
 import { MatToolbarModule } from &#x27;@angular/material/toolbar&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { Router } from &#x27;@angular/router&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
-import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
-import { User } from &#x27;../../../core/interfaces/user&#x27;;
-import { ConfirmAction } from &#x27;../../../shared/dialogs/confirm-action/confirm-action&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
+
+/** Interfaces */
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+
+/** Services */
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
 import { LanguageService } from &#x27;../../../core/services/language.service&#x27;;
+
+/** Dialogs */
+import { ConfirmAction } from &#x27;../../../shared/dialogs/confirm-action/confirm-action&#x27;;
+
+/** Pipes */
 import { TranslatePipe } from &#x27;../../pipes/translate-pipe&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee Navbar component
+ * Provides the navigation bar for employee pages, including logout functionality and notifications.
+ * This navigation bar is specifically designed for employee-related pages within the application 
+ * and is persistently available across employee pages.
+ */
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatTooltipModule,
@@ -638,7 +672,7 @@ import { TranslatePipe } from &#x27;../../pipes/translate-pipe&#x27;;
 })
 export class EmployeeNavbar {
 
-  /** INIEZIONI DELLE DIPENDENZE */
+  /** Dependency injections */
   private authService &#x3D; inject(AuthService);
   private router &#x3D; inject(Router);
   private dialog &#x3D; inject(MatDialog);
@@ -646,14 +680,18 @@ export class EmployeeNavbar {
   protected languageService &#x3D; inject(LanguageService);
 
 
-  /** UTENTE CORRENTE: VARIABILE CHE CONTIENE LE INFORMAZIONI DELL&#x27;UTENTE LOGGATO */
+  /** Current logged-in user */
   currentUser: User | null &#x3D; this.authService.getCurrentUser();
 
 
-  /** LOGOUT DELL&#x27;UTENTE */
+  /** 
+   * This method handles the logout process for the current user.
+   * It opens a confirmation dialog and, if confirmed, logs out the user
+   * and shows a success notification.
+   */
   logout(): void {
 
-    /** Chiamata al dialogo di conferma per il logout */
+    /** Call to the confirmation dialog for logout */
     const dialogRef &#x3D; this.dialog.open(ConfirmAction, {
       autoFocus: false,
       data: {
@@ -664,12 +702,12 @@ export class EmployeeNavbar {
     });
 
 
-    /** Gestione del risultato del dialogo di conferma */
+    /** Handling the result of the confirmation dialog */
     dialogRef.afterClosed().subscribe(result &#x3D;&gt; {
 
 
-      /** Se l&#x27;utente conferma il logout, eseguo il logout 
-       * e mostro una notifica */
+      /** If the user confirms the logout, perform the logout 
+       * and show a notification */
       if (result &#x3D;&#x3D;&#x3D; true) {
         this.authService.logout();
         this.router.navigate([&#x27;/login&#x27;]);
@@ -682,14 +720,6 @@ export class EmployeeNavbar {
 
 };
 
-
-///////////////////////////////////////////////////////////////////////////
-
-// COMMENTI:
-// QUESTO COMPONENTE DEFINISCE LA NAVBAR PER LE PAGINE DELL&#x27;EMPLOYEE,
-// INCLUDENDO LE FUNZIONALITÀ DI LOGOUT E NOTIFICHE.
-
-//////////////////////////////////////////////////////////////////////////
 
 
 // VS Code Counter:  code lines (/11/2026)</code></pre>

@@ -1,6 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+/**
+ * Progress bar component that displays the usage of a category's amount relative 
+ * to its maximum amount.
+ * 
+ * It computes the percentage and determines the appropriate CSS class based on the usage level.
+ */
+
 @Component({
   imports: [CommonModule],
   selector: 'app-progress-bar',
@@ -9,13 +16,18 @@ import { CommonModule } from '@angular/common';
 })
 export class ProgressBar {
 
-  /** SIGNALS PER GLI INPUT DELLA CATEGORIA E DELL'IMPORTO */
+  /** Input signals for the category, amount, and maximum amount */
   category = input.required<string>();
   amount = input.required<number>();
   maxAmount = input.required<number>();
 
 
-  /** COMPUTED PER LA PERCENTUALE DI UTILIZZO DELL'IMPORTO MASSIMO DI UNA CATEGORIA DI SPESA */
+  /** 
+   * Computes the percentage of the amount relative to the maximum amount.
+   * This calculation ensures that the percentage does not exceed 100.
+   * 
+   * Returns 0 if the maximum amount is not defined.
+   */
   readonly percentage = computed(() => {
 
     const max = this.maxAmount();
@@ -28,11 +40,15 @@ export class ProgressBar {
     return max ? Math.min(
       (amount / max) * 100,
       100
-    ) : 0;   /** Restituisce 0 se max non è definito */
+    ) : 0;
   });
 
 
-  /** COMPUTED PER LA CLASSE DI PROGRESSO IN BASE ALLA PERCENTUALE */
+  /** 
+   * Determines the CSS class for the progress bar based on the computed percentage.
+   * Returns 'safe' for percentages up to 60, 'warning' for percentages up to 85,
+   * and 'danger' for percentages above 85.
+   */
   readonly progressClass = computed(() => {
     const percent = this.percentage();
 

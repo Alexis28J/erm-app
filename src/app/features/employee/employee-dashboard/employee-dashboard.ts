@@ -21,7 +21,9 @@ import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
 
 /**
  * Employee dashboard component for displaying the current user's information 
+ * 
  * and providing navigation options.
+ * 
  * It uses the authentication service to retrieve the current user.
  */
 
@@ -36,11 +38,15 @@ import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
 
 export class EmployeeDashboard {
 
-  /** Injection of the authentication service */
+  /** 
+   * Injection of the authentication service 
+  */
   private authService = inject(AuthService);
 
 
-  /** Variable to store the current user retrieved from the authentication service */
+  /** 
+   * Variable to store the current user retrieved from the authentication service 
+   * */
   currentUser: User | null = this.authService.getCurrentUser();
 
 }

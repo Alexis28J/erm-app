@@ -148,6 +148,17 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>This service manages the focus target element within the application.
+It allows setting, resetting, and retrieving the current focus target element.</p>
+<p>The goal is to provide a centralized way to manage focus within the application.</p>
+<p>Accessibility: Focus is a way to direct user attention to a specific element
+within the application.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -245,21 +256,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/app/shared/focus-service/focus.service.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="45"
+                                    class="link-to-prism">src/app/shared/focus-service/focus.service.ts:45</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE IL TARGET CORRENTE</p>
+                        <div class="io-description"><p>Gets the current target element.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>The reference to the current target element, or null if not set.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -284,15 +299,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="19"
-                                    class="link-to-prism">src/app/shared/focus-service/focus.service.ts:19</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="35"
+                                    class="link-to-prism">src/app/shared/focus-service/focus.service.ts:35</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER REIMPOSTARE IL TARGET PERSONALIZZATO AL COMPORTAMENTO DI DEFAULT</p>
+                        <div class="io-description"><p>Resets the custom target element to the default behavior.</p>
 </div>
 
                         <div class="io-description">
@@ -323,15 +338,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/app/shared/focus-service/focus.service.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="27"
+                                    class="link-to-prism">src/app/shared/focus-service/focus.service.ts:27</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER IMPOSTARE IL TARGET PERSONALIZZATO</p>
+                        <div class="io-description"><p>Sets the custom target element for focusing.</p>
 </div>
 
                             <div class="io-description">
@@ -343,6 +358,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -357,6 +373,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The reference to the element to be focused</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -404,13 +424,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/shared/focus-service/focus.service.ts:9</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/shared/focus-service/focus.service.ts:19</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL CHE MEMORIZZA IL RIFERIMENTO ALL&#39;ELEMENTO TARGET CORRENTE</p>
+                    <div class="io-description"><p>Signal that stores the reference to the current target element</p>
 </div>
                 </td>
             </tr>
@@ -425,28 +445,48 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ElementRef, Injectable, signal } from &#x27;@angular/core&#x27;;
 
+/**
+ * This service manages the focus target element within the application.
+ * It allows setting, resetting, and retrieving the current focus target element.
+ * 
+ * The goal is to provide a centralized way to manage focus within the application.
+ * 
+ * Accessibility: Focus is a way to direct user attention to a specific element 
+ * within the application.
+ */
+
 @Injectable({
     providedIn: &#x27;root&#x27;
 })
 export class FocusService {
 
-    /** SIGNAL CHE MEMORIZZA IL RIFERIMENTO ALL&#x27;ELEMENTO TARGET CORRENTE */
+    /** Signal that stores the reference to the current target element */
     private customTarget &#x3D; signal&lt;ElementRef&lt;HTMLElement&gt; | null&gt;(null);
 
 
-    /** METODO PER IMPOSTARE IL TARGET PERSONALIZZATO */
+    /** 
+     * Sets the custom target element for focusing.
+     * 
+     * @param elementRef The reference to the element to be focused
+     */
     setCustomTarget(elementRef: ElementRef&lt;HTMLElement&gt;) {
         this.customTarget.set(elementRef);
     }
 
 
-    /** METODO PER REIMPOSTARE IL TARGET PERSONALIZZATO AL COMPORTAMENTO DI DEFAULT */
+    /** 
+     * Resets the custom target element to the default behavior.
+     */
     resetTarget() {
         this.customTarget.set(null);
     }
 
 
-    /** METODO PER OTTENERE IL TARGET CORRENTE */
+    /** 
+     * Gets the current target element.
+     * 
+     * @returns The reference to the current target element, or null if not set.
+     */
     getTarget() {
         return this.customTarget();
     }

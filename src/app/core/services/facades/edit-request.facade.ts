@@ -22,12 +22,17 @@ import { Expense } from '../../interfaces/expense';
  * Facade responsible for the Edit Request workflow.
  *
  * This facade coordinates:
+ * 
  * - loading request data provided by the resolver
+ * 
  * - populating the request form
+ * 
  * - saving draft changes
+ * 
  * - submitting the edited request
  *
  * It acts as an intermediary between the component and the underlying services,
+ * 
  * i.e., it handles the business logic while the component focuses on the UI.
  */
 
@@ -40,8 +45,11 @@ export class EditRequestFacade {
 
         /**
          * Effect that populates the form when the request is loaded.
+         * 
          * It checks if the request exists and if the form has not been initialized yet.
+         * 
          * If both conditions are met, it patches the form with the request data and populates the expenses.
+         * 
          * Finally, it sets the initialized flag to true.
          */
         effect(() => {
@@ -73,24 +81,27 @@ export class EditRequestFacade {
     private refundRequestService = inject(RefundRequestService);
 
 
-    /** Flag indicating whether the form has been initialized */
+    /** 
+     * Flag indicating whether the form has been initialized 
+    */
     private initialized = false;
 
 
     /** 
-     * Signal that contains the request (RefundRequest object) loaded 
-     * by the resolver (request-resolver).
+     * Signal that contains the request (RefundRequest object) loaded by the resolver (request-resolver).
      * 
-     * When the signal changes, the form is automatically 
-     * populated through the initialization effect.
+     * When the signal changes, the form is automatically populated through the initialization effect.
     */
     readonly request = signal<RefundRequest | null>(null);
 
 
     /**
      * Method that resets the form.
+     * 
      * Calls populateExpenses with an empty array.
+     * 
      * Resets the initialized flag.
+     * 
      * Updates the request signal with the existing request loaded by the resolver (request-resolver).
      * 
      * @param request Request loaded by the resolver.
@@ -105,11 +116,13 @@ export class EditRequestFacade {
 
     /**  
      * Creates an updated RefundRequest object using the current form values.
-     * The original request data is preserved while editable fields are replaced 
-     * with the current form state.
+     * 
+     * The original request data is preserved while editable fields are replaced with the current form state.
      * 
      * @param status Target request status.
+     * 
      * @returns Updated RefundRequest object.
+     * 
      * @throws Error when the request is not loaded.
      */
     private buildRequest(
@@ -145,6 +158,7 @@ export class EditRequestFacade {
 
     /**
      * Saves the current request as a draft.
+     * 
      * The request remains editable (by the employee) and is stored with "draft" status.
      * 
      * @returns Observable returned by the updateRequest method of the RefundRequestService.
@@ -162,6 +176,7 @@ export class EditRequestFacade {
      * The request status is changed to "pending" and can no longer be edited.
      * 
      * @returns Observable returned by the updateRequest method of the RefundRequestService.
+     * 
      * @throws Error when the user is not found or the form is invalid.
      */
     submitRequest() {

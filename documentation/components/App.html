@@ -331,12 +331,6 @@
                             </td>
                         </tr>
 
-                <tr>
-                    <td class="col-md-4">
-                            <div class="io-description"><p>COSTRUTTORE DELL&#39;APPLICAZIONE</p>
-</div>
-                    </td>
-                </tr>
             </tbody>
         </table>
 </section>
@@ -422,7 +416,7 @@ either the custom target set by the focus service or the default main content</p
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/app.ts:49</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/app.ts:50</a></div>
                         </td>
                     </tr>
 
@@ -460,13 +454,13 @@ either the custom target set by the focus service or the default main content</p
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/app.ts:53</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/app.ts:54</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SERVIZI INIETTATI</p>
+                    <div class="io-description"><p>Dependency-injected services</p>
 </div>
                 </td>
             </tr>
@@ -498,7 +492,7 @@ either the custom target set by the focus service or the default main content</p
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/app.ts:54</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/app.ts:55</a></div>
                         </td>
                     </tr>
 
@@ -531,13 +525,13 @@ either the custom target set by the focus service or the default main content</p
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/app.ts:42</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/app.ts:44</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>TITOLO DELL&#39;APPLICAZIONE</p>
+                    <div class="io-description"><p>Signal for the application title</p>
 </div>
                 </td>
             </tr>
@@ -570,14 +564,16 @@ import { filter } from &#x27;rxjs&#x27;;
 })
 export class App {
 
-  /** COSTRUTTORE DELL&#x27;APPLICAZIONE */
   constructor() {
 
-    /** INIETTAZIONE DEI SERVIZI NECESSARI */
+    /** 
+     * Navigation End Event Signal 
+     * This signal emits events whenever the navigation ends, 
+     * allowing the application to react accordingly.
+     */
     const navEnd &#x3D; toSignal(this.router.events.pipe(filter(e &#x3D;&gt; e instanceof NavigationEnd)));
 
 
-    /** EFFETTO PER RESETTARE IL TARGET DI FOCUS DOPO OGNI NAVIGAZIONE */
     /** This effect ensures that the focus target is reset after each navigation end event 
      * to maintain proper focus management 
      */
@@ -590,23 +586,21 @@ export class App {
   };
 
 
-  /** TITOLO DELL&#x27;APPLICAZIONE */
+  /** Signal for the application title */
   protected readonly title &#x3D; signal(&#x27;erm-app&#x27;);
 
 
-  /** RIFERIMENTO AL CONTENITORE PRINCIPALE DELLA PAGINA */
   /** 
    * This is a reference to the main content container of the page, used for focus management 
    * */
   private defaultMainContent &#x3D; viewChild&lt;ElementRef&lt;HTMLElement&gt;&gt;(&#x27;defaultMainContent&#x27;);
 
 
-  /** SERVIZI INIETTATI */
+  /** Dependency-injected services */
   private focusService &#x3D; inject(FocusService);
   private router &#x3D; inject(Router);
 
 
-  /** METODO PER SALTARE AL CONTENUTO PRINCIPALE (DEFAULT O CUSTOM) */
   /** 
    * This method allows jumping to the main content area, 
    * either the custom target set by the focus service or the default main content 

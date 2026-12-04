@@ -148,6 +148,14 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>This service provides methods to display success and error notifications
+using Angular Material&#39;s MatSnackBar.</p>
+
+            </p>
 
 
 
@@ -230,15 +238,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/app/shared/notification-service/notification.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="42"
+                                    class="link-to-prism">src/app/shared/notification-service/notification.ts:42</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER MOSTRARE UNA NOTIFICA DI ERRORE</p>
+                        <div class="io-description"><p>Shows an error notification with the given message with a predefined duration and style.
+Note: For now, the style is unused and only the duration is applied.</p>
 </div>
 
                             <div class="io-description">
@@ -250,6 +259,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -264,6 +274,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The message to display in the error notification.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -299,15 +313,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="10"
-                                    class="link-to-prism">src/app/shared/notification-service/notification.ts:10</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="22"
+                                    class="link-to-prism">src/app/shared/notification-service/notification.ts:22</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER MOSTRARE UNA NOTIFICA DI SUCCESSO</p>
+                        <div class="io-description"><p>Shows a success notification with the given message with a predefined duration and style.
+Note: For now, the style is unused and only the duration is applied.</p>
 </div>
 
                             <div class="io-description">
@@ -319,6 +334,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -333,6 +349,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The message to display in the success notification.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -380,7 +400,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/app/shared/notification-service/notification.ts:7</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/shared/notification-service/notification.ts:14</a></div>
                         </td>
                     </tr>
 
@@ -396,12 +416,24 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Service, inject } from &#x27;@angular/core&#x27;;
 import { MatSnackBar } from &#x27;@angular/material/snack-bar&#x27;;
 
+
+/**
+ * This service provides methods to display success and error notifications 
+ * using Angular Material&#x27;s MatSnackBar.
+ */
+
+
 @Service()
 export class Notification {
 
     private snackBar &#x3D; inject(MatSnackBar);
 
-    /** METODO PER MOSTRARE UNA NOTIFICA DI SUCCESSO */
+    /** 
+     * Shows a success notification with the given message with a predefined duration and style.
+     * Note: For now, the style is unused and only the duration is applied.
+     * 
+     * @param message The message to display in the success notification.
+    */
     success(message: string): void {
 
         this.snackBar.open(
@@ -409,14 +441,19 @@ export class Notification {
             &#x27;&#x27;,
             {
                 duration: 3000,
-                panelClass: [&#x27;success-snackbar&#x27;] // NON USATO AL MOMENTO
+                panelClass: [&#x27;success-snackbar&#x27;]
             }
         );
 
     }
 
 
-    /** METODO PER MOSTRARE UNA NOTIFICA DI ERRORE */
+    /** 
+     * Shows an error notification with the given message with a predefined duration and style.
+     * Note: For now, the style is unused and only the duration is applied.
+     * 
+     * @param message The message to display in the error notification.
+     */
     error(message: string): void {
 
         this.snackBar.open(
@@ -424,7 +461,7 @@ export class Notification {
             &#x27;&#x27;,
             {
                 duration: 5000,
-                panelClass: [&#x27;error-snackbar&#x27;] // NON USATO AL MOMENTO
+                panelClass: [&#x27;error-snackbar&#x27;]
             }
         )
     }
