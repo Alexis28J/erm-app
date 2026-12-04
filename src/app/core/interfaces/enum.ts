@@ -8,9 +8,10 @@
 
 
 export enum UserRole {
-    EMPLOYEE = 'EMPLOYEE', 
+    EMPLOYEE = 'EMPLOYEE',
     HR = 'HR'
 }
+
 
 export enum ExpenseCategoryName {
     TAXI = 'TAXI',
@@ -27,7 +28,7 @@ export enum RequestStatus {
     PENDING = 'PENDING',
     IN_PROGRESS = 'IN_PROGRESS',
     APPROVED = 'APPROVED',
-    PARTIAL_APPROVED = 'PARTIAL_APPROVED',  
+    PARTIAL_APPROVED = 'PARTIAL_APPROVED',
     REJECTED = 'REJECTED'
 }
 

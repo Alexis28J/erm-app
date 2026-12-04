@@ -1,10 +1,7 @@
+/** Angular modules */
 import { ChangeDetectorRef, Component, effect, inject } from '@angular/core';
-import { AppConfig } from '../../../core/interfaces/app-config';
 import { Router } from '@angular/router';
 import { FormBuilder, FormArray } from '@angular/forms';
-import { ConfigService } from '../../../core/services/config-service';
-import { ExpenseLimit } from '../../../core/interfaces/expense-limit';
-import { Notification } from '../../../shared/notification-service/notification';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -15,8 +12,26 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
+
+/** Excel library for importing/exporting data */
 import * as XLSX from 'xlsx';
 
+/** Interfaces */
+import { AppConfig } from '../../../core/interfaces/app-config';
+import { ExpenseLimit } from '../../../core/interfaces/expense-limit';
+
+/** Services */
+import { ConfigService } from '../../../core/services/config-service';
+import { Notification } from '../../../shared/notification-service/notification';
+
+///////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Expense Limits Settings Component
+ * This component allows HR users to view and manage expense limits.
+ * It provides a reactive form interface for modifying expense limits and 
+ * saving the changes to the HR configuration.
+ */
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, MatCardModule,
@@ -31,8 +46,11 @@ export class ExpenseLimitsSettings {
 
   constructor() {
 
-    /** EFFECT CHE OSSERVA IL SIGNAL DELLA CONFIGURAZIONE HR 
-     * E AGGIORNA I LIMITI DI SPESA DI CONSEGUENZA */
+    /** 
+     * This effect monitors the HR configuration signal and 
+     * updates the expense limits form accordingly.
+     * It ensures that the form always reflects the latest configuration.
+     */
     effect(() => {
 
       const config = this.config();
@@ -55,27 +73,27 @@ export class ExpenseLimitsSettings {
   }
 
 
-  /** INIETTAZIONE DEL FORM BUILDER */
+  /** Injection of the FormBuilder service */
   private readonly fb = inject(FormBuilder);
 
 
-  /** INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR */
+  /** Injection of the HR configuration service */
   private readonly configService = inject(ConfigService);
 
 
-  /** INIETTAZIONE DEL SERVIZIO DI NOTIFICHE */
+  /** Injection of the notification service */
   private readonly notification = inject(Notification);
 
 
-  /** INIETTAZIONE DEL ROUTER */
+  /** Injection of the Router service */
   private readonly router = inject(Router);
 
 
-  /** INIETTAZIONE DEL CHANGE DETECTOR REF */
+  /** Injection of the ChangeDetectorRef service */
   private readonly cdr = inject(ChangeDetectorRef);
 
 
-  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE */
+  /** Columns to display in the expense limits table */
   displayedColumns = [
     'category',
     'maxAmount',
@@ -83,23 +101,35 @@ export class ExpenseLimitsSettings {
   ]
 
 
-  /** SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR */
+  /** Signal containing the System configuration */
   readonly config = this.configService.config;
 
 
-  /** INIZIALIZZAZIONE DEL FORM REATTIVO */
+  /** 
+   * Initialization of the reactive form.
+   * This form contains the reactive array for managing expense limits i.e. 
+   * the 'expenseLimits' FormArray.
+  */
   form = this.fb.group({
     expenseLimits: this.fb.array([])
   });
 
 
-  /** GETTER PER L'ARRAY REATTIVO DEI LIMITI DI SPESE */
+  /** 
+   * Getter for the reactive array of expense limits.
+   * It retrieves the current FormArray of expense limits from the reactive form 
+   * 
+   * @returns The FormArray containing the expense limits.
+   */
   get expenseLimits(): FormArray<any> {
     return this.form.controls.expenseLimits;
   }
 
 
-  /** METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR */
+  /** 
+   * This method saves the current state of the expense limits form to the HR configuration.
+   * The HR user can modify the expense limits and save the changes to the configuration.
+   */
   save(): void {
 
     const currentConfig = this.config();
@@ -129,7 +159,13 @@ export class ExpenseLimitsSettings {
   }
 
 
-  /** METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL */
+  /** 
+   * This method imports expense limits from an Excel file and updates the HR configuration accordingly.
+   * The Excel file should contain the expense limits with columns for Name, MaxAmount, and ReceiptRequired.
+   * Because, otherwise, the validation of the imported data willfail.
+   * 
+   * @param event The file input change event containing the selected Excel file.
+   */
   importExpenseLimits(
     event: Event
   ): void {
@@ -149,7 +185,7 @@ export class ExpenseLimitsSettings {
     }
 
 
-    /** Lettura del file Excel */
+    /** Create a FileReader to read the selected Excel file */
     const reader = new FileReader();
 
     reader.onload = (e) => {
@@ -165,7 +201,7 @@ export class ExpenseLimitsSettings {
         const rawData = XLSX.utils.sheet_to_json(worksheet);
 
 
-        /** Conversione dei dati raw in oggetti di tipo ExpenseLimit */
+        /** Convert the raw data into ExpenseLimit objects */
         const limits: ExpenseLimit[] =
           rawData.map((row: any) => {
 
@@ -184,7 +220,7 @@ export class ExpenseLimitsSettings {
           });
 
 
-        /** Validazione dei limiti di spese importati */
+        /** Validate the imported expense limits */
         const hasInvalidRows = limits.some(limit => !limit.name || isNaN(limit.maxAmount) ||
           limit.maxAmount < 0);
 
@@ -194,7 +230,7 @@ export class ExpenseLimitsSettings {
         }
 
 
-        /** Aggiornamento config */
+        /** Update the configuration with the imported limits */
         const mergedLimits = config.expenseLimits.map(
 
           existingLimit => {
@@ -219,7 +255,7 @@ export class ExpenseLimitsSettings {
         );
 
 
-        /** Creazione config aggiornata */
+        /** Create the updated configuration object */
         const updatedConfig: AppConfig = {
           ...config,
           expenseLimits: mergedLimits
@@ -250,7 +286,14 @@ export class ExpenseLimitsSettings {
   };
 
 
-  /** METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA */
+  /** 
+   * This method builds a FormArray for the expense limits form based on the provided limits array.
+   * It allows dynamic creation of form controls for each expense limit, 
+   * facilitating form management and validation.
+   * 
+   * @param limits The array of expense limits to be used for building the form.
+   * @returns A FormArray containing FormGroup instances for each expense limit.
+   */
   private buildExpenseLimitForm(
     limits: ExpenseLimit[]
   ): FormArray {

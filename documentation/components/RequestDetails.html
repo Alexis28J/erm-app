@@ -151,9 +151,25 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Request Details Component</p>
+<p>This component displays the details of a refund request, including the requested expenses,
+the maximum allowed amounts for each expense category, and the total allowed and requested amounts.
+It also manages focus for the request card and interacts with the relevant services to fetch
+and display the request data.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -381,13 +397,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:50</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L&#39;EFFECT PER IL FOCUS DELLA CARD</p>
+                            <div class="io-description"><p>This constructor initializes the effect that monitors the focusCard signal
+and sets the custom focus target when the card appears in the DOM.</p>
 </div>
                     </td>
                 </tr>
@@ -424,15 +441,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="85"
-                                    class="link-to-prism">src/app/features/employee/request-details/request-details.ts:85</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/features/employee/request-details/request-details.ts:118</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE L&#39;IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA</p>
+                        <div class="io-description"><p>This method returns the maximum allowed amount for a specific expense category.
+It looks up the expense category by name and retrieves its maximum allowed amount.</p>
 </div>
 
                             <div class="io-description">
@@ -444,6 +462,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -458,6 +477,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The name of the expense category.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -467,7 +490,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The maximum allowed amount for the specified category.</p>
+
                             </div>
                 </td>
             </tr>
@@ -506,13 +530,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:59</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:83</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER LA CONFIGURAZIONE DELL&#39;APP</p>
+                    <div class="io-description"><p>Signal for the System configuration</p>
 </div>
                 </td>
             </tr>
@@ -545,13 +569,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:65</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:89</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER LE CATEGORIE DI SPESE</p>
+                    <div class="io-description"><p>Signal for the expense categories</p>
 </div>
                 </td>
             </tr>
@@ -583,13 +607,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:55</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:79</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER IL FOCUS DELLA CARD</p>
+                    <div class="io-description"><p>Signal for the focus card</p>
 </div>
                 </td>
             </tr>
@@ -621,7 +645,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:50</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:74</a></div>
                         </td>
                     </tr>
 
@@ -653,7 +677,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:49</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:73</a></div>
                         </td>
                     </tr>
 
@@ -690,13 +714,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:75</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:102</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>CONVERSIONE DELL&#39;OBSERVABLE IN SIGNAL</p>
+                    <div class="io-description"><p>Conversion of the observable into a signal.
+This signal is read-only and represents the current state of the refund request.</p>
 </div>
                 </td>
             </tr>
@@ -728,13 +753,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:71</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="95" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:95</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>RECUPERO DELL&#39;ID DELLA RICHIESTA DI RIMBORSO</p>
+                    <div class="io-description"><p>Retrieval of the refund request ID</p>
 </div>
                 </td>
             </tr>
@@ -766,13 +791,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:48</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:72</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DEI SERVIZI E RECUPERO DELL&#39;ID DELLA RICHIESTA DI RIMBORSO</p>
+                    <div class="io-description"><p>Injection of services and retrieval of the refund request ID</p>
 </div>
                 </td>
             </tr>
@@ -825,13 +850,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:92</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="131" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:131</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>CALCOLO DELL&#39;IMPORTO CONSENTITO TOTALE</p>
+                    <div class="io-description"><p>This computed signal calculates the total allowed amount for the expenses in the request.
+It iterates over each expense in the request and sums up the maximum allowed amounts
+based on the expense categories.</p>
 </div>
                 </td>
             </tr>
@@ -876,13 +903,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="117" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:117</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="161" class="link-to-prism">src/app/features/employee/request-details/request-details.ts:161</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>CALCOLO DELL&#39;IMPORTO RICHIESTO TOTALE</p>
+                    <div class="io-description"><p>This computed signal calculates the total requested amount for the expenses in the request.
+It iterates over each expense and sums up the requested amounts.</p>
 </div>
                 </td>
             </tr>
@@ -895,24 +923,44 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { afterNextRender, Component, computed, effect, ElementRef, signal, viewChild } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Component, computed, effect,
+  ElementRef, signal, viewChild
+} from &#x27;@angular/core&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { inject } from &#x27;@angular/core&#x27;;
 import { ActivatedRoute } from &#x27;@angular/router&#x27;;
-import { RefundRequestService } from &#x27;../../../core/services/refund-request.service&#x27;;
 import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
-import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
 import { MatProgressSpinnerModule } from &#x27;@angular/material/progress-spinner&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+
+/** Interfaces */
+import { AppConfig } from &#x27;../../../core/interfaces/app-config&#x27;;
+import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
+
+/** Services */
+import { RefundRequestService } from &#x27;../../../core/services/refund-request.service&#x27;;
+import { FocusService } from &#x27;../../../shared/focus-service/focus.service&#x27;;
+
+/** Shared components */
+import { AttachmentList } from &#x27;../../../shared/attachment-list/attachment-list&#x27;;
 import { ProgressBar } from &#x27;../../../shared/progress-bar/progress-bar&#x27;;
 import { TotalProgressBar } from &#x27;../../../shared/total-progress-bar/total-progress-bar&#x27;;
-import { AttachmentList } from &#x27;../../../shared/attachment-list/attachment-list&#x27;;
-import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
-import { AppConfig } from &#x27;../../../core/interfaces/app-config&#x27;;
-import { FocusService } from &#x27;../../../shared/focus-service/focus.service&#x27;;
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Request Details Component
+ *
+ * This component displays the details of a refund request, including the requested expenses,
+ * the maximum allowed amounts for each expense category, and the total allowed and requested amounts.
+ * It also manages focus for the request card and interacts with the relevant services to fetch
+ * and display the request data.
+ */
 
 @Component({
   imports: [CommonModule, MatCardModule, MatIconModule,
@@ -925,15 +973,18 @@ import { FocusService } from &#x27;../../../shared/focus-service/focus.service&#
 })
 export class RequestDetails {
 
-  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L&#x27;EFFECT PER IL FOCUS DELLA CARD */
+  /** 
+   * This constructor initializes the effect that monitors the focusCard signal
+   * and sets the custom focus target when the card appears in the DOM.
+   */
   constructor() {
 
-    /** 2. L&#x27;effect monitora costantemente il Signal &#x27;focusCard&#x27; */
+    /** 2. Effect that monitors the focusCard signal */
     effect(() &#x3D;&gt; {
       const card &#x3D; this.focusCard();
 
-      /** 3. Non appena la card appare nel DOM (diventa diversa da undefined), 
-       * agisce di conseguenza */
+      /** 3. As soon as the card appears in the DOM (becomes different from undefined), 
+       * act accordingly */
       if (card) {
         this.focusService.setCustomTarget(card);
       }
@@ -941,34 +992,37 @@ export class RequestDetails {
 
   }
 
-  /** INIEZIONE DEI SERVIZI E RECUPERO DELL&#x27;ID DELLA RICHIESTA DI RIMBORSO */
+  /** Injection of services and retrieval of the refund request ID */
   private route &#x3D; inject(ActivatedRoute);
   private refundRequestService &#x3D; inject(RefundRequestService);
   private focusService &#x3D; inject(FocusService);
 
 
-  /** SIGNAL PER IL FOCUS DELLA CARD */
-  // 1. Rimuovo .required() -&gt; Ora restituisce ElementRef o undefined 
+  /** 1. Remove .required() -&gt; Now returns ElementRef or undefined */
+  /** Signal for the focus card */
   private focusCard &#x3D; viewChild&lt;ElementRef&lt;HTMLElement&gt;&gt;(&#x27;focusCard&#x27;);
 
 
-  /** SIGNAL PER LA CONFIGURAZIONE DELL&#x27;APP */
+  /** Signal for the System configuration */
   config &#x3D; signal&lt;AppConfig&gt;(
     this.route.snapshot.data[&#x27;config&#x27;]
   )
 
 
-  /** SIGNAL PER LE CATEGORIE DI SPESE */
+  /** Signal for the expense categories */
   expenseCategories &#x3D; computed(() &#x3D;&gt;
     this.config().expenseLimits
   )
 
 
-  /** RECUPERO DELL&#x27;ID DELLA RICHIESTA DI RIMBORSO */
+  /** Retrieval of the refund request ID */
   private requestId &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;);
 
 
-  /** CONVERSIONE DELL&#x27;OBSERVABLE IN SIGNAL */
+  /** 
+   * Conversion of the observable into a signal.
+   * This signal is read-only and represents the current state of the refund request.
+  */
   request &#x3D; toSignal&lt;RefundRequest | null&gt;(
     this.refundRequestService
       .getRequestById(this.requestId!),
@@ -978,14 +1032,26 @@ export class RequestDetails {
   );
 
 
-  /** METODO PER OTTENERE L&#x27;IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA */
+  /**  
+   * This method returns the maximum allowed amount for a specific expense category.
+   * It looks up the expense category by name and retrieves its maximum allowed amount.
+   * 
+   * @param categoryName The name of the expense category.
+   * @returns The maximum allowed amount for the specified category.
+  */
   getMaxAmount(categoryName: string): number {
     return this.expenseCategories()
       .find(c &#x3D;&gt; c.name &#x3D;&#x3D;&#x3D; categoryName)?.maxAmount ?? 0;
   }
 
 
-  /** CALCOLO DELL&#x27;IMPORTO CONSENTITO TOTALE */
+  /** 
+   * This computed signal calculates the total allowed amount for the expenses in the request.
+   * It iterates over each expense in the request and sums up the maximum allowed amounts 
+   * based on the expense categories.
+   * 
+   * @returns The total allowed amount for the expenses in the request.
+   */
   readonly totalAllowedAmount &#x3D; computed(() &#x3D;&gt; {
 
     const request &#x3D; this.request();
@@ -1010,7 +1076,12 @@ export class RequestDetails {
   });
 
 
-  /** CALCOLO DELL&#x27;IMPORTO RICHIESTO TOTALE */
+  /** 
+   * This computed signal calculates the total requested amount for the expenses in the request.
+   * It iterates over each expense and sums up the requested amounts.
+   * 
+   * @returns The total requested amount for the expenses in the request.
+   */
   readonly totalRequestedAmount &#x3D; computed(() &#x3D;&gt; {
 
     const request &#x3D; this.request();
@@ -1030,7 +1101,7 @@ export class RequestDetails {
 
 
 
-// VS Code Counter: 82 code lines (30/10/2026)
+// VS Code Counter: 85 code lines (04/12/2026)
 
 
 

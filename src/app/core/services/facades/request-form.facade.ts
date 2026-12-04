@@ -1,11 +1,19 @@
+/** Angular modules */
 import { computed, inject, Injectable } from '@angular/core';
 import { FormArray, FormBuilder, Validators } from '@angular/forms';
-import { AttachmentService } from '../attachment.service';
-import { Expense } from '../../interfaces/expense';
 import { toSignal } from '@angular/core/rxjs-interop';
+
+/** RXJS */
 import { startWith } from 'rxjs';
+
+/** Services */
+import { AttachmentService } from '../attachment.service';
 import { ConfigService } from '../config-service';
 
+/** Interfaces */
+import { Expense } from '../../interfaces/expense';
+
+////////////////////////////////////////////////////////////////////////////////////////////
 
 /**
  * Shared facade responsible for managing the refund request form.
@@ -20,23 +28,19 @@ import { ConfigService } from '../config-service';
  * for form management.
  */
 
-
 @Injectable({
     providedIn: 'root'
 })
 
 export class RequestFormFacade {
 
-    /** INIEZIONE DELLE DIPENDENZE */
+    /** Injection of required services */
     private fb = inject(FormBuilder);
     private configService = inject(ConfigService);
     private attachmentService = inject(AttachmentService);
 
 
-    /** VARIABILE CHE RAPPRESENTA IL FORM REATTIVO PER LA RICHIESTA DI RIMBORSO */
-    /** 
-     * Main reactive form used to create and edit refund requests.
-     * */
+    /** Main reactive form used to create and edit refund requests. */
     readonly requestForm = this.fb.group({
         referenceMonth: ['', Validators.required],
         noteEmployee: [''],
@@ -44,9 +48,9 @@ export class RequestFormFacade {
     });
 
 
-    /** GETTER PER L'ARRAY DELLE SPESE DEL FORM */
     /** 
-     * Returns the expenses FormArray contained in the request form.
+     * This getter returns the expenses FormArray contained in the request form.
+     * 
      * @returns FormArray of expenses (each representing a single expense).
     */
     get expenses(): FormArray {
@@ -54,9 +58,8 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PRIVATO PER CREARE UN FORM GROUP PER UNA SINGOLA SPESA */
     /**
-     * Creates a FormGroup representing a single expense. 
+     * This method creates a FormGroup representing a single expense. 
      * 
      * Existing values are used when populating the form with an existing expense,
      * otherwise default values are assigned.
@@ -79,9 +82,8 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER AGGIUNGERE UNA NUOVA SPESA AL FORM */
     /**
-     * Adds a new empty expense to the form.
+     * This method adds a new empty expense to the form.
      */
     addExpense(): void {
         this.expenses.push(
@@ -90,9 +92,8 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER RIMUOVERE UNA SPESA DAL FORM */
     /**
-     * Removes an expense form the form.
+     * This method removes an expense from the form.
      * 
      * @param index Position of the expense to remove.
      */
@@ -101,11 +102,10 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER POPOLARE LE SPESE NEL FORM */
     /**
-     * Replaces all current expenses with the provided list of expenses.
+     * This method replaces all current expenses with the provided list of expenses.
      * 
-     * Using when loading an existing request.
+     * This is used when loading an existing request.
      * 
      * @param expenses List of expenses to populate the form with.
      */
@@ -125,9 +125,9 @@ export class RequestFormFacade {
     }
 
 
-    /** SIGNAL PER TENERE TRACCIA DEI VALORI DELLE SPESE (IMPORTO RICHIESTO, CATEGORIA, ETC.) */
     /**
-     * Signal that contains and tracks the current values of the expenses in the form.
+     * This signal contains and tracks the current values of the expenses in the form.
+     * It's read-only and reflects the current state of the expenses in the form.
      */
     readonly expensesValue = toSignal(
         this.expenses.valueChanges.pipe(
@@ -139,9 +139,8 @@ export class RequestFormFacade {
     );
 
 
-    /** SIGNAL PER LA CONFIGURAZIONE DELL'APPLICAZIONE */
     /**
-     * Signal that contains the current configuration of the application 
+     * This signal contains the current configuration of the application 
      * loaded from the config service.
      * 
      * When the configuration changes, this signal will automatically update.
@@ -149,10 +148,9 @@ export class RequestFormFacade {
     readonly config = this.configService.config;
 
 
-    /** COMPUTED DELLE CATEGORIE DI SPESA */
     /**
-     * Computed signal that returns the list of limits for each expense category.
-     * Reflects the current expense limits based on the configuration.
+     * This computed signal returns the list of limits for each expense category.
+     * It reflects the current expense limits based on the configuration.
      * 
      * If no expense limits are defined or available, it will return an empty array.
      */
@@ -161,9 +159,8 @@ export class RequestFormFacade {
     );
 
 
-    /** COMPUTED PER OTTENERE I DATI DI PROGRESSO DELLE SPESE (CATEGORIA E IMPORTO RICHIESTO) */
     /**
-     * Computed signal that returns the progress data for each expense.
+     * This computed signal returns the progress data for each expense.
      * Each entry i.e., each item in the array, represents an expense with its category 
      * and the requested amount.
      */
@@ -178,9 +175,8 @@ export class RequestFormFacade {
     );
 
 
-    /** COMPUTED PER OTTENERE L'IMPORTO TOTALE RICHIESTO PER LE SPESE */
     /**
-     * Computed signal that calculates the total requested amount for all expenses.
+     * This computed signal calculates the total requested amount for all expenses.
      * Returns the sum of all requested amounts for the expenses.
      */
     readonly totalRequestedAmount = computed(
@@ -196,11 +192,8 @@ export class RequestFormFacade {
     );
 
 
-    /** COMPUTED PER OTTENERE L'IMPORTO MASSIMO CONSENTITO PER LE SPESE 
-     * (SOMMA DEI MASSIMI PER CATEGORIA O TOTALE MASSIMO CONSENTITO)
-     */
     /** 
-     * Computed signal that calculates the maximum reimbursable amount 
+     * This computed signal calculates the maximum reimbursable amount 
      * according to configured expense limits.
      */
     readonly totalAllowedAmount = computed(
@@ -220,10 +213,9 @@ export class RequestFormFacade {
     );
 
 
-    /** METODO PER VALIDARE IL FORM (CONTROLLA CHE TUTTI I CAMPI RICHIESTI SIANO COMPILATI E CHE CI SIA ALMENO UNA SPESA) */
     /**
-     * Validates the refund request form.
-     * Checks that all required fields are filled and that there is at least one expense added.
+     * This method validates the refund request form.
+     * It checks that all required fields are filled and that there is at least one expense added.
      * 
      * @returns Validation error message if the form is invalid, otherwise null.
      */
@@ -243,9 +235,10 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER GESTIRE LA SELEZIONE DEI FILE ALLEGATI PER LE SPESE */
     /**
-     * Converts uploaded files into attachments and associates them with the specified expense.
+     * This method converts uploaded files into attachments and associates them with 
+     * the specified expense.
+     * 
      * @param event File input change event containing the selected files.
      * @param expendeIndex Target expense index to associate the attachments with.
      */
@@ -277,9 +270,8 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER RIMUOVERE UN FILE ALLEGATO (PER OGNI SINGOLA SPESA) */
     /**
-     * Removes an attachment from the specified expense.
+     * This method removes an attachment from the specified expense.
      * 
      * @param expenseIndex Index of the expense from which to remove the attachment.
      * @param attachmentIndex Index of the attachment to be removed.

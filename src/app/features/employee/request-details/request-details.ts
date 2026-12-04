@@ -1,21 +1,42 @@
-import { afterNextRender, Component, computed, effect, ElementRef, signal, viewChild } from '@angular/core';
+/** Angular and Material Design modules */
+import {
+  Component, computed, effect,
+  ElementRef, signal, viewChild
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { RefundRequestService } from '../../../core/services/refund-request.service';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RefundRequest } from '../../../core/interfaces/refund-request';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
+
+/** Interfaces */
+import { AppConfig } from '../../../core/interfaces/app-config';
+import { RefundRequest } from '../../../core/interfaces/refund-request';
+
+/** Services */
+import { RefundRequestService } from '../../../core/services/refund-request.service';
+import { FocusService } from '../../../shared/focus-service/focus.service';
+
+/** Shared components */
+import { AttachmentList } from '../../../shared/attachment-list/attachment-list';
 import { ProgressBar } from '../../../shared/progress-bar/progress-bar';
 import { TotalProgressBar } from '../../../shared/total-progress-bar/total-progress-bar';
-import { AttachmentList } from '../../../shared/attachment-list/attachment-list';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { AppConfig } from '../../../core/interfaces/app-config';
-import { FocusService } from '../../../shared/focus-service/focus.service';
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Request Details Component
+ *
+ * This component displays the details of a refund request, including the requested expenses,
+ * the maximum allowed amounts for each expense category, and the total allowed and requested amounts.
+ * It also manages focus for the request card and interacts with the relevant services to fetch
+ * and display the request data.
+ */
 
 @Component({
   imports: [CommonModule, MatCardModule, MatIconModule,
@@ -28,15 +49,18 @@ import { FocusService } from '../../../shared/focus-service/focus.service';
 })
 export class RequestDetails {
 
-  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA L'EFFECT PER IL FOCUS DELLA CARD */
+  /** 
+   * This constructor initializes the effect that monitors the focusCard signal
+   * and sets the custom focus target when the card appears in the DOM.
+   */
   constructor() {
 
-    /** 2. L'effect monitora costantemente il Signal 'focusCard' */
+    /** 2. Effect that monitors the focusCard signal */
     effect(() => {
       const card = this.focusCard();
 
-      /** 3. Non appena la card appare nel DOM (diventa diversa da undefined), 
-       * agisce di conseguenza */
+      /** 3. As soon as the card appears in the DOM (becomes different from undefined), 
+       * act accordingly */
       if (card) {
         this.focusService.setCustomTarget(card);
       }
@@ -44,34 +68,37 @@ export class RequestDetails {
 
   }
 
-  /** INIEZIONE DEI SERVIZI E RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO */
+  /** Injection of services and retrieval of the refund request ID */
   private route = inject(ActivatedRoute);
   private refundRequestService = inject(RefundRequestService);
   private focusService = inject(FocusService);
 
 
-  /** SIGNAL PER IL FOCUS DELLA CARD */
-  // 1. Rimuovo .required() -> Ora restituisce ElementRef o undefined 
+  /** 1. Remove .required() -> Now returns ElementRef or undefined */
+  /** Signal for the focus card */
   private focusCard = viewChild<ElementRef<HTMLElement>>('focusCard');
 
 
-  /** SIGNAL PER LA CONFIGURAZIONE DELL'APP */
+  /** Signal for the System configuration */
   config = signal<AppConfig>(
     this.route.snapshot.data['config']
   )
 
 
-  /** SIGNAL PER LE CATEGORIE DI SPESE */
+  /** Signal for the expense categories */
   expenseCategories = computed(() =>
     this.config().expenseLimits
   )
 
 
-  /** RECUPERO DELL'ID DELLA RICHIESTA DI RIMBORSO */
+  /** Retrieval of the refund request ID */
   private requestId = this.route.snapshot.paramMap.get('id');
 
 
-  /** CONVERSIONE DELL'OBSERVABLE IN SIGNAL */
+  /** 
+   * Conversion of the observable into a signal.
+   * This signal is read-only and represents the current state of the refund request.
+  */
   request = toSignal<RefundRequest | null>(
     this.refundRequestService
       .getRequestById(this.requestId!),
@@ -81,14 +108,26 @@ export class RequestDetails {
   );
 
 
-  /** METODO PER OTTENERE L'IMPORTO MASSIMO PER UNA CATEGORIA SPECIFICA */
+  /**  
+   * This method returns the maximum allowed amount for a specific expense category.
+   * It looks up the expense category by name and retrieves its maximum allowed amount.
+   * 
+   * @param categoryName The name of the expense category.
+   * @returns The maximum allowed amount for the specified category.
+  */
   getMaxAmount(categoryName: string): number {
     return this.expenseCategories()
       .find(c => c.name === categoryName)?.maxAmount ?? 0;
   }
 
 
-  /** CALCOLO DELL'IMPORTO CONSENTITO TOTALE */
+  /** 
+   * This computed signal calculates the total allowed amount for the expenses in the request.
+   * It iterates over each expense in the request and sums up the maximum allowed amounts 
+   * based on the expense categories.
+   * 
+   * @returns The total allowed amount for the expenses in the request.
+   */
   readonly totalAllowedAmount = computed(() => {
 
     const request = this.request();
@@ -113,7 +152,12 @@ export class RequestDetails {
   });
 
 
-  /** CALCOLO DELL'IMPORTO RICHIESTO TOTALE */
+  /** 
+   * This computed signal calculates the total requested amount for the expenses in the request.
+   * It iterates over each expense and sums up the requested amounts.
+   * 
+   * @returns The total requested amount for the expenses in the request.
+   */
   readonly totalRequestedAmount = computed(() => {
 
     const request = this.request();
@@ -133,7 +177,7 @@ export class RequestDetails {
 
 
 
-// VS Code Counter: 82 code lines (30/10/2026)
+// VS Code Counter: 85 code lines (04/12/2026)
 
 
 

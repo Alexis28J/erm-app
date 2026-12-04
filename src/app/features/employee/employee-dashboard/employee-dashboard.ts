@@ -1,11 +1,29 @@
+/** Angular and Material Design modules */
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../../core/services/auth.service';
-import { RouterLink } from '@angular/router';
-import { User } from '../../../core/interfaces/user';
 import { MatAnchor } from "@angular/material/button";
-import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardSubtitle } from "@angular/material/card";
 import { MatIconModule } from "@angular/material/icon";
+import { RouterLink } from '@angular/router';
+import {
+  MatCard, MatCardHeader, MatCardTitle,
+  MatCardContent, MatCardSubtitle
+} from "@angular/material/card";
+
+/** Services */
+import { AuthService } from '../../../core/services/auth.service';
+
+/** Interfaces */
+import { User } from '../../../core/interfaces/user';
+
+/** Translation pipe */
 import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
+
+//////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee dashboard component for displaying the current user's information 
+ * and providing navigation options.
+ * It uses the authentication service to retrieve the current user.
+ */
 
 @Component({
   imports: [MatAnchor, MatCard, MatCardHeader,
@@ -15,17 +33,18 @@ import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
   styleUrls: ['./employee-dashboard.scss'],
   templateUrl: './employee-dashboard.html',
 })
+
 export class EmployeeDashboard {
 
-  /** INIEZIONI DELLE DIPENDENZE */
+  /** Injection of the authentication service */
   private authService = inject(AuthService);
 
 
-  /** UTENTE CORRENTE */
+  /** Variable to store the current user retrieved from the authentication service */
   currentUser: User | null = this.authService.getCurrentUser();
 
 }
 
 
 
-// VS Code counter: 20 code lines (13/11/2026)
+// VS Code counter: 23 code lines (04/12/2026)

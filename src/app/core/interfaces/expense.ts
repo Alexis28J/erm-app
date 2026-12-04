@@ -4,6 +4,7 @@ import { ExpenseCategoryName } from './enum';
  * Interface definitions for expenses and expense attachments.
  * 
  * ExpenseAttachment: Represents a file attached to an expense.
+ * 
  * Expense: Represents an employee's expense with details such as category, date, 
  * description, amounts, and attachments.
  */

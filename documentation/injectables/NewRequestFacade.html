@@ -148,6 +148,22 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Facade responsible for creating new refund requests.</p>
+<p>This facade coordinates:</p>
+<ul>
+<li>managing request creation</li>
+<li>validating the request form before submission</li>
+<li>saving drafts of the request</li>
+<li>submitting the request for approval</li>
+</ul>
+<p>It acts as an intermediary between the component and the underlying services.
+i.e., it handles the business logic while the component focuses on the UI.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -277,15 +293,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="23"
-                                    class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:23</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="52"
+                                    class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:52</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PRIVATO PER COSTRUIRE LA RICHIESTA DI RIMBORSO</p>
+                        <div class="io-description"><p>Builds a new RefundRequest object from the current form values.
+The authenticated user is automatically assigned as the request owner.</p>
 </div>
 
                             <div class="io-description">
@@ -297,6 +314,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -311,6 +329,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Target request status.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -320,7 +342,15 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>New RefundRequest object.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error when the user is not found.</p>
+</li>
+                                </ul>
                             </div>
                 </td>
             </tr>
@@ -346,21 +376,26 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="66"
-                                    class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:66</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="100"
+                                    class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:100</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER SALVARE LA BOZZA DELLA RICHIESTA DI RIMBORSO</p>
+                        <div class="io-description"><p>Creates a new refund request in &quot;draft&quot; status.
+Draft requests can be modified later before submission.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Observable returned by the refund request service.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -385,21 +420,27 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="76"
-                                    class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:76</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="116"
+                                    class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:116</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER INVIARE LA RICHIESTA DI RIMBORSO</p>
+                        <div class="io-description"><p>Validates and submits a new refund request.</p>
+<p>If validation succeeds, the request is created (stored) with &quot;pending&quot; status
+and becomes available for approval workflow.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Observable returned by the refund request service.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -436,7 +477,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:40</a></div>
                         </td>
                     </tr>
 
@@ -468,13 +509,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:39</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Injection of required services</p>
 </div>
                 </td>
             </tr>
@@ -506,7 +547,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/core/services/facades/new-request.facade.ts:41</a></div>
                         </td>
                     </tr>
 
@@ -520,13 +561,34 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { inject, Injectable } from &#x27;@angular/core&#x27;;
+
+/** RxJS */
+import { throwError } from &#x27;rxjs&#x27;;
+
+/** Services */
 import { RequestFormFacade } from &#x27;./request-form.facade&#x27;;
 import { AuthService } from &#x27;../auth.service&#x27;;
 import { RefundRequestService } from &#x27;../refund-request.service&#x27;;
+
+/** Interfaces */
 import { RefundRequest } from &#x27;../../interfaces/refund-request&#x27;;
 import { RequestStatus } from &#x27;../../interfaces/enum&#x27;;
 import { Expense } from &#x27;../../interfaces/expense&#x27;;
-import { throwError } from &#x27;rxjs&#x27;;
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Facade responsible for creating new refund requests.
+ * 
+ * This facade coordinates:
+ * - managing request creation
+ * - validating the request form before submission
+ * - saving drafts of the request
+ * - submitting the request for approval
+ * 
+ * It acts as an intermediary between the component and the underlying services. 
+ * i.e., it handles the business logic while the component focuses on the UI.
+ */
 
 @Injectable({
     providedIn: &#x27;root&#x27;
@@ -534,13 +596,20 @@ import { throwError } from &#x27;rxjs&#x27;;
 
 export class NewRequestFacade {
 
-    /** INIEZIONE DELLE DIPENDENZE */
+    /** Injection of required services */
     readonly formFacade &#x3D; inject(RequestFormFacade);
     private authService &#x3D; inject(AuthService);
     private refundRequestService &#x3D; inject(RefundRequestService);
 
 
-    /** METODO PRIVATO PER COSTRUIRE LA RICHIESTA DI RIMBORSO */
+    /**
+     * Builds a new RefundRequest object from the current form values.
+     * The authenticated user is automatically assigned as the request owner.
+     * 
+     * @param status Target request status.
+     * @returns New RefundRequest object.
+     * @throws Error when the user is not found.
+     */
     private buildRequest(
         status: RequestStatus
     ): RefundRequest {
@@ -583,7 +652,12 @@ export class NewRequestFacade {
     }
 
 
-    /** METODO PER SALVARE LA BOZZA DELLA RICHIESTA DI RIMBORSO */
+    /** 
+     * Creates a new refund request in &quot;draft&quot; status.
+     * Draft requests can be modified later before submission.
+     * 
+     * @returns Observable returned by the refund request service.
+     */
     saveDraft() {
 
         const request &#x3D; this.buildRequest(RequestStatus.DRAFT);
@@ -593,7 +667,13 @@ export class NewRequestFacade {
     }
 
 
-    /** METODO PER INVIARE LA RICHIESTA DI RIMBORSO */
+    /** Validates and submits a new refund request.
+     * 
+     * If validation succeeds, the request is created (stored) with &quot;pending&quot; status
+     * and becomes available for approval workflow.
+     * 
+     * @returns Observable returned by the refund request service.
+     */
     submitRequest() {
 
         const validationError &#x3D; this.formFacade.validateForm();

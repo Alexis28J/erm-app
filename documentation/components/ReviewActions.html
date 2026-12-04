@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Review Actions component is a Request detail sub-component that handles the display
+and management of review actions related to a refund request.
+It provides buttons and triggers for actions like approving, rejecting, starting,
+or exiting the review process.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -335,9 +350,19 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:19</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:34</a></div>
                             </td>
                         </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Inputs for the Review Actions component</p>
+<ul>
+<li>request: The RefundRequest object containing the request details</li>
+<li>reviewMode: Boolean indicating if the component is in review mode</li>
+</ul>
+</div>
+                    </td>
+                </tr>
             </tbody>
         </table>
         <table class="table table-sm table-bordered">
@@ -361,7 +386,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:21</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:36</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -386,9 +411,21 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:26</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:47</a></div>
                             </td>
                         </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Outputs for the Review Actions component</p>
+<ul>
+<li>approve: Event emitted when the approve action is triggered</li>
+<li>reject: Event emitted when the reject action is triggered</li>
+<li>startReview: Event emitted when the start review action is triggered</li>
+<li>exitReview: Event emitted when the exit review action is triggered</li>
+</ul>
+</div>
+                    </td>
+                </tr>
             </tbody>
         </table>
         <table class="table table-sm table-bordered">
@@ -407,7 +444,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:32</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:53</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -428,7 +465,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:28</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:49</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -449,7 +486,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:30</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/features/hr/request-detail/review-actions/review-actions.ts:51</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -468,9 +505,19 @@
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
-import { RefundRequest } from &#x27;../../../../core/interfaces/refund-request&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
 
+/** Interfaces */
+import { RefundRequest } from &#x27;../../../../core/interfaces/refund-request&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Review Actions component is a Request detail sub-component that handles the display 
+ * and management of review actions related to a refund request.
+ * It provides buttons and triggers for actions like approving, rejecting, starting, 
+ * or exiting the review process.
+ */
 
 @Component({
   imports: [CommonModule, MatButtonModule, MatIconModule, RouterLink],
@@ -480,14 +527,24 @@ import { RouterLink } from &#x27;@angular/router&#x27;;
 })
 export class ReviewActions {
 
-  // INPUTS 
+  /**
+   * Inputs for the Review Actions component
+   * - request: The RefundRequest object containing the request details
+   * - reviewMode: Boolean indicating if the component is in review mode
+   */
 
   request &#x3D; input.required&lt;RefundRequest&gt;();
 
   reviewMode &#x3D; input.required&lt;boolean&gt;();
 
 
-  // OUTPUTS 
+  /**
+   * Outputs for the Review Actions component
+   * - approve: Event emitted when the approve action is triggered
+   * - reject: Event emitted when the reject action is triggered
+   * - startReview: Event emitted when the start review action is triggered
+   * - exitReview: Event emitted when the exit review action is triggered
+   */
 
   approve &#x3D; output&lt;void&gt;();
 

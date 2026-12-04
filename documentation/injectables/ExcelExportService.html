@@ -148,6 +148,14 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service for exporting data to Excel files within the application.
+It provides methods for exporting refund requests and employee data to Excel format.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -223,15 +231,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="108"
-                                    class="link-to-prism">src/app/core/services/excel-export.service.ts:108</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">src/app/core/services/excel-export.service.ts:133</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL</p>
+                        <div class="io-description"><p>This method exports the list of employees to an Excel file.
+The exported file includes employee details such as name, surname, email,
+and active status.</p>
 </div>
 
                             <div class="io-description">
@@ -243,6 +253,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -257,6 +268,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The list of users to be exported.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -292,15 +307,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/app/core/services/excel-export.service.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/app/core/services/excel-export.service.ts:32</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL</p>
+                        <div class="io-description"><p>This method exports the refund requests to an Excel file, including request details
+like employee (who made the request), reference month, status, requested amount,
+approved amount, creation date, and last update date.</p>
 </div>
 
                             <div class="io-description">
@@ -312,6 +329,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -326,6 +344,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The list of refund requests to be exported.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>users</td>
@@ -338,6 +360,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The list of users to match with the refund requests.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -361,9 +387,20 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+
+/** Interfaces */
 import { RefundRequest } from &#x27;../interfaces/refund-request&#x27;;
 import { User } from &#x27;../interfaces/user&#x27;;
+
+/** SheetJS (XLSX) library for Excel file manipulation */
 import * as XLSX from &#x27;xlsx&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Service for exporting data to Excel files within the application.
+ * It provides methods for exporting refund requests and employee data to Excel format.
+ */
 
 @Injectable({
     providedIn: &#x27;root&#x27;
@@ -371,7 +408,14 @@ import * as XLSX from &#x27;xlsx&#x27;;
 
 export class ExcelExportService {
 
-    /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
+    /**
+     * This method exports the refund requests to an Excel file, including request details 
+     * like employee (who made the request), reference month, status, requested amount, 
+     * approved amount, creation date, and last update date.
+     * 
+     * @param requests The list of refund requests to be exported.
+     * @param users The list of users to match with the refund requests.
+     */
     exportRequests(requests: RefundRequest[], users: User[]): void {
 
         const data &#x3D; requests.map(request &#x3D;&gt; {
@@ -400,14 +444,14 @@ export class ExcelExportService {
             }
         })
 
-        /** 2. Creo un foglio di lavoro (worksheet) a partire dai dati */
+        /** 2. It creates a worksheet from the data */
         const worksheet &#x3D; XLSX.utils.json_to_sheet(data);
 
-        /** 2.1. Ottengo l&#x27;intervallo di celle del foglio di lavoro */
+        /** 2.1. It gets the range of cells in the worksheet */
         const range &#x3D; XLSX.utils.decode_range(worksheet[&#x27;!ref&#x27;]!);
 
 
-        /** Colonna D &#x3D; RequestedAmount */
+        /** Column D &#x3D; RequestedAmount */
         for (let row &#x3D; 1; row &lt;&#x3D; range.e.r; row++) {
             const cell &#x3D; worksheet[XLSX.utils.encode_cell({ r: row, c: 3 })];
 
@@ -418,7 +462,7 @@ export class ExcelExportService {
         }
 
 
-        /** Colonna E &#x3D; ApprovedAmount */
+        /** Column E &#x3D; ApprovedAmount */
         for (let row &#x3D; 1; row &lt;&#x3D; range.e.r; row++) {
             const cell &#x3D; worksheet[XLSX.utils.encode_cell({ r: row, c: 4 })];
 
@@ -428,11 +472,12 @@ export class ExcelExportService {
             }
         }
 
-        /** In sintesi, nel punto 2.1 ottengo l&#x27;intervallo (range) di celle effettivamente utilizzate. 
-         * Questo mi permette di iterare sulle righe corrette e formattare le colonne D e E come numeri con due decimali e simbolo dell&#x27;euro.
+        /** In summary, at point 2.1 I get the range of cells actually used. 
+         * This allows me to iterate over the correct rows and format columns D and E as numbers with two decimals and the euro symbol.
          */
 
 
+        /** 2.2. It sets the column widths for the worksheet */
         worksheet[&#x27;!cols&#x27;] &#x3D; [
             { wch: 30 },
             { wch: 20 },
@@ -443,21 +488,20 @@ export class ExcelExportService {
             { wch: 25 }
         ]
 
-        /** 3. Creo un nuovo workbook (cartella di lavoro) */
+        /** 3. It creates a new workbook */
         const workbook &#x3D; XLSX.utils.book_new();
 
-        /** 4. Aggiungo il foglio di lavoro al workbook */
+        /** 4. It adds the worksheet to the workbook */
         XLSX.utils.book_append_sheet(
             workbook,
             worksheet,
             &#x27;Requests&#x27;
         );
 
-
-        /** 5. Creo il nome del file Excel basato sulla data corrente */
+        /** 5. It creates the Excel file name based on the current date */
         const fileName &#x3D; &#x60;refund-request-${new Date().toISOString().slice(0, 10)}.xlsx&#x60;;
 
-        /** 6. Scrivo il workbook su un file Excel */
+        /** 6. It writes the workbook to an Excel file */
         XLSX.writeFile(
             workbook,
             fileName
@@ -466,7 +510,13 @@ export class ExcelExportService {
     }
 
 
-    /** METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL */
+    /**
+     * This method exports the list of employees to an Excel file. 
+     * The exported file includes employee details such as name, surname, email, 
+     * and active status.
+     * 
+     * @param users The list of users to be exported.
+     */
     exportEmployees(users: User[]): void {
         const data &#x3D; users.map(user &#x3D;&gt; ({
             Name: user.name,
@@ -475,8 +525,10 @@ export class ExcelExportService {
             Active: user.active ? &#x27;Active&#x27; : &#x27;Inactive&#x27;
         }));
 
+        /** It creates a worksheet from the employee data */
         const worksheet &#x3D; XLSX.utils.json_to_sheet(data);
 
+        /** It sets the column widths for the worksheet */
         worksheet[&#x27;!cols&#x27;] &#x3D; [
             { wch: 20 },
             { wch: 20 },
@@ -484,6 +536,7 @@ export class ExcelExportService {
             { wch: 15 }
         ]
 
+        /** It creates a new workbook and adds the worksheet to it */
         const workbook &#x3D; XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(
             workbook,
@@ -492,7 +545,10 @@ export class ExcelExportService {
         );
 
 
+        /** It creates the Excel file name based on the current date */
         const fileName &#x3D; &#x60;employee-list-${new Date().toISOString().slice(0, 10)}.xlsx&#x60;;
+
+        /** It writes the workbook to an Excel file */
         XLSX.writeFile(
             workbook,
             fileName

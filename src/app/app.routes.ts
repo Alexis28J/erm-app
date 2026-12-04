@@ -11,6 +11,14 @@ import { ExpenseLimitsSettings } from './features/hr/expense-limits-settings/exp
 import { UserManagement } from './features/hr/user-management/user-management';
 import { requestResolver } from './resolvers/request-resolver';
 
+
+/**
+ * These are the main routes for the J-ERM application, including areas for employees and HR users.
+ * Each route may include guards, resolvers, and child routes specific to the user's role.
+ * The role of the user determines which routes and components are accessible.
+ */
+
+
 export const routes: Routes = [
 
     {

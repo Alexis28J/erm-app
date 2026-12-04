@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>HR Dashboard component
+This component represents the HR dashboard view.
+It offers an overview of HR-related information and functionalities.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -346,7 +360,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/features/hr/hr-dashboard/hr-dashboard.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/hr/hr-dashboard/hr-dashboard.ts:40</a></div>
                         </td>
                     </tr>
 
@@ -383,13 +397,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/features/hr/hr-dashboard/hr-dashboard.ts:26</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/features/hr/hr-dashboard/hr-dashboard.ts:48</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>VARIABILE CHE CONTIENE L&#39;UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE)</p>
+                    <div class="io-description"><p>Current logged-in user
+This property holds the currently logged-in user obtained
+from the authentication service.</p>
 </div>
                 </td>
             </tr>
@@ -403,14 +419,31 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
-import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
-import { User } from &#x27;../../../core/interfaces/user&#x27;;
 import { MatAnchor } from &quot;@angular/material/button&quot;;
-import { MatCardModule, MatCardHeader, MatCardTitle, MatCardContent } from &quot;@angular/material/card&quot;;
+import {
+  MatCardModule, MatCardHeader,
+  MatCardTitle, MatCardContent
+} from &quot;@angular/material/card&quot;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+
+/** Services */
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
+
+/** Interfaces */
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+
+/** Pipes */
 import { TranslatePipe } from &#x27;../../../shared/pipes/translate-pipe&#x27;;
+
+/////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * HR Dashboard component
+ * This component represents the HR dashboard view.
+ * It offers an overview of HR-related information and functionalities.
+ */
 
 @Component({
   imports: [MatAnchor, MatCardModule, MatCardHeader,
@@ -426,14 +459,18 @@ export class HrDashboard {
   private authService &#x3D; inject(AuthService);
 
 
-  /** VARIABILE CHE CONTIENE L&#x27;UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) */
+  /** 
+   * Current logged-in user
+   * This property holds the currently logged-in user obtained 
+   * from the authentication service.
+  */
   currentUser: User | null &#x3D; this.authService.getCurrentUser();
 
 }
 
 
 
-// VS Code Counter: 21 code lines (13/11/2026)
+// VS Code Counter: 24 code lines (04/12/2026)
 </code></pre>
     </div>
 

@@ -1,14 +1,19 @@
+/** Angular Modules */
 import { Injectable } from '@angular/core';
+
+/** Interfaces */
 import { RefundRequest } from '../interfaces/refund-request';
 import { User } from '../interfaces/user';
+
+/** SheetJS (XLSX) library for Excel file manipulation */
 import * as XLSX from 'xlsx';
 
+//////////////////////////////////////////////////////////////////////////////////////////////
 
 /**
  * Service for exporting data to Excel files within the application.
  * It provides methods for exporting refund requests and employee data to Excel format.
  */
-
 
 @Injectable({
     providedIn: 'root'
@@ -16,11 +21,11 @@ import * as XLSX from 'xlsx';
 
 export class ExcelExportService {
 
-    /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
     /**
-     * Exports the refund requests to an Excel file, including request details 
-     * like employee (who made the request), reference month, status, requested amount, approved amount, 
-     * creation date, and last update date.
+     * This method exports the refund requests to an Excel file, including request details 
+     * like employee (who made the request), reference month, status, requested amount, 
+     * approved amount, creation date, and last update date.
+     * 
      * @param requests The list of refund requests to be exported.
      * @param users The list of users to match with the refund requests.
      */
@@ -52,14 +57,14 @@ export class ExcelExportService {
             }
         })
 
-        /** 2. Creo un foglio di lavoro (worksheet) a partire dai dati */
+        /** 2. It creates a worksheet from the data */
         const worksheet = XLSX.utils.json_to_sheet(data);
 
-        /** 2.1. Ottengo l'intervallo di celle del foglio di lavoro */
+        /** 2.1. It gets the range of cells in the worksheet */
         const range = XLSX.utils.decode_range(worksheet['!ref']!);
 
 
-        /** Colonna D = RequestedAmount */
+        /** Column D = RequestedAmount */
         for (let row = 1; row <= range.e.r; row++) {
             const cell = worksheet[XLSX.utils.encode_cell({ r: row, c: 3 })];
 
@@ -70,7 +75,7 @@ export class ExcelExportService {
         }
 
 
-        /** Colonna E = ApprovedAmount */
+        /** Column E = ApprovedAmount */
         for (let row = 1; row <= range.e.r; row++) {
             const cell = worksheet[XLSX.utils.encode_cell({ r: row, c: 4 })];
 
@@ -80,11 +85,12 @@ export class ExcelExportService {
             }
         }
 
-        /** In sintesi, nel punto 2.1 ottengo l'intervallo (range) di celle effettivamente utilizzate. 
-         * Questo mi permette di iterare sulle righe corrette e formattare le colonne D e E come numeri con due decimali e simbolo dell'euro.
+        /** In summary, at point 2.1 I get the range of cells actually used. 
+         * This allows me to iterate over the correct rows and format columns D and E as numbers with two decimals and the euro symbol.
          */
 
 
+        /** 2.2. It sets the column widths for the worksheet */
         worksheet['!cols'] = [
             { wch: 30 },
             { wch: 20 },
@@ -95,21 +101,20 @@ export class ExcelExportService {
             { wch: 25 }
         ]
 
-        /** 3. Creo un nuovo workbook (cartella di lavoro) */
+        /** 3. It creates a new workbook */
         const workbook = XLSX.utils.book_new();
 
-        /** 4. Aggiungo il foglio di lavoro al workbook */
+        /** 4. It adds the worksheet to the workbook */
         XLSX.utils.book_append_sheet(
             workbook,
             worksheet,
             'Requests'
         );
 
-
-        /** 5. Creo il nome del file Excel basato sulla data corrente */
+        /** 5. It creates the Excel file name based on the current date */
         const fileName = `refund-request-${new Date().toISOString().slice(0, 10)}.xlsx`;
 
-        /** 6. Scrivo il workbook su un file Excel */
+        /** 6. It writes the workbook to an Excel file */
         XLSX.writeFile(
             workbook,
             fileName
@@ -118,9 +123,8 @@ export class ExcelExportService {
     }
 
 
-    /** METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL */
     /**
-     * Exports the list of employees to an Excel file. 
+     * This method exports the list of employees to an Excel file. 
      * The exported file includes employee details such as name, surname, email, 
      * and active status.
      * 
@@ -134,8 +138,10 @@ export class ExcelExportService {
             Active: user.active ? 'Active' : 'Inactive'
         }));
 
+        /** It creates a worksheet from the employee data */
         const worksheet = XLSX.utils.json_to_sheet(data);
 
+        /** It sets the column widths for the worksheet */
         worksheet['!cols'] = [
             { wch: 20 },
             { wch: 20 },
@@ -143,6 +149,7 @@ export class ExcelExportService {
             { wch: 15 }
         ]
 
+        /** It creates a new workbook and adds the worksheet to it */
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(
             workbook,
@@ -151,7 +158,10 @@ export class ExcelExportService {
         );
 
 
+        /** It creates the Excel file name based on the current date */
         const fileName = `employee-list-${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+        /** It writes the workbook to an Excel file */
         XLSX.writeFile(
             workbook,
             fileName

@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Total Requested Approved component is a Request detail sub-component that handles the display
+of total requested, allowed, and approved amounts related to a refund request.
+It provides a summary view of the financial aspects of the request.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -313,7 +327,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/features/hr/request-detail/total-requested-approved/total-requested-approved.ts:19</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/hr/request-detail/total-requested-approved/total-requested-approved.ts:35</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -339,7 +353,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/features/hr/request-detail/total-requested-approved/total-requested-approved.ts:21</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/hr/request-detail/total-requested-approved/total-requested-approved.ts:37</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -365,9 +379,20 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/features/hr/request-detail/total-requested-approved/total-requested-approved.ts:17</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/hr/request-detail/total-requested-approved/total-requested-approved.ts:33</a></div>
                             </td>
                         </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Inputs for the Total Requested Approved component</p>
+<ul>
+<li>requestedAmount: The total requested amount</li>
+<li>allowedAmount: The total allowed amount</li>
+<li>approvedAmount: The total approved amount</li>
+</ul>
+</div>
+                    </td>
+                </tr>
             </tbody>
         </table>
 </section>
@@ -385,7 +410,17 @@
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+
+/** Shared components */
 import { TotalProgressBar } from &#x27;../../../../shared/total-progress-bar/total-progress-bar&#x27;;
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Total Requested Approved component is a Request detail sub-component that handles the display 
+ * of total requested, allowed, and approved amounts related to a refund request.
+ * It provides a summary view of the financial aspects of the request.
+ */
 
 @Component({
   imports: [CommonModule, MatCardModule, MatIconModule, TotalProgressBar],
@@ -395,7 +430,12 @@ import { TotalProgressBar } from &#x27;../../../../shared/total-progress-bar/tot
 })
 export class TotalRequestedApproved {
 
-  // INPUTS
+  /**
+   * Inputs for the Total Requested Approved component
+   * - requestedAmount: The total requested amount
+   * - allowedAmount: The total allowed amount
+   * - approvedAmount: The total approved amount
+   */
 
   requestedAmount &#x3D; input.required&lt;number&gt;();
 

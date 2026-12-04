@@ -1,9 +1,9 @@
+/** Angular modules */
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { UserService } from '../../../core/services/user.service';
 import { Router, RouterLink } from '@angular/router';
-import { Notification } from '../../../shared/notification-service/notification';
-import { MatCard, MatCardHeader, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatCard, MatCardHeader, MatCardTitle, MatCardContent }
+  from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -12,6 +12,18 @@ import { MatInputModule } from '@angular/material/input';
 import { MatAnchor } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
+
+/** Services */
+import { UserService } from '../../../core/services/user.service';
+import { Notification } from '../../../shared/notification-service/notification';
+
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Reset Password Component
+ * Handles the password reset functionality including form validation,
+ * user verification, and password update.
+ */
 
 @Component({
   imports: [MatCard, MatCardHeader, MatCardTitle,
@@ -25,19 +37,26 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class ResetPassword {
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Dependency injection */
   private readonly fb = inject(FormBuilder);
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
   private readonly notification = inject(Notification);
 
 
-  /** STATI REATTIVI */
+  /** Reactive states */
   readonly loading = signal(false);
   readonly errorMessage = signal('');
 
 
-  /** FORM REATTIVO PER IL RESET DELLA PASSWORD */
+  /** 
+   * Reactive form for password reset.
+   * Contains fields for email, new password, and password confirmation.
+   * Is used to capture and validate user input for password reset.
+   * 
+   * Note: nonNullable form group ensures that form controls never return null
+   * which helps prevent null-related errors in the form controls.
+  */
   readonly form = this.fb.nonNullable.group({
     email: [
       '',
@@ -62,7 +81,13 @@ export class ResetPassword {
   });
 
 
-  /** METODO PER IL RESET DELLA PASSWORD */
+  /** 
+   * Method to handle the password reset form submission.
+   * Validates the form, checks if the passwords match, and updates the user's password 
+   * if all conditions are met.
+   * 
+   * In case of any errors during the process, appropriate error messages are displayed to the user.
+   */
   onSubmit(): void {
 
     if (this.form.invalid) {
@@ -92,7 +117,7 @@ export class ResetPassword {
 
         next: user => {
 
-          /** Controllo se l'utente esiste */
+          /** Check if the user exists */
           if (!user) {
             this.loading.set(false);
 
@@ -105,7 +130,7 @@ export class ResetPassword {
           }
 
 
-          /** Controllo se l'utente è attivo */
+          /** Check if the user is active */
           if (user.active === false) {
 
             this.loading.set(false);
@@ -118,7 +143,7 @@ export class ResetPassword {
           }
 
 
-          /** Aggiorno la password dell'utente */
+          /** Update the user's password */
           this.userService
             .updateUser(
               user.id,
@@ -151,7 +176,10 @@ export class ResetPassword {
   }
 
 
-  /** METODO PER MOSTRARE/NASCONDERE LA PASSWORD */
+  /** 
+   * Method to toggle the visibility of the password input field 
+   * changing it from hidden to visible and vice versa.
+   */
   hidePassword = true;
 
   togglePasswordVisibility(): void {
@@ -163,4 +191,4 @@ export class ResetPassword {
 
 
 
-// VS Code Counter: 116 code lines (14/10/2026)
+// VS Code Counter: 117 code lines (04/12/2026)

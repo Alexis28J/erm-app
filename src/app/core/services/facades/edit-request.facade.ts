@@ -1,12 +1,22 @@
+/** Angular modules */
 import { effect, inject, Injectable, signal } from '@angular/core';
+
+/** RXJS */
+import { throwError } from 'rxjs';
+
+/** Facades */
 import { RequestFormFacade } from './request-form.facade';
+
+/** Services */
 import { AuthService } from '../auth.service';
 import { RefundRequestService } from '../refund-request.service';
+
+/** Interfaces */
 import { RequestStatus } from '../../interfaces/enum';
 import { RefundRequest } from '../../interfaces/refund-request';
 import { Expense } from '../../interfaces/expense';
-import { throwError } from 'rxjs';
 
+//////////////////////////////////////////////////////////////////////////////////////////
 
 /**
  * Facade responsible for the Edit Request workflow.
@@ -21,7 +31,6 @@ import { throwError } from 'rxjs';
  * i.e., it handles the business logic while the component focuses on the UI.
  */
 
-
 @Injectable({
     providedIn: 'root'
 })
@@ -29,7 +38,6 @@ export class EditRequestFacade {
 
     constructor() {
 
-        /** EFFETTO PER POPOLARE IL FORM QUANDO LA RICHIESTA VIENE CARICATA */
         /**
          * Effect that populates the form when the request is loaded.
          * It checks if the request exists and if the form has not been initialized yet.
@@ -59,14 +67,16 @@ export class EditRequestFacade {
     }
 
 
-    /** INIEZIONE DEI SERVIZI E VARIABILI NECESSARIE PER LA MODIFICA DELLA RICHIESTA */
+    /** Injection of required services */
     readonly formFacade = inject(RequestFormFacade);
     private authService = inject(AuthService);
     private refundRequestService = inject(RefundRequestService);
+
+
+    /** Flag indicating whether the form has been initialized */
     private initialized = false;
 
 
-    /** SEGNALE PER MEMORIZZARE LA RICHIESTA CARICATA DAL RESOLVER */
     /** 
      * Signal that contains the request (RefundRequest object) loaded 
      * by the resolver (request-resolver).
@@ -77,7 +87,6 @@ export class EditRequestFacade {
     readonly request = signal<RefundRequest | null>(null);
 
 
-    /** METODO PER INIZIALIZZARE IL FACADE CON LA RICHIESTA CARICATA DAL RESOLVER */
     /**
      * Method that resets the form.
      * Calls populateExpenses with an empty array.
@@ -94,7 +103,6 @@ export class EditRequestFacade {
     }
 
 
-    /** METODO PRIVATO PER COSTRUIRE LA STRUTTURA DELLA RICHIESTA AGGIORNATA */
     /**  
      * Creates an updated RefundRequest object using the current form values.
      * The original request data is preserved while editable fields are replaced 
@@ -135,7 +143,6 @@ export class EditRequestFacade {
     }
 
 
-    /** METODO PER SALVARE LA RICHIESTA COME BOZZA */
     /**
      * Saves the current request as a draft.
      * The request remains editable (by the employee) and is stored with "draft" status.
@@ -151,7 +158,6 @@ export class EditRequestFacade {
     }
 
 
-    /** METODO PER INVIARE LA RICHIESTA */
     /**
      * The request status is changed to "pending" and can no longer be edited.
      * 

@@ -1,12 +1,20 @@
+/** Angular modules */
 import { inject, Injectable } from '@angular/core';
+
+/** RxJS */
+import { throwError } from 'rxjs';
+
+/** Services */
 import { RequestFormFacade } from './request-form.facade';
 import { AuthService } from '../auth.service';
 import { RefundRequestService } from '../refund-request.service';
+
+/** Interfaces */
 import { RefundRequest } from '../../interfaces/refund-request';
 import { RequestStatus } from '../../interfaces/enum';
 import { Expense } from '../../interfaces/expense';
-import { throwError } from 'rxjs';
 
+///////////////////////////////////////////////////////////////////////////////////////
 
 /**
  * Facade responsible for creating new refund requests.
@@ -21,20 +29,18 @@ import { throwError } from 'rxjs';
  * i.e., it handles the business logic while the component focuses on the UI.
  */
 
-
 @Injectable({
     providedIn: 'root'
 })
 
 export class NewRequestFacade {
 
-    /** INIEZIONE DELLE DIPENDENZE */
+    /** Injection of required services */
     readonly formFacade = inject(RequestFormFacade);
     private authService = inject(AuthService);
     private refundRequestService = inject(RefundRequestService);
 
 
-    /** METODO PRIVATO PER COSTRUIRE LA RICHIESTA DI RIMBORSO */
     /**
      * Builds a new RefundRequest object from the current form values.
      * The authenticated user is automatically assigned as the request owner.
@@ -85,7 +91,6 @@ export class NewRequestFacade {
     }
 
 
-    /** METODO PER SALVARE LA BOZZA DELLA RICHIESTA DI RIMBORSO */
     /** 
      * Creates a new refund request in "draft" status.
      * Draft requests can be modified later before submission.
@@ -101,7 +106,6 @@ export class NewRequestFacade {
     }
 
 
-    /** METODO PER INVIARE LA RICHIESTA DI RIMBORSO */
     /** Validates and submits a new refund request.
      * 
      * If validation succeeds, the request is created (stored) with "pending" status

@@ -1,8 +1,5 @@
+/** Angular and Material Design modules */
 import { ChangeDetectorRef, Component, effect, inject, ViewChild } from '@angular/core';
-import { User } from '../../../core/interfaces/user';
-import { RefundRequest } from '../../../core/interfaces/refund-request';
-import { AuthService } from '../../../core/services/auth.service';
-import { RefundRequestService } from '../../../core/services/refund-request.service';
 import { MatCardModule } from "@angular/material/card";
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { CommonModule } from '@angular/common';
@@ -13,14 +10,32 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from "@angular/material/button";
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatMenuModule } from "@angular/material/menu";
-import { ConfirmAction } from '../../../shared/dialogs/confirm-action/confirm-action';
-import { Notification } from '../../../shared/notification-service/notification';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSort } from '@angular/material/sort';
 import { MatSortModule } from '@angular/material/sort';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+
+/** Interfaces */
+import { User } from '../../../core/interfaces/user';
+import { RefundRequest } from '../../../core/interfaces/refund-request';
+
+/** Services */
+import { AuthService } from '../../../core/services/auth.service';
+import { RefundRequestService } from '../../../core/services/refund-request.service';
 import { ExcelExportService } from '../../../core/services/excel-export.service';
 import { UserService } from '../../../core/services/user.service';
+
+/** Shared components */
+import { ConfirmAction } from '../../../shared/dialogs/confirm-action/confirm-action';
+import { Notification } from '../../../shared/notification-service/notification';
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * RequestList component displays and manages the list of refund requests for the current user.
+ * It provides features such as sorting, pagination, and exporting requests to Excel.
+ * It also handles the connection of sorting and pagination components to the table.
+ */
 
 @Component({
   imports: [MatCardModule, MatTableModule, CommonModule,
@@ -36,21 +51,26 @@ export class RequestList {
 
   constructor() {
 
-    /** EFFECT PER AGGIORNARE I DATI DELLA TABELLA E CONFIGURARE SORT E PAGINATOR */
+    /** 
+     * This effect updates the table data and configures sorting and pagination 
+     * whenever the requests change.
+     * It ensures that the table is properly updated and sorted whenever 
+     * the underlying data changes.
+     */
     effect(() => {
 
       const currentRequests = this.requests();
 
-      /** 1. Aggiorno i dati */
+      /** 1. It updates the data source with the current requests */
       this.dataSource.data = currentRequests;
 
-      /** 2. Se non ci sono i dati ci fermiamo */
+      /** 2. If there are no requests, stop further processing */
       if (!currentRequests || currentRequests.length === 0) return;
 
-      /** 3. Forzo Angular a renderizzare il DOM della tabella */
+      /** 3. Force Angular to render the table DOM */
       this.cdr.detectChanges();
 
-      /** 4. Configura il sortingDataAccessor se non è già stato fatto */
+      /** 4. Configure the sortingDataAccessor if it hasn't been set yet */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor = (item, property) => {
           switch (property) {
@@ -63,22 +83,22 @@ export class RequestList {
         };
       }
 
-      /** 5. Collego Sort e Paginator se presenti nel DOM 
-       * (cioè se i componenti sono stati renderizzati) */
+      /** 5. Connect Sort and Paginator if they are present in the DOM 
+       * (i.e., if the components have been rendered) */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
 
-        /** Imposta l'ordinamento iniziale sul componente visivo */
+        /** Set the initial sorting on the visual component */
         this.sortComponent.active = 'creationDate';
         this.sortComponent.direction = 'desc';
       }
 
-      /** 6. Collego il Paginator se presente nel DOM */
+      /** 6. Connect the Paginator if it is present in the DOM */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
-      /** 7. Forza l'ordinamento iniziale sui dati effettivi */
+      /** 7. Force the initial sorting on the actual data */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: 'creationDate', start: 'desc', disableClear: false });
       }
@@ -88,16 +108,16 @@ export class RequestList {
   };
 
 
-  /** RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE DELLA TABELLA */
+  /** References to the table's sorting and pagination components */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** FONTE DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO */
+  /** Data source for the refund requests table */
   dataSource = new MatTableDataSource<RefundRequest>()
 
 
-  /** INIEZIONE DEI SERVIZI */
+  /** Service injections */
   private authService = inject(AuthService);
   private refundRequestService = inject(RefundRequestService);
   private router = inject(Router);
@@ -108,11 +128,15 @@ export class RequestList {
   private userService = inject(UserService);
 
 
-  /** VARIABILE CHE RAPPRESENTA L'UTENTE CORRENTE */
+  /** Variable representing the current user */
   currentUser: User = this.authService.getCurrentUser()!;
 
 
-  /** RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE */
+  /** 
+   * Convertion of the refund requests observable to a signal.
+   * It allows the component to reactively track changes in the refund requests.
+   * Remember that this signal is read-only and cannot be directly modified.
+   */
   requests = toSignal(
     this.refundRequestService
       .getRequestsByUserId(this.currentUser.id),
@@ -122,7 +146,7 @@ export class RequestList {
   )
 
 
-  /** METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO */
+  /** Method to view the details of a refund request */
   viewDetails(requestId: string): void {
     this.router.navigate([
       '/employee/request-details',
@@ -132,7 +156,15 @@ export class RequestList {
   }
 
 
-  /** METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO (BOZZA) */
+  /**
+   * This method deletes a refund request (draft) after user confirmation.
+   * It first opens a confirmation dialog and proceeds with the deletion 
+   * only if the user confirms.
+   * If the user confirms, this method calls the refundRequestService to delete the request.
+   * Otherwise, the deletion is not performed.
+   * 
+   * @param requestId The ID of the refund request to be deleted.
+   */
   deleteRequest(requestId: string): void {
 
     const dialogRef = this.dialog.open(
@@ -175,7 +207,11 @@ export class RequestList {
   }
 
 
-  /** METODO PER CARICARE LE RICHIESTE DI RIMBORSO DELL'UTENTE CORRENTE */
+  /** 
+   * This method loads the refund requests of the current user and 
+   * updates the data source accordingly i.e., 
+   * it refreshes the list of requests displayed to the user.
+   */
   loadRequests(): void {
 
     const currentUser =
@@ -198,7 +234,7 @@ export class RequestList {
   }
 
 
-  /** COLONNE DELLA TABELLA */
+  /** Columns displayed in the refund requests table */
   displayedColumns: string[] = [
     'referenceMonth',
     'creationDate',
@@ -209,7 +245,7 @@ export class RequestList {
   ];
 
 
-  /** SEGNALE PER MEMORIZZARE GLI UTENTI (PER L'EXPORT DELLE RICHIESTE IN EXCEL) */
+  /** Signal (readonly) to store the list of users (used for exporting requests to Excel) */
   users = toSignal(
     this.userService.getUsers(),
     {
@@ -218,7 +254,10 @@ export class RequestList {
   )
 
 
-  /** METODO PER ESPORTARE LE RICHIESTE IN EXCEL */
+  /** 
+   * This method exports the refund requests of the current user to an Excel file.
+   * The export includes information about the requests and the associated user.
+   */
   exportRequests(): void {
 
     this.excelExportService.exportRequests(

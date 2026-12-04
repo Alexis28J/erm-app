@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Employee statistics component is a Employee Details sub-component that displays
+various statistics related to an employee&#39;s refund requests.
+It provides computed signals for total requests, approved requests, rejected requests,
+pending requests, total requested amount, and total approved amount.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -369,13 +384,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:75</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="95" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:95</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER IL NUMERO DI RICHIESTE APPROVATE</p>
+                    <div class="io-description"><p>Computed signal for the number of approved requests.
+It counts only requests with status &quot;APPROVED&quot;.</p>
 </div>
                 </td>
             </tr>
@@ -415,13 +431,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:51</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER I DETTAGLI DELL&#39;IMPIEGATO</p>
+                    <div class="io-description"><p>Read-only signal for the employee details</p>
 </div>
                 </td>
             </tr>
@@ -459,13 +475,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:26</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:40</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER L&#39;ID DELL&#39;IMPIEGATO</p>
+                    <div class="io-description"><p>Read-only signal for the employee ID</p>
 </div>
                 </td>
             </tr>
@@ -501,13 +517,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="91" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:91</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="117" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:117</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER IL NUMERO DI RICHIESTE IN ATTESA</p>
+                    <div class="io-description"><p>Computed signal for the number of pending requests.
+It counts requests with status &quot;PENDING&quot; or &quot;IN_PROGRESS&quot;.</p>
 </div>
                 </td>
             </tr>
@@ -542,13 +559,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:83</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:106</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER IL NUMERO DI RICHIESTE RIFIUTATE</p>
+                    <div class="io-description"><p>Computed signal for the number of rejected requests.
+It counts only requests with status &quot;REJECTED&quot;.</p>
 </div>
                 </td>
             </tr>
@@ -580,7 +598,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:36</a></div>
                         </td>
                     </tr>
 
@@ -624,13 +642,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:50</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:64</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER LE RICHIESTE DI RIMBORSO DELL&#39;IMPIEGATO  (READ-ONLY SIGNAL)</p>
+                    <div class="io-description"><p>Read-only signal for the employee&#39;s refund requests</p>
 </div>
                 </td>
             </tr>
@@ -662,13 +680,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:20</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:34</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Dependency injection</p>
 </div>
                 </td>
             </tr>
@@ -704,13 +722,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="111" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:111</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="143" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:143</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER L&#39;IMPORTO TOTALE APPROVATO (SOMMA DI TUTTE LE RICHIESTE APPROVATE)</p>
+                    <div class="io-description"><p>Computed signal for the total approved amount.
+It sums the totalApprovedAmount of all requests.</p>
 </div>
                 </td>
             </tr>
@@ -748,13 +767,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="100" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:100</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="129" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:129</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER L&#39;IMPORTO TOTALE RICHIESTO (SOMMA DI TUTTE LE RICHIESTE NON IN BOZZA)</p>
+                    <div class="io-description"><p>Computed signal for the total requested amount.
+It sums the totalRequestedAmount of all requests excluding those with status &quot;DRAFT&quot;.</p>
 </div>
                 </td>
             </tr>
@@ -789,13 +809,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:67</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:84</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER IL NUMERO TOTALE DI RICHIESTE</p>
+                    <div class="io-description"><p>Computed signal for the total number of requests.
+It excludes requests with status &quot;DRAFT&quot;.</p>
 </div>
                 </td>
             </tr>
@@ -827,7 +848,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:21</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/hr/employee-details/employee-statistics/employee-statistics.ts:35</a></div>
                         </td>
                     </tr>
 
@@ -844,11 +865,24 @@
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
-import { UserService } from &#x27;../../../../core/services/user.service&#x27;;
-import { RefundRequestService } from &#x27;../../../../core/services/refund-request.service&#x27;;
 import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
 import { ActivatedRoute } from &#x27;@angular/router&#x27;;
+
+/** RxJS operators */
 import { catchError, map, of, switchMap } from &#x27;rxjs&#x27;;
+
+/** Services */
+import { UserService } from &#x27;../../../../core/services/user.service&#x27;;
+import { RefundRequestService } from &#x27;../../../../core/services/refund-request.service&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee statistics component is a Employee Details sub-component that displays 
+ * various statistics related to an employee&#x27;s refund requests.
+ * It provides computed signals for total requests, approved requests, rejected requests,
+ * pending requests, total requested amount, and total approved amount.
+ */
 
 @Component({
   imports: [CommonModule, MatCardModule, MatIconModule],
@@ -858,13 +892,13 @@ import { catchError, map, of, switchMap } from &#x27;rxjs&#x27;;
 })
 export class EmployeeStatistics {
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Dependency injection */
   private route &#x3D; inject(ActivatedRoute)
   private userService &#x3D; inject(UserService)
   private requestService &#x3D; inject(RefundRequestService);
 
 
-  /** SIGNAL PER L&#x27;ID DELL&#x27;IMPIEGATO */
+  /** Read-only signal for the employee ID */
   employeeID &#x3D; toSignal(
     this.route.paramMap.pipe(
       map(params &#x3D;&gt; params.get(&#x27;id&#x27;) ?? &#x27;&#x27;)
@@ -875,7 +909,7 @@ export class EmployeeStatistics {
   );
 
 
-  /** SIGNAL PER I DETTAGLI DELL&#x27;IMPIEGATO */
+  /** Read-only signal for the employee details */
   employee &#x3D; toSignal(
     this.route.paramMap.pipe(
       switchMap(params &#x3D;&gt;
@@ -888,7 +922,7 @@ export class EmployeeStatistics {
   );
 
 
-  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL&#x27;IMPIEGATO  (READ-ONLY SIGNAL) */
+  /** Read-only signal for the employee&#x27;s refund requests */
   requestsResource &#x3D; toSignal(
     this.route.paramMap.pipe(
       switchMap(params &#x3D;&gt;
@@ -905,7 +939,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO TOTALE DI RICHIESTE */
+  /** 
+   * Computed signal for the total number of requests.
+   * It excludes requests with status &quot;DRAFT&quot;.
+   */
   totalRequests &#x3D; computed(
     () &#x3D;&gt; this.requestsResource().filter(
       r &#x3D;&gt; r.status !&#x3D;&#x3D; &#x27;DRAFT&#x27;
@@ -913,7 +950,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO DI RICHIESTE APPROVATE */
+  /** 
+   * Computed signal for the number of approved requests.
+   * It counts only requests with status &quot;APPROVED&quot;.
+   */
   approvedRequests &#x3D; computed(
     () &#x3D;&gt; this.requestsResource().filter(
       r &#x3D;&gt; r.status &#x3D;&#x3D;&#x3D; &#x27;APPROVED&#x27;
@@ -921,7 +961,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO DI RICHIESTE RIFIUTATE */
+  /** 
+   * Computed signal for the number of rejected requests.
+   * It counts only requests with status &quot;REJECTED&quot;.
+   */
   rejectedRequests &#x3D; computed(
     () &#x3D;&gt; this.requestsResource().filter(
       r &#x3D;&gt; r.status &#x3D;&#x3D;&#x3D; &#x27;REJECTED&#x27;
@@ -929,7 +972,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO DI RICHIESTE IN ATTESA */
+  /** 
+   * Computed signal for the number of pending requests.
+   * It counts requests with status &quot;PENDING&quot; or &quot;IN_PROGRESS&quot;.
+   */
   pendingRequests &#x3D; computed(
     () &#x3D;&gt; this.requestsResource().filter(
       r &#x3D;&gt; r.status &#x3D;&#x3D;&#x3D; &#x27;PENDING&#x27; ||
@@ -938,7 +984,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER L&#x27;IMPORTO TOTALE RICHIESTO (SOMMA DI TUTTE LE RICHIESTE NON IN BOZZA) */
+  /** 
+   * Computed signal for the total requested amount.
+   * It sums the totalRequestedAmount of all requests excluding those with status &quot;DRAFT&quot;.
+   */
   totalRequestedAmount &#x3D; computed(
     () &#x3D;&gt; this.requestsResource().filter(
       r &#x3D;&gt; r.status !&#x3D;&#x3D; &#x27;DRAFT&#x27;
@@ -949,7 +998,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER L&#x27;IMPORTO TOTALE APPROVATO (SOMMA DI TUTTE LE RICHIESTE APPROVATE) */
+  /** 
+   * Computed signal for the total approved amount.
+   * It sums the totalApprovedAmount of all requests.
+   */
   totalApprovedAmount &#x3D; computed(
     () &#x3D;&gt; this.requestsResource().reduce(
       (sum, request) &#x3D;&gt; sum + (request.totalApprovedAmount ?? 0),

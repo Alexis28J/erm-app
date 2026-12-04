@@ -155,6 +155,15 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Interface representing a refund request.
+The refund request contains details about the user, reference month,
+creation and update dates, status, total amounts, notes, and associated expenses.</p>
+
+            </p>
 
 
                 <section data-compodoc="block-relationships">
@@ -291,7 +300,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/app/core/interfaces/refund-request.ts:8</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/core/interfaces/refund-request.ts:16</a></div>
                                 </td>
                             </tr>
 
@@ -330,7 +339,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/core/interfaces/refund-request.ts:15</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/core/interfaces/refund-request.ts:23</a></div>
                                 </td>
                             </tr>
 
@@ -374,7 +383,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="5" class="link-to-prism">src/app/core/interfaces/refund-request.ts:5</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/core/interfaces/refund-request.ts:13</a></div>
                                 </td>
                             </tr>
 
@@ -413,7 +422,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/core/interfaces/refund-request.ts:9</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/core/interfaces/refund-request.ts:17</a></div>
                                 </td>
                             </tr>
 
@@ -457,7 +466,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/core/interfaces/refund-request.ts:13</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/core/interfaces/refund-request.ts:21</a></div>
                                 </td>
                             </tr>
 
@@ -501,7 +510,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/interfaces/refund-request.ts:14</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/interfaces/refund-request.ts:22</a></div>
                                 </td>
                             </tr>
 
@@ -540,7 +549,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/app/core/interfaces/refund-request.ts:7</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/core/interfaces/refund-request.ts:15</a></div>
                                 </td>
                             </tr>
 
@@ -579,7 +588,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/core/interfaces/refund-request.ts:10</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/core/interfaces/refund-request.ts:18</a></div>
                                 </td>
                             </tr>
 
@@ -623,7 +632,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/core/interfaces/refund-request.ts:12</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/core/interfaces/refund-request.ts:20</a></div>
                                 </td>
                             </tr>
 
@@ -662,7 +671,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/core/interfaces/refund-request.ts:11</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/core/interfaces/refund-request.ts:19</a></div>
                                 </td>
                             </tr>
 
@@ -701,7 +710,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="6" class="link-to-prism">src/app/core/interfaces/refund-request.ts:6</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/interfaces/refund-request.ts:14</a></div>
                                 </td>
                             </tr>
 
@@ -715,18 +724,26 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { RequestStatus } from &quot;./enum&quot;;
 import { Expense } from &quot;./expense&quot;;
 
+
+/**
+ * Interface representing a refund request.
+ * The refund request contains details about the user, reference month, 
+ * creation and update dates, status, total amounts, notes, and associated expenses.
+ */
+
+
 export interface RefundRequest {
-    id?: string;  
-    userId: string;   
-    referenceMonth: string; 
-    creationDate: string;   
-    lastUpdateDate: string;  
+    id?: string;
+    userId: string;
+    referenceMonth: string;
+    creationDate: string;
+    lastUpdateDate: string;
     status: RequestStatus;
     totalRequestedAmount: number;
-    totalApprovedAmount?: number;  
+    totalApprovedAmount?: number;
     noteEmployee?: string;
     noteHr?: string;
-    expenses: Expense[];  
+    expenses: Expense[];
 }
 
 

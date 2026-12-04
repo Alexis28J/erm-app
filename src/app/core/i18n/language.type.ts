@@ -1,4 +1,4 @@
-/** TIPI DI LINGUA SUPPORTATI */
+/** Supported language types */
 export type Language = 'it' | 'en';
 
 

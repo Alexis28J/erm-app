@@ -151,9 +151,22 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Home component serves as the main landing page for the application.
+It provides an overview and quick access to various features and sections.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -337,10 +350,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/features/home/home.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/home/home.ts:37</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Language service used for handling translations and language-related operations</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -350,8 +369,7 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;; 
-import { LanguageService } from &#x27;../../core/services/language.service&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { MatToolbarModule } from &#x27;@angular/material/toolbar&#x27;;
@@ -359,20 +377,33 @@ import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+
+/** Services */
+import { LanguageService } from &#x27;../../core/services/language.service&#x27;;
+
+/** Pipes */
 import { TranslatePipe } from &#x27;../../shared/pipes/translate-pipe&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Home component serves as the main landing page for the application.
+ * It provides an overview and quick access to various features and sections.
+ */
 
 @Component({
   imports: [
     RouterLink, MatButtonModule, MatToolbarModule,
     MatMenuModule, MatIconModule, MatCardModule,
     MatTooltipModule, TranslatePipe
-],
+  ],
   selector: &#x27;app-home&#x27;,
   styleUrls: [&#x27;./home.scss&#x27;],
   templateUrl: &#x27;./home.html&#x27;,
 })
 export class Home {
-  
+
+  /** Language service used for handling translations and language-related operations */
   protected languageService &#x3D; inject(LanguageService);
 
 }

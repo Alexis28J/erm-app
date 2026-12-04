@@ -151,9 +151,28 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Edit request component for employees serving to modify their refund requests
+(refund requests with status &quot;draft&quot;).</p>
+<p>It provides a form for editing the request and handles saving it as a draft or submitting it.
+This component uses the EditRequestFacade to manage the state and operations
+related to editing a refund request and the RequestFormFacade which manages
+the form state and validation.</p>
+<p>In this way, it separates the presentation logic from the business logic,
+making the component easier to maintain and test.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -400,13 +419,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:56</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FACADE CON I DATI DELLA RICHIESTA</p>
+                            <div class="io-description"><p>Constructor of the component that initializes the facade with the request data</p>
 </div>
                     </td>
                 </tr>
@@ -443,15 +462,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="64"
-                                    class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:64</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="93"
+                                    class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:93</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della modifica della richiesta)</p>
+                        <div class="io-description"><p>This method saves the request as a draft using the edit request facade.
+It also handles any form errors that may occur during the save operation.</p>
 </div>
 
                         <div class="io-description">
@@ -482,15 +502,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="88"
-                                    class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:88</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:120</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER INVIARE LA RICHIESTA (tramite il facade della modifica della richiesta)</p>
+                        <div class="io-description"><p>This method submits the request using the edit request facade.
+It also handles any form errors that may occur during the submission.</p>
 </div>
 
                         <div class="io-description">
@@ -534,13 +555,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:50</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:76</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>FACADE PROTETTO PER LA MODIFICA DELLA RICHIESTA</p>
+                    <div class="io-description"><p>Initialization of the protected facade for editing the request.
+It provides access to the form facade which manages the form state and validation.</p>
 </div>
                 </td>
             </tr>
@@ -571,13 +593,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:69</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DEL FACADE PER LA MODIFICA DELLA RICHIESTA</p>
+                    <div class="io-description"><p>Injection of the facade for editing the request</p>
 </div>
                 </td>
             </tr>
@@ -608,13 +630,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:60</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:86</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM</p>
+                    <div class="io-description"><p>Variable to store any form errors</p>
 </div>
                 </td>
             </tr>
@@ -646,7 +668,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:56</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:82</a></div>
                         </td>
                     </tr>
 
@@ -678,13 +700,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:54</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:80</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DEL ROUTER, DELLA ROUTE ATTIVA E DEL SERVIZIO DI NOTIFICA</p>
+                    <div class="io-description"><p>Injection of the router, the active route, and the notification service</p>
 </div>
                 </td>
             </tr>
@@ -716,7 +738,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:55</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/features/employee/edit-request/edit-request.ts:81</a></div>
                         </td>
                     </tr>
 
@@ -730,7 +752,6 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
-import { EditRequestFacade } from &#x27;../../../core/services/facades/edit-request.facade&#x27;;
 import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
@@ -741,13 +762,36 @@ import { MatSelectModule } from &#x27;@angular/material/select&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { ActivatedRoute, Router, RouterLink } from &#x27;@angular/router&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
-import { TotalProgressBar } from &#x27;../../../shared/total-progress-bar/total-progress-bar&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+
+/** Services */
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+import { RequestFormFacade } from &#x27;../../../core/services/facades/request-form.facade&#x27;;
+import { EditRequestFacade } from &#x27;../../../core/services/facades/edit-request.facade&#x27;;
+
+/** Interfaces */
+import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
+
+/** Shared components */
+import { TotalProgressBar } from &#x27;../../../shared/total-progress-bar/total-progress-bar&#x27;;
 import { ExpenseEditor } from &#x27;../../../shared/expense-editor/expense-editor&#x27;;
 import { RequestDetailsCard } from &#x27;../../../shared/request-details-card/request-details-card&#x27;;
-import { RequestFormFacade } from &#x27;../../../core/services/facades/request-form.facade&#x27;;
-import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
-import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Edit request component for employees serving to modify their refund requests 
+ * (refund requests with status &quot;draft&quot;).
+ * 
+ * It provides a form for editing the request and handles saving it as a draft or submitting it.
+ * This component uses the EditRequestFacade to manage the state and operations 
+ * related to editing a refund request and the RequestFormFacade which manages 
+ * the form state and validation.
+ * 
+ * In this way, it separates the presentation logic from the business logic, 
+ * making the component easier to maintain and test.
+ */
+
 
 @Component({
   imports: [ReactiveFormsModule, MatCardModule, MatFormFieldModule,
@@ -763,7 +807,7 @@ import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27
 
 export class EditRequest {
 
-  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FACADE CON I DATI DELLA RICHIESTA */
+  /** Constructor of the component that initializes the facade with the request data */
   constructor() {
 
     const request &#x3D; this.route.snapshot.data[&#x27;request&#x27;] as RefundRequest;
@@ -773,25 +817,31 @@ export class EditRequest {
   }
 
 
-  /** INIEZIONE DEL FACADE PER LA MODIFICA DELLA RICHIESTA */
+  /** Injection of the facade for editing the request */
   editRequestFacade &#x3D; inject(EditRequestFacade);
 
 
-  /** FACADE PROTETTO PER LA MODIFICA DELLA RICHIESTA */
+  /** 
+   * Initialization of the protected facade for editing the request.
+   * It provides access to the form facade which manages the form state and validation.
+   */
   protected readonly editFacade &#x3D; this.editRequestFacade.formFacade;
 
 
-  /** INIEZIONE DEL ROUTER, DELLA ROUTE ATTIVA E DEL SERVIZIO DI NOTIFICA */
+  /** Injection of the router, the active route, and the notification service */
   private route &#x3D; inject(ActivatedRoute);
   private router &#x3D; inject(Router);
   private notificationService &#x3D; inject(Notification);
 
 
-  /** VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM */
+  /** Variable to store any form errors */
   formError &#x3D; &#x27;&#x27;;
 
 
-  /** METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della modifica della richiesta) */
+  /**
+   * This method saves the request as a draft using the edit request facade.
+   * It also handles any form errors that may occur during the save operation.
+   */
   saveDraft(): void {
 
     this.formError &#x3D; &#x27;&#x27;;
@@ -815,7 +865,10 @@ export class EditRequest {
   }
 
 
-  /** METODO PER INVIARE LA RICHIESTA (tramite il facade della modifica della richiesta) */
+  /**
+   * This method submits the request using the edit request facade.
+   * It also handles any form errors that may occur during the submission.
+   */
   submitRequest(): void {
 
     this.formError &#x3D; &#x27;&#x27;;

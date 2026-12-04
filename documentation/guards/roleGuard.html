@@ -144,6 +144,16 @@
 <div class="tab-content">
         <div class="tab-pane fade active in" id="info">
 
+                <p class="comment">
+                <h3>Description</h3>
+                </p>
+                <p class="comment">
+                    <p>Role guard to protect routes based on the user&#39;s role.
+It checks if the current user is logged in and has the expected role to access the route.
+If not logged in, redirects to the login page.
+If logged in but does not have the expected role, redirects to the appropriate dashboard.</p>
+
+                </p>
 
 
 
@@ -154,44 +164,61 @@
 
         <div class="tab-pane fade  tab-source-code" id="source">
             <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CanActivateFn, Router } from &#x27;@angular/router&#x27;;
-import { AuthService } from &#x27;../services/auth.service&#x27;;
 import { inject } from &#x27;@angular/core&#x27;;
+
+/** Services */
+import { AuthService } from &#x27;../services/auth.service&#x27;;
+
+/** Enums */
 import { UserRole } from &#x27;../interfaces/enum&#x27;;
+
+///////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Role guard to protect routes based on the user&#x27;s role.
+ * It checks if the current user is logged in and has the expected role to access the route.
+ * If not logged in, redirects to the login page.
+ * If logged in but does not have the expected role, redirects to the appropriate dashboard.
+ */
+
 
 export const roleGuard: CanActivateFn &#x3D; (route) &#x3D;&gt; {
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Injection of the necessary services */
   const authService &#x3D; inject(AuthService);
   const router &#x3D; inject(Router);
 
 
-  /** VARIABILE CHE CONTIENE LE INFORMAZIONI DELL&#x27;UTENTE LOGGATO */
+  /** This variable contains the information of the currently logged-in user */
   const currentUser &#x3D; authService.getCurrentUser();
 
 
-  /** VARIABILE CHE CONTIENE IL RUOLO ATTESO PER LA ROUTE */
+  /** 
+   * This variable contains the expected role for the route.
+   * It is used to check if the current user has the required role to access the route.
+   */
   const expectedRole &#x3D; route.data?.[&#x27;role&#x27;];
 
 
-  /** CONTROLO SE L&#x27;UTENTE CORRENTE È LOGGATO */
+  /** If the current user is not logged in, redirect to the login page */
   if (!currentUser) {
     return router.createUrlTree([&#x27;/login&#x27;]);
   }
 
 
-  /** CONTROLO SE L&#x27;UTENTE CORRENTE HA IL RUOLO ATTESO PER ACCEDERE ALLA ROUTE */
+  /** If the current user is logged in and has the expected role, allow access to the route */
   if (currentUser &amp;&amp; currentUser.role &#x3D;&#x3D;&#x3D; expectedRole) {
     return true;
   }
 
 
-  /** CONTROLLO SE L&#x27;UTENTE CORRENTE È UN HR */
+  /** If the current user is an HR, redirect to the HR dashboard */
   if (currentUser.role &#x3D;&#x3D;&#x3D; UserRole.HR) {
     return router.createUrlTree([&#x27;/hr/dashboard&#x27;]);
   }
 
 
-  /** ALTRIMENTI REDIREZIONO ALLA DASHBOARD DELL&#x27;EMPLOYEE */
+  /** If the current user is not an HR, redirect to the employee dashboard */
   return router.createUrlTree([&#x27;/employee/dashboard&#x27;]);
 
 };

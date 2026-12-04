@@ -1,10 +1,12 @@
-import { afterNextRender, Component, effect, ElementRef, signal, viewChild, ViewChild } from '@angular/core';
+/** Angular modules */
+import {
+  afterNextRender, Component, effect,
+  ElementRef, signal, viewChild, ViewChild
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableDataSource } from '@angular/material/table';
 import { inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { UserService } from '../../../../core/services/user.service';
-import { RefundRequestService } from '../../../../core/services/refund-request.service';
 import { ChangeDetectorRef } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
@@ -13,11 +15,27 @@ import { MatPaginatorModule, MatPaginator } from '@angular/material/paginator'
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
-import { RefundRequest } from '../../../../core/interfaces/refund-request';
 import { toSignal } from '@angular/core/rxjs-interop';
+
+/** RxJS operators */
 import { catchError, of, switchMap } from 'rxjs';
+
+/** Services */
+import { UserService } from '../../../../core/services/user.service';
+import { RefundRequestService } from '../../../../core/services/refund-request.service';
 import { ExcelExportService } from '../../../../core/services/excel-export.service';
 import { FocusService } from '../../../../shared/focus-service/focus.service';
+
+/** Interfaces */
+import { RefundRequest } from '../../../../core/interfaces/refund-request';
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee Request History is a Employee Details sub-component that manages and displays 
+ * the employee's refund request history.
+ * It includes a table with sorting and pagination, and allows exporting the requests to Excel.
+ */
 
 @Component({
   imports: [CommonModule, MatCardModule, MatTableModule,
@@ -30,20 +48,24 @@ export class EmployeeRequestHistory {
 
   constructor() {
 
-    /** AFTER NEXT RENDER PER IMPOSTARE IL FOCUS SULLA CARD PRINCIPALE CUSTOM */
+    /** After next render set the focus on the main custom card */
     afterNextRender(() => {
       this.focusService.setCustomTarget(this.focusCard());
     })
 
 
-    /** EFFECT PER AGGIORNARE I DATI DELLA TABELLA QUANDO LE RICHIESTE CAMBIANO */
+    /** 
+     * This effect updates the table data whenever the requests change. 
+     * It filters out requests with status "DRAFT" and updates the table's data source accordingly.
+     * It also sets up sorting and pagination for the table. 
+     */
     effect(() => {
 
-      /** Ottiene le richieste correnti dal resource signal */
+      /** Get the current requests from the resource signal */
       const currentRequests = this.requestsResource();
 
 
-      /** Esclude le richieste con stato "DRAFT" e aggiorna il signal this.requests */
+      /** Exclude requests with status "DRAFT" and update the this.requests signal */
       this.requests.set(
         currentRequests.filter(
           r => r.status !== "DRAFT"
@@ -51,19 +73,19 @@ export class EmployeeRequestHistory {
       );
 
 
-      /** Aggiorna il dataSource della tabella con le richieste filtrate */
+      /** Update the table's dataSource with the filtered requests */
       this.dataSource.data = this.requests();
 
 
-      /** Se non ci sono richieste filtrate, esce dall'effetto per evitare ulteriori operazioni */
+      /** If there are no filtered requests, exit the effect to avoid further operations */
       if (!this.requests() || this.requests().length === 0) return;
 
 
-      /** Forza il rilevamento delle modifiche per aggiornare la vista con i nuovi dati della tabella */
+      /** Force change detection to update the view with the new table data */
       this.cdr.detectChanges();
 
 
-      /** Imposta l'accessor per l'ordinamento dei dati nella tabella se non è già stato impostato */
+      /** Set the sorting data accessor for the table if it hasn't been set already */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor = (item, property) => {
           switch (property) {
@@ -78,7 +100,7 @@ export class EmployeeRequestHistory {
       }
 
 
-      /** Imposta il componente di ordinamento della tabella se non è già stato impostato */
+      /** Set the table's sort component if it hasn't been set already */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
 
@@ -87,13 +109,13 @@ export class EmployeeRequestHistory {
       }
 
 
-      /** Imposta il componente di paginazione della tabella se non è già stato impostato */
+      /** Set the table's paginator component if it hasn't been set already */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
 
-      /** Applica l'ordinamento iniziale della tabella se il componente di ordinamento è presente */
+      /** Apply the initial sorting of the table if the sort component is present */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: "creationDate", start: "desc", disableClear: false });
       }
@@ -102,31 +124,32 @@ export class EmployeeRequestHistory {
 
   }
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Dependency injection */
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
   private requestService = inject(RefundRequestService);
   private cdr = inject(ChangeDetectorRef);
   private excelExportService = inject(ExcelExportService);
   private focusService = inject(FocusService);
+
+  /** Reference to the focus card element */
   private focusCard = viewChild.required<ElementRef<HTMLElement>>('focusCard');
 
 
-
-  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
+  /** References to the table components (sort and paginator) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** DATASOURCE PER LA TABELLA DELLE RICHIESTE */
+  /** Data source for the requests table */
   dataSource = new MatTableDataSource<RefundRequest>();
 
 
-  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (WRITABLE SIGNAL) (NON FILTRATE) */
+  /** Signal for the employee's refund requests (writable signal) (unfiltered) */
   requests = signal<RefundRequest[]>([]);
 
 
-  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO (READ-ONLY SIGNAL) */
+  /** Signal for the employee's refund requests (read-only signal) */
   requestsResource = toSignal(
     this.route.paramMap.pipe(
       switchMap(params =>
@@ -143,7 +166,7 @@ export class EmployeeRequestHistory {
   );
 
 
-  /** COLONNE DA VISUALIZZARE NELLA TABELLA DELLE RICHIESTE */
+  /** Columns to display in the requests table */
   displayedColumns = [
     'referenceMonth',
     'creationDate',
@@ -154,7 +177,7 @@ export class EmployeeRequestHistory {
   ]
 
 
-  /** SEGNALE PER MEMORIZZARE GLI UTENTI */
+  /** Signal to store the users */
   users = toSignal(
     this.userService.getUsers(),
     {
@@ -163,7 +186,11 @@ export class EmployeeRequestHistory {
   );
 
 
-  /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
+  /** 
+   * This method exports the employee's refund requests to an Excel file.
+   * 
+   * The export includes the refund requests and the associated user information.
+   */
   exportRequests(): void {
 
     this.excelExportService
@@ -178,4 +205,4 @@ export class EmployeeRequestHistory {
 
 
 
-// VS Code Counter: 114 code lines (29/10/2026)
+// VS Code Counter: 117 code lines (04/12/2026)

@@ -151,9 +151,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Root component of the application, responsible for managing focus and navigation events.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -315,7 +327,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/app.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/app.ts:19</a></div>
                             </td>
                         </tr>
 
@@ -358,15 +370,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="46"
-                                    class="link-to-prism">src/app/app.ts:46</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="62"
+                                    class="link-to-prism">src/app/app.ts:62</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER SALTARE AL CONTENUTO PRINCIPALE (DEFAULT O CUSTOM)</p>
+                        <div class="io-description"><p>This method allows jumping to the main content area,
+either the custom target set by the focus service or the default main content</p>
 </div>
 
                         <div class="io-description">
@@ -409,13 +422,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/app.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/app.ts:49</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>RIFERIMENTO AL CONTENITORE PRINCIPALE DELLA PAGINA</p>
+                    <div class="io-description"><p>This is a reference to the main content container of the page, used for focus management</p>
 </div>
                 </td>
             </tr>
@@ -447,7 +460,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/app.ts:41</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/app.ts:53</a></div>
                         </td>
                     </tr>
 
@@ -485,7 +498,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/app.ts:42</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/app.ts:54</a></div>
                         </td>
                     </tr>
 
@@ -518,7 +531,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/app.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/app.ts:42</a></div>
                         </td>
                     </tr>
 
@@ -544,6 +557,10 @@ import { FocusService } from &#x27;./shared/focus-service/focus.service&#x27;;
 import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
 import { filter } from &#x27;rxjs&#x27;;
 
+/**
+ * Root component of the application, responsible for managing focus and navigation events.
+ */
+
 @Component({
   standalone: true,
   selector: &#x27;app-root&#x27;,
@@ -559,7 +576,11 @@ export class App {
     /** INIETTAZIONE DEI SERVIZI NECESSARI */
     const navEnd &#x3D; toSignal(this.router.events.pipe(filter(e &#x3D;&gt; e instanceof NavigationEnd)));
 
+
     /** EFFETTO PER RESETTARE IL TARGET DI FOCUS DOPO OGNI NAVIGAZIONE */
+    /** This effect ensures that the focus target is reset after each navigation end event 
+     * to maintain proper focus management 
+     */
     effect(() &#x3D;&gt; {
       if (navEnd()) {
         this.focusService.resetTarget();
@@ -568,11 +589,15 @@ export class App {
 
   };
 
+
   /** TITOLO DELL&#x27;APPLICAZIONE */
   protected readonly title &#x3D; signal(&#x27;erm-app&#x27;);
 
 
   /** RIFERIMENTO AL CONTENITORE PRINCIPALE DELLA PAGINA */
+  /** 
+   * This is a reference to the main content container of the page, used for focus management 
+   * */
   private defaultMainContent &#x3D; viewChild&lt;ElementRef&lt;HTMLElement&gt;&gt;(&#x27;defaultMainContent&#x27;);
 
 
@@ -582,6 +607,10 @@ export class App {
 
 
   /** METODO PER SALTARE AL CONTENUTO PRINCIPALE (DEFAULT O CUSTOM) */
+  /** 
+   * This method allows jumping to the main content area, 
+   * either the custom target set by the focus service or the default main content 
+   */
   jumpToTheContent() {
 
     const customTarget &#x3D; this.focusService.getTarget();
@@ -591,6 +620,7 @@ export class App {
     } else {
       this.defaultMainContent()?.nativeElement.focus();
     }
+
   }
 
 }

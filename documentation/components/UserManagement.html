@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>User Management Component
+Handles the display, sorting, filtering, and management of users within the HR area.
+Provides functionalities for importing, updating, and managing user data efficiently.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -417,7 +431,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:35</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:54</a></div>
                             </td>
                         </tr>
 
@@ -454,16 +468,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="192"
-                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:192</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="240"
+                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:240</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER IMPORTARE GLI UTENTI ATTIVI DA UN FILE EXCEL
-(VERSIONE CON forkJoin PER AGGIORNARE TUTTI GLI UTENTI INSIEME)</p>
+                        <div class="io-description"><p>This method handles the import of active users from an Excel file,
+validates the data, and updates the existing users accordingly.</p>
 </div>
 
                             <div class="io-description">
@@ -524,15 +538,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="145"
-                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:145</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="181"
+                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:181</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER CARICARE GLI UTENTI DAL SERVIZIO</p>
+                        <div class="io-description"><p>Loads the list of users from the service and updates the users signal
+with the filtered list of employees.</p>
+<p>It filters out system-configured users and only includes employees.</p>
 </div>
 
                         <div class="io-description">
@@ -563,15 +579,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="159"
-                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:159</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="201"
+                                    class="link-to-prism">src/app/features/hr/user-management/user-management.ts:201</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ATTIVARE/DISATTIVARE GLI UTENTI</p>
+                        <div class="io-description"><p>Toggles the active status of a user.
+It updates the user&#39;s active property and sends the update to the service.
+Upon successful update, it updates the users signal with the modified user.</p>
 </div>
 
                             <div class="io-description">
@@ -583,6 +601,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -597,6 +616,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The user whose active status is to be toggled.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -644,7 +667,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:108</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="133" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:133</a></div>
                         </td>
                     </tr>
 
@@ -675,13 +698,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:102</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="127" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:127</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>DATA SOURCE DELLA TABELLA</p>
+                    <div class="io-description"><p>Data source for the table for displaying users</p>
 </div>
                 </td>
             </tr>
@@ -717,13 +740,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="182" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:182</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="224" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:224</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI</p>
+                    <div class="io-description"><p>Columns to display in the user table</p>
 </div>
                 </td>
             </tr>
@@ -762,13 +785,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="133" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:133</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="164" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:164</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA</p>
+                    <div class="io-description"><p>Computes the list of users filtered based on the search term entered by the user.
+It filters the users based on the search term matching their name, surname, or email.
+It uses the method toLowerCase() to perform a case-insensitive search.</p>
 </div>
                 </td>
             </tr>
@@ -801,7 +826,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="107" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:107</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="132" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:132</a></div>
                         </td>
                     </tr>
 
@@ -837,7 +862,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:98</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="123" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:123</a></div>
                         </td>
                     </tr>
 
@@ -868,13 +893,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="129" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:129</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="154" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:154</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SEGNALE DI RICERCA (MEMORIZZA IL TERMINE DI RICERCA DIGITATO DALL&#39;UTENTE)</p>
+                    <div class="io-description"><p>Search signal (stores the search term entered by the user)</p>
 </div>
                 </td>
             </tr>
@@ -905,13 +930,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:125</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:150</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>CONTROLLO DI RICERCA (CATTURA QUELLO CHE L&#39;UTENTE DIGITA)</p>
+                    <div class="io-description"><p>Search control (captures what the user types)</p>
 </div>
                 </td>
             </tr>
@@ -947,13 +972,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:97</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="122" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:122</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)</p>
+                    <div class="io-description"><p>References to the table components (sort and paginator)</p>
 </div>
                 </td>
             </tr>
@@ -984,13 +1009,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="112" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:112</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="137" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:137</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI</p>
+                    <div class="io-description"><p>Signal that contains the filtered list of users</p>
 </div>
                 </td>
             </tr>
@@ -1023,13 +1048,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:106</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="131" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:131</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DEI SERVIZI NECESSARI</p>
+                    <div class="io-description"><p>Injection of the necessary services</p>
 </div>
                 </td>
             </tr>
@@ -1065,13 +1090,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="116" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:116</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="141" class="link-to-prism">src/app/features/hr/user-management/user-management.ts:141</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO</p>
+                    <div class="io-description"><p>Signal that contains the complete list of users obtained from the service</p>
 </div>
                 </td>
             </tr>
@@ -1084,10 +1109,10 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, computed, effect, inject, signal, ViewChild } from &#x27;@angular/core&#x27;;
-import { UserService } from &#x27;../../../core/services/user.service&#x27;;
-import { User } from &#x27;../../../core/interfaces/user&#x27;;
-import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  ChangeDetectorRef, Component, computed,
+  effect, inject, signal, ViewChild
+} from &#x27;@angular/core&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatTableDataSource, MatTableModule } from &#x27;@angular/material/table&#x27;;
@@ -1095,9 +1120,6 @@ import { MatSlideToggleModule } from &#x27;@angular/material/slide-toggle&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
-import * as XLSX from &#x27;xlsx&#x27;;
-import { UserRole } from &#x27;../../../core/interfaces/enum&#x27;;
-import { forkJoin } from &#x27;rxjs&#x27;;
 import { MatSort, MatSortModule } from &#x27;@angular/material/sort&#x27;;
 import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
 import { MatPaginator, MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
@@ -1108,6 +1130,27 @@ import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
 import { MatInputModule } from &#x27;@angular/material/input&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 
+/** RxJS modules */
+import { forkJoin } from &#x27;rxjs&#x27;;
+
+/** SheetJS (XLSX) library */
+import * as XLSX from &#x27;xlsx&#x27;;
+
+/** Interfaces */
+import { UserRole } from &#x27;../../../core/interfaces/enum&#x27;;
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+
+/** Services */
+import { UserService } from &#x27;../../../core/services/user.service&#x27;;
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * User Management Component
+ * Handles the display, sorting, filtering, and management of users within the HR area.
+ * Provides functionalities for importing, updating, and managing user data efficiently.
+ */
 @Component({
   imports: [MatCardModule, MatIconModule, MatTableModule,
     MatSlideToggleModule, MatButtonModule, RouterLink,
@@ -1122,30 +1165,36 @@ export class UserManagement {
 
   constructor() {
 
+    /** Load the initial list of users every time the component is initialized */
     this.loadUsers()
 
-    /** Sottoscrizione ai cambiamenti del controllo di ricerca 
-     * per aggiornare il filtro degli utenti in tempo reale */
+    /** 
+     * It subscribes to changes (value changes) in the search control and updates 
+     * the search signal accordingly.
+     */
     this.searchControl.valueChanges.subscribe(value &#x3D;&gt; {
       this.search.set(value ?? &#x27;&#x27;);
     })
 
 
-    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA */
+    /** 
+     * This effect updates the table data whenever the filtered list of users changes.
+     * It ensures that the table&#x27;s sorting and pagination are correctly set up and applied.
+     */
     effect(() &#x3D;&gt; {
 
-      /** Aggiorna i dati della tabella in base al filtro di ricerca corrente */
+      /** Update the table&#x27;s data source with the filtered list of users */
       this.dataSource.data &#x3D; this.filteredEmployees();
 
-      /** Se non ci sono risultati filtrati, esci dall&#x27;effetto */
+      /** If there are no filtered results, exit the effect */
       if (!this.filteredEmployees() || this.filteredEmployees().length &#x3D;&#x3D;&#x3D; 0) {
         return;
       }
 
-      /** Forza l&#x27;aggiornamento della vista per riflettere i cambiamenti nei dati della tabella */
+      /** Force the view to update to reflect changes in the table data */
       this.cdr.detectChanges();
 
-      /** Se il sortingDataAccessor non è ancora stato impostato, impostalo ora */
+      /** If the sortingDataAccessor has not been set yet, set it now */
       if (!this.dataSource.sortingDataAccessor) {
 
         this.dataSource.sortingDataAccessor &#x3D; (item, property) &#x3D;&gt; {
@@ -1159,17 +1208,17 @@ export class UserManagement {
 
       }
 
-      /** Imposta il sorting della tabella se non è già stato impostato */
+      /** Set the table sorting if it has not been set yet */
       if (this.sortComponent &amp;&amp; !this.dataSource.sort) {
         this.dataSource.sort &#x3D; this.sortComponent;
       }
 
-      /** Imposta il paginatore della tabella se non è già stato impostato */
+      /** Set the table paginator if it has not been set yet */
       if (this.paginatorComponent &amp;&amp; !this.dataSource.paginator) {
         this.dataSource.paginator &#x3D; this.paginatorComponent;
       }
 
-      /** Applica il sorting iniziale della tabella se il sorting è già stato impostato */
+      /** Apply the initial table sorting if sorting has already been set */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: &quot;employeeCode&quot;, start: &quot;asc&quot;, disableClear: false })
       }
@@ -1179,26 +1228,26 @@ export class UserManagement {
   };
 
 
-  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
+  /** References to the table components (sort and paginator) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** DATA SOURCE DELLA TABELLA */
+  /** Data source for the table for displaying users */
   dataSource &#x3D; new MatTableDataSource&lt;User&gt;();
 
 
-  /** INIEZIONE DEI SERVIZI NECESSARI */
+  /** Injection of the necessary services */
   private readonly userService &#x3D; inject(UserService);
   private readonly notification &#x3D; inject(Notification);
   private cdr &#x3D; inject(ChangeDetectorRef);
 
 
-  /** SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI */
+  /** Signal that contains the filtered list of users */
   users &#x3D; signal&lt;User[]&gt;([]);
 
 
-  /** SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO */
+  /** Signal that contains the complete list of users obtained from the service */
   usersResource &#x3D; toSignal(
     this.userService.getUsers(),
     {
@@ -1207,15 +1256,21 @@ export class UserManagement {
   );
 
 
-  /** CONTROLLO DI RICERCA (CATTURA QUELLO CHE L&#x27;UTENTE DIGITA) */
+  /** Search control (captures what the user types) */
   searchControl &#x3D; new FormControl(&#x27;&#x27;);
 
 
-  /** SEGNALE DI RICERCA (MEMORIZZA IL TERMINE DI RICERCA DIGITATO DALL&#x27;UTENTE) */
+  /** Search signal (stores the search term entered by the user) */
   search &#x3D; signal(&#x27;&#x27;);
 
 
-  /** COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA */
+  /** 
+   * Computes the list of users filtered based on the search term entered by the user.
+   * It filters the users based on the search term matching their name, surname, or email.
+   * It uses the method toLowerCase() to perform a case-insensitive search.
+   * 
+   * @returns The list of users that match the search term.
+   */
   filteredEmployees &#x3D; computed(() &#x3D;&gt; {
     const term &#x3D; this.search().toLowerCase();
 
@@ -1227,7 +1282,12 @@ export class UserManagement {
   });
 
 
-  /** METODO PER CARICARE GLI UTENTI DAL SERVIZIO */
+  /** 
+   * Loads the list of users from the service and updates the users signal 
+   * with the filtered list of employees.
+   * 
+   * It filters out system-configured users and only includes employees.
+   */
   loadUsers(): void {
 
     this.userService
@@ -1241,7 +1301,13 @@ export class UserManagement {
   }
 
 
-  /** METODO PER ATTIVARE/DISATTIVARE GLI UTENTI */
+  /** 
+   * Toggles the active status of a user.
+   * It updates the user&#x27;s active property and sends the update to the service.
+   * Upon successful update, it updates the users signal with the modified user.
+   * 
+   * @param user The user whose active status is to be toggled.
+   */
   toggleUsers(user: User): void {
 
     const updateUser: User &#x3D; {
@@ -1264,7 +1330,7 @@ export class UserManagement {
   }
 
 
-  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI */
+  /** Columns to display in the user table */
   displayedColumns &#x3D; [
     &#x27;employeeCode&#x27;,
     &#x27;name&#x27;,
@@ -1273,8 +1339,14 @@ export class UserManagement {
   ]
 
 
-  /** METODO PER IMPORTARE GLI UTENTI ATTIVI DA UN FILE EXCEL 
-  * (VERSIONE CON forkJoin PER AGGIORNARE TUTTI GLI UTENTI INSIEME) */
+  /** Method to import active users from an Excel file
+  * (Version with forkJoin to update all users together) */
+  /**
+   * This method handles the import of active users from an Excel file, 
+   * validates the data, and updates the existing users accordingly.
+   * 
+   * @param event The file input change event containing the Excel file.
+   */
   importActiveUsers(event: Event): void {
 
     const file &#x3D; (event.target as HTMLInputElement).files?.[0];
@@ -1307,7 +1379,7 @@ export class UserManagement {
         );
 
 
-        /** CONVERSIONE: Trasforma i dati grezzi del foglio Excel in oggetti utente con proprietà specifiche */
+        /** CONVERSION: Converts raw Excel data into user objects with specific properties */
         const importedUsers &#x3D; rawData.map(
           (row: any) &#x3D;&gt; ({
 
@@ -1318,7 +1390,7 @@ export class UserManagement {
         );
 
 
-        /** VALIDAZIONE: Controlla che tutti gli utenti importati abbiano codice dipendente e nome completo validi */
+        /** VALIDATION: Checks that all imported users have valid employee code and full name */
         const hasInvalidRows &#x3D; importedUsers.some(
           user &#x3D;&gt;
             !user.employeeCode ||
@@ -1331,7 +1403,7 @@ export class UserManagement {
         }
 
 
-        /** VALIDAZIONE: Controlla che tutti gli utenti importati esistano già nel sistema */
+        /** VALIDATION: Checks that all imported users already exist in the system */
         const unknownEmployees &#x3D; importedUsers.filter(
           imported &#x3D;&gt; !this.users().some(
             existing &#x3D;&gt; existing.employeeCode &#x3D;&#x3D;&#x3D; imported.employeeCode &amp;&amp;
@@ -1345,7 +1417,7 @@ export class UserManagement {
         }
 
 
-        /** MERGE: Aggiorna lo stato degli utenti esistenti con i dati importati */
+        /** MERGE: Updates the status of existing users with the imported data */
         const usersToUpdate &#x3D; this.users()
           .map(existingUser &#x3D;&gt; {
 
@@ -1368,9 +1440,9 @@ export class UserManagement {
           .filter(Boolean) as User[];
 
 
-        /** CHIAMATE HTTP: Invia richieste di aggiornamento per gli utenti modificati
-         * PREPARAZIONE (updatedRequests): Crea un array di richieste HTTP per aggiornare gli utenti modificati
-         * updatedRequests conterrà le chiamate HTTP per aggiornare ciascun utente modificato
+        /** HTTP CALLS: Sends update requests for modified users
+         * PREPARATION (updatedRequests): Creates an array of HTTP requests to update the modified users
+         * updatedRequests will contain the HTTP calls to update each modified user
          */
         const updatedRequests &#x3D; usersToUpdate.map(
           user &#x3D;&gt;
@@ -1388,8 +1460,8 @@ export class UserManagement {
         }
 
 
-        /** ESECUZIONE: Invia tutte le richieste di aggiornamento in parallelo e gestisce il risultato
-         * forkJoin: Combina tutte le richieste HTTP in un&#x27;unica osservabile che emette quando tutte le richieste sono completate
+        /** EXECUTION: Sends all update requests in parallel and handles the result
+         * forkJoin: Combines all HTTP requests into a single observable that emits when all requests are completed
          */
         forkJoin(updatedRequests)
           .subscribe({
@@ -1429,7 +1501,7 @@ export class UserManagement {
 
 
 
-// VS Code Counter: 221 code lines (28/10/2026)</code></pre>
+// VS Code Counter: 224 code lines (04/12/2026)</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">

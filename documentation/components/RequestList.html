@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>RequestList component displays and manages the list of refund requests for the current user.
+It provides features such as sorting, pagination, and exporting requests to Excel.
+It also handles the connection of sorting and pagination components to the table.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -426,7 +440,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:35</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:50</a></div>
                             </td>
                         </tr>
 
@@ -463,15 +477,19 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="136"
-                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:136</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="168"
+                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:168</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO (BOZZA)</p>
+                        <div class="io-description"><p>This method deletes a refund request (draft) after user confirmation.
+It first opens a confirmation dialog and proceeds with the deletion
+only if the user confirms.
+If the user confirms, this method calls the refundRequestService to delete the request.
+Otherwise, the deletion is not performed.</p>
 </div>
 
                             <div class="io-description">
@@ -483,6 +501,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -497,6 +516,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the refund request to be deleted.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -532,15 +555,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="222"
-                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:222</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="261"
+                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:261</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ESPORTARE LE RICHIESTE IN EXCEL</p>
+                        <div class="io-description"><p>This method exports the refund requests of the current user to an Excel file.
+The export includes information about the requests and the associated user.</p>
 </div>
 
                         <div class="io-description">
@@ -571,15 +595,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="179"
-                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:179</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="215"
+                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:215</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER CARICARE LE RICHIESTE DI RIMBORSO DELL&#39;UTENTE CORRENTE</p>
+                        <div class="io-description"><p>This method loads the refund requests of the current user and
+updates the data source accordingly i.e.,
+it refreshes the list of requests displayed to the user.</p>
 </div>
 
                         <div class="io-description">
@@ -610,15 +636,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="126"
-                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:126</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="150"
+                                    class="link-to-prism">src/app/features/employee/request-list/request-list.ts:150</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO</p>
+                        <div class="io-description"><p>Method to view the details of a refund request</p>
 </div>
 
                             <div class="io-description">
@@ -691,13 +717,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="101" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:101</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="121" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:121</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DEI SERVIZI</p>
+                    <div class="io-description"><p>Service injections</p>
 </div>
                 </td>
             </tr>
@@ -729,7 +755,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:106</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="126" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:126</a></div>
                         </td>
                     </tr>
 
@@ -760,13 +786,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="112" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:112</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="132" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:132</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>VARIABILE CHE RAPPRESENTA L&#39;UTENTE CORRENTE</p>
+                    <div class="io-description"><p>Variable representing the current user</p>
 </div>
                 </td>
             </tr>
@@ -797,13 +823,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:97</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="117" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:117</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>FONTE DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO</p>
+                    <div class="io-description"><p>Data source for the refund requests table</p>
 </div>
                 </td>
             </tr>
@@ -835,7 +861,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="104" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:104</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="124" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:124</a></div>
                         </td>
                     </tr>
 
@@ -873,13 +899,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="202" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:202</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="238" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:238</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COLONNE DELLA TABELLA</p>
+                    <div class="io-description"><p>Columns displayed in the refund requests table</p>
 </div>
                 </td>
             </tr>
@@ -911,7 +937,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="107" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:107</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="127" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:127</a></div>
                         </td>
                     </tr>
 
@@ -943,7 +969,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:105</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:125</a></div>
                         </td>
                     </tr>
 
@@ -979,7 +1005,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="93" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:93</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="113" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:113</a></div>
                         </td>
                     </tr>
 
@@ -1011,7 +1037,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:102</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="122" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:122</a></div>
                         </td>
                     </tr>
 
@@ -1048,13 +1074,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="116" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:116</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="140" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:140</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>RICHIESTE DI RIMBORSO DELL&#39;UTENTE CORRENTE</p>
+                    <div class="io-description"><p>Convertion of the refund requests observable to a signal.
+It allows the component to reactively track changes in the refund requests.
+Remember that this signal is read-only and cannot be directly modified.</p>
 </div>
                 </td>
             </tr>
@@ -1086,7 +1114,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="103" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:103</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="123" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:123</a></div>
                         </td>
                     </tr>
 
@@ -1122,13 +1150,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:92</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="112" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:112</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE DELLA TABELLA</p>
+                    <div class="io-description"><p>References to the table&#39;s sorting and pagination components</p>
 </div>
                 </td>
             </tr>
@@ -1164,13 +1192,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="213" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:213</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="249" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:249</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SEGNALE PER MEMORIZZARE GLI UTENTI (PER L&#39;EXPORT DELLE RICHIESTE IN EXCEL)</p>
+                    <div class="io-description"><p>Signal (readonly) to store the list of users (used for exporting requests to Excel)</p>
 </div>
                 </td>
             </tr>
@@ -1202,7 +1230,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:108</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="128" class="link-to-prism">src/app/features/employee/request-list/request-list.ts:128</a></div>
                         </td>
                     </tr>
 
@@ -1216,10 +1244,6 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, effect, inject, ViewChild } from &#x27;@angular/core&#x27;;
-import { User } from &#x27;../../../core/interfaces/user&#x27;;
-import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
-import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
-import { RefundRequestService } from &#x27;../../../core/services/refund-request.service&#x27;;
 import { MatCardModule } from &quot;@angular/material/card&quot;;
 import { MatTableDataSource, MatTableModule } from &#x27;@angular/material/table&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
@@ -1230,14 +1254,32 @@ import { MatIconModule } from &quot;@angular/material/icon&quot;;
 import { MatButtonModule } from &quot;@angular/material/button&quot;;
 import { MatDialog, MatDialogModule } from &#x27;@angular/material/dialog&#x27;;
 import { MatMenuModule } from &quot;@angular/material/menu&quot;;
-import { ConfirmAction } from &#x27;../../../shared/dialogs/confirm-action/confirm-action&#x27;;
-import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
 import { MatProgressSpinnerModule } from &#x27;@angular/material/progress-spinner&#x27;;
 import { MatSort } from &#x27;@angular/material/sort&#x27;;
 import { MatSortModule } from &#x27;@angular/material/sort&#x27;;
 import { MatPaginator, MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
+
+/** Interfaces */
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+import { RefundRequest } from &#x27;../../../core/interfaces/refund-request&#x27;;
+
+/** Services */
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
+import { RefundRequestService } from &#x27;../../../core/services/refund-request.service&#x27;;
 import { ExcelExportService } from &#x27;../../../core/services/excel-export.service&#x27;;
 import { UserService } from &#x27;../../../core/services/user.service&#x27;;
+
+/** Shared components */
+import { ConfirmAction } from &#x27;../../../shared/dialogs/confirm-action/confirm-action&#x27;;
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * RequestList component displays and manages the list of refund requests for the current user.
+ * It provides features such as sorting, pagination, and exporting requests to Excel.
+ * It also handles the connection of sorting and pagination components to the table.
+ */
 
 @Component({
   imports: [MatCardModule, MatTableModule, CommonModule,
@@ -1253,21 +1295,26 @@ export class RequestList {
 
   constructor() {
 
-    /** EFFECT PER AGGIORNARE I DATI DELLA TABELLA E CONFIGURARE SORT E PAGINATOR */
+    /** 
+     * This effect updates the table data and configures sorting and pagination 
+     * whenever the requests change.
+     * It ensures that the table is properly updated and sorted whenever 
+     * the underlying data changes.
+     */
     effect(() &#x3D;&gt; {
 
       const currentRequests &#x3D; this.requests();
 
-      /** 1. Aggiorno i dati */
+      /** 1. It updates the data source with the current requests */
       this.dataSource.data &#x3D; currentRequests;
 
-      /** 2. Se non ci sono i dati ci fermiamo */
+      /** 2. If there are no requests, stop further processing */
       if (!currentRequests || currentRequests.length &#x3D;&#x3D;&#x3D; 0) return;
 
-      /** 3. Forzo Angular a renderizzare il DOM della tabella */
+      /** 3. Force Angular to render the table DOM */
       this.cdr.detectChanges();
 
-      /** 4. Configura il sortingDataAccessor se non è già stato fatto */
+      /** 4. Configure the sortingDataAccessor if it hasn&#x27;t been set yet */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor &#x3D; (item, property) &#x3D;&gt; {
           switch (property) {
@@ -1280,22 +1327,22 @@ export class RequestList {
         };
       }
 
-      /** 5. Collego Sort e Paginator se presenti nel DOM 
-       * (cioè se i componenti sono stati renderizzati) */
+      /** 5. Connect Sort and Paginator if they are present in the DOM 
+       * (i.e., if the components have been rendered) */
       if (this.sortComponent &amp;&amp; !this.dataSource.sort) {
         this.dataSource.sort &#x3D; this.sortComponent;
 
-        /** Imposta l&#x27;ordinamento iniziale sul componente visivo */
+        /** Set the initial sorting on the visual component */
         this.sortComponent.active &#x3D; &#x27;creationDate&#x27;;
         this.sortComponent.direction &#x3D; &#x27;desc&#x27;;
       }
 
-      /** 6. Collego il Paginator se presente nel DOM */
+      /** 6. Connect the Paginator if it is present in the DOM */
       if (this.paginatorComponent &amp;&amp; !this.dataSource.paginator) {
         this.dataSource.paginator &#x3D; this.paginatorComponent;
       }
 
-      /** 7. Forza l&#x27;ordinamento iniziale sui dati effettivi */
+      /** 7. Force the initial sorting on the actual data */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: &#x27;creationDate&#x27;, start: &#x27;desc&#x27;, disableClear: false });
       }
@@ -1305,16 +1352,16 @@ export class RequestList {
   };
 
 
-  /** RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE DELLA TABELLA */
+  /** References to the table&#x27;s sorting and pagination components */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** FONTE DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO */
+  /** Data source for the refund requests table */
   dataSource &#x3D; new MatTableDataSource&lt;RefundRequest&gt;()
 
 
-  /** INIEZIONE DEI SERVIZI */
+  /** Service injections */
   private authService &#x3D; inject(AuthService);
   private refundRequestService &#x3D; inject(RefundRequestService);
   private router &#x3D; inject(Router);
@@ -1325,11 +1372,15 @@ export class RequestList {
   private userService &#x3D; inject(UserService);
 
 
-  /** VARIABILE CHE RAPPRESENTA L&#x27;UTENTE CORRENTE */
+  /** Variable representing the current user */
   currentUser: User &#x3D; this.authService.getCurrentUser()!;
 
 
-  /** RICHIESTE DI RIMBORSO DELL&#x27;UTENTE CORRENTE */
+  /** 
+   * Convertion of the refund requests observable to a signal.
+   * It allows the component to reactively track changes in the refund requests.
+   * Remember that this signal is read-only and cannot be directly modified.
+   */
   requests &#x3D; toSignal(
     this.refundRequestService
       .getRequestsByUserId(this.currentUser.id),
@@ -1339,7 +1390,7 @@ export class RequestList {
   )
 
 
-  /** METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO */
+  /** Method to view the details of a refund request */
   viewDetails(requestId: string): void {
     this.router.navigate([
       &#x27;/employee/request-details&#x27;,
@@ -1349,7 +1400,15 @@ export class RequestList {
   }
 
 
-  /** METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO (BOZZA) */
+  /**
+   * This method deletes a refund request (draft) after user confirmation.
+   * It first opens a confirmation dialog and proceeds with the deletion 
+   * only if the user confirms.
+   * If the user confirms, this method calls the refundRequestService to delete the request.
+   * Otherwise, the deletion is not performed.
+   * 
+   * @param requestId The ID of the refund request to be deleted.
+   */
   deleteRequest(requestId: string): void {
 
     const dialogRef &#x3D; this.dialog.open(
@@ -1392,7 +1451,11 @@ export class RequestList {
   }
 
 
-  /** METODO PER CARICARE LE RICHIESTE DI RIMBORSO DELL&#x27;UTENTE CORRENTE */
+  /** 
+   * This method loads the refund requests of the current user and 
+   * updates the data source accordingly i.e., 
+   * it refreshes the list of requests displayed to the user.
+   */
   loadRequests(): void {
 
     const currentUser &#x3D;
@@ -1415,7 +1478,7 @@ export class RequestList {
   }
 
 
-  /** COLONNE DELLA TABELLA */
+  /** Columns displayed in the refund requests table */
   displayedColumns: string[] &#x3D; [
     &#x27;referenceMonth&#x27;,
     &#x27;creationDate&#x27;,
@@ -1426,7 +1489,7 @@ export class RequestList {
   ];
 
 
-  /** SEGNALE PER MEMORIZZARE GLI UTENTI (PER L&#x27;EXPORT DELLE RICHIESTE IN EXCEL) */
+  /** Signal (readonly) to store the list of users (used for exporting requests to Excel) */
   users &#x3D; toSignal(
     this.userService.getUsers(),
     {
@@ -1435,7 +1498,10 @@ export class RequestList {
   )
 
 
-  /** METODO PER ESPORTARE LE RICHIESTE IN EXCEL */
+  /** 
+   * This method exports the refund requests of the current user to an Excel file.
+   * The export includes information about the requests and the associated user.
+   */
   exportRequests(): void {
 
     this.excelExportService.exportRequests(

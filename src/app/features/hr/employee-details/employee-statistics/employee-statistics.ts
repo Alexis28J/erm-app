@@ -1,12 +1,26 @@
+/** Angular modules */
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { UserService } from '../../../../core/services/user.service';
-import { RefundRequestService } from '../../../../core/services/refund-request.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
+
+/** RxJS operators */
 import { catchError, map, of, switchMap } from 'rxjs';
+
+/** Services */
+import { UserService } from '../../../../core/services/user.service';
+import { RefundRequestService } from '../../../../core/services/refund-request.service';
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee statistics component is a Employee Details sub-component that displays 
+ * various statistics related to an employee's refund requests.
+ * It provides computed signals for total requests, approved requests, rejected requests,
+ * pending requests, total requested amount, and total approved amount.
+ */
 
 @Component({
   imports: [CommonModule, MatCardModule, MatIconModule],
@@ -16,13 +30,13 @@ import { catchError, map, of, switchMap } from 'rxjs';
 })
 export class EmployeeStatistics {
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Dependency injection */
   private route = inject(ActivatedRoute)
   private userService = inject(UserService)
   private requestService = inject(RefundRequestService);
 
 
-  /** SIGNAL PER L'ID DELL'IMPIEGATO */
+  /** Read-only signal for the employee ID */
   employeeID = toSignal(
     this.route.paramMap.pipe(
       map(params => params.get('id') ?? '')
@@ -33,7 +47,7 @@ export class EmployeeStatistics {
   );
 
 
-  /** SIGNAL PER I DETTAGLI DELL'IMPIEGATO */
+  /** Read-only signal for the employee details */
   employee = toSignal(
     this.route.paramMap.pipe(
       switchMap(params =>
@@ -46,7 +60,7 @@ export class EmployeeStatistics {
   );
 
 
-  /** SIGNAL PER LE RICHIESTE DI RIMBORSO DELL'IMPIEGATO  (READ-ONLY SIGNAL) */
+  /** Read-only signal for the employee's refund requests */
   requestsResource = toSignal(
     this.route.paramMap.pipe(
       switchMap(params =>
@@ -63,7 +77,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO TOTALE DI RICHIESTE */
+  /** 
+   * Computed signal for the total number of requests.
+   * It excludes requests with status "DRAFT".
+   */
   totalRequests = computed(
     () => this.requestsResource().filter(
       r => r.status !== 'DRAFT'
@@ -71,7 +88,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO DI RICHIESTE APPROVATE */
+  /** 
+   * Computed signal for the number of approved requests.
+   * It counts only requests with status "APPROVED".
+   */
   approvedRequests = computed(
     () => this.requestsResource().filter(
       r => r.status === 'APPROVED'
@@ -79,7 +99,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO DI RICHIESTE RIFIUTATE */
+  /** 
+   * Computed signal for the number of rejected requests.
+   * It counts only requests with status "REJECTED".
+   */
   rejectedRequests = computed(
     () => this.requestsResource().filter(
       r => r.status === 'REJECTED'
@@ -87,7 +110,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER IL NUMERO DI RICHIESTE IN ATTESA */
+  /** 
+   * Computed signal for the number of pending requests.
+   * It counts requests with status "PENDING" or "IN_PROGRESS".
+   */
   pendingRequests = computed(
     () => this.requestsResource().filter(
       r => r.status === 'PENDING' ||
@@ -96,7 +122,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER L'IMPORTO TOTALE RICHIESTO (SOMMA DI TUTTE LE RICHIESTE NON IN BOZZA) */
+  /** 
+   * Computed signal for the total requested amount.
+   * It sums the totalRequestedAmount of all requests excluding those with status "DRAFT".
+   */
   totalRequestedAmount = computed(
     () => this.requestsResource().filter(
       r => r.status !== 'DRAFT'
@@ -107,7 +136,10 @@ export class EmployeeStatistics {
   );
 
 
-  /** COMPUTED PER L'IMPORTO TOTALE APPROVATO (SOMMA DI TUTTE LE RICHIESTE APPROVATE) */
+  /** 
+   * Computed signal for the total approved amount.
+   * It sums the totalApprovedAmount of all requests.
+   */
   totalApprovedAmount = computed(
     () => this.requestsResource().reduce(
       (sum, request) => sum + (request.totalApprovedAmount ?? 0),

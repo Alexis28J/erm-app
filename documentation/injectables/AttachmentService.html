@@ -148,6 +148,14 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>This service provides methods for handling file attachments related to expenses.
+It provides functionality to convert files into ExpenseAttachment objects.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -219,15 +227,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/app/core/services/attachment.service.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="21"
+                                    class="link-to-prism">src/app/core/services/attachment.service.ts:21</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER CONVERTIRE UN FILE IN UN OGGETTO ExpenseAttachment</p>
+                        <div class="io-description"><p>Converts the file into a base64-encoded string and wraps it in an ExpenseAttachment object.
+containing the file&#39;s name, type, and content (base64-encoded).</p>
 </div>
 
                             <div class="io-description">
@@ -239,6 +248,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -253,6 +263,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The file to be converted.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -262,7 +276,9 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>A promise that resolves to an ExpenseAttachment object 
+containing the file&#39;s name, type, and content (base64-encoded).</p>
+
                             </div>
                 </td>
             </tr>
@@ -278,6 +294,11 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
 import { ExpenseAttachment } from &#x27;../interfaces/expense&#x27;;
 
+/**
+ * This service provides methods for handling file attachments related to expenses.
+ * It provides functionality to convert files into ExpenseAttachment objects.
+ */
+
 @Injectable({
     providedIn: &#x27;root&#x27;
 })
@@ -285,7 +306,10 @@ import { ExpenseAttachment } from &#x27;../interfaces/expense&#x27;;
 export class AttachmentService {
 
     /**
-     * METODO PER CONVERTIRE UN FILE IN UN OGGETTO ExpenseAttachment
+     * Converts the file into a base64-encoded string and wraps it in an ExpenseAttachment object.
+     * @param file The file to be converted.
+     * @returns A promise that resolves to an ExpenseAttachment object 
+     * containing the file&#x27;s name, type, and content (base64-encoded).
      */
     fileToAttachment(
         file: File

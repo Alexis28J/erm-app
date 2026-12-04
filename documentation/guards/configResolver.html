@@ -144,6 +144,14 @@
 <div class="tab-content">
         <div class="tab-pane fade active in" id="info">
 
+                <p class="comment">
+                <h3>Description</h3>
+                </p>
+                <p class="comment">
+                    <p>This resolver is responsible for loading the system configuration before the route is activated.
+It ensures that the necessary configuration is available for the application to function correctly.</p>
+
+                </p>
 
 
 
@@ -159,13 +167,30 @@ import { inject } from &#x27;@angular/core&#x27;;
 import { tap } from &#x27;rxjs/operators&#x27;;
 import { ConfigService } from &#x27;../core/services/config-service&#x27;;
 
+
+/**
+ * This resolver is responsible for loading the system configuration before the route is activated.
+ * It ensures that the necessary configuration is available for the application to function correctly.
+ * 
+ * @returns An observable containing the loaded application configuration.
+ */
+
+
 export const configResolver: ResolveFn&lt;AppConfig&gt; &#x3D; () &#x3D;&gt; {
 
   /** INIIZIALIZZAZIONE DEL SERVIZIO DI CONFIGURAZIONE */
+  /**
+   * Initializes the configuration service by injecting it into the resolver.
+   * This ensures that the configuration service is available for use within the resolver.
+   */
   const configService &#x3D; inject(ConfigService);
 
 
   /** CARICAMENTO DELLA CONFIGURAZIONE DEGLI UTENTI */
+  /**
+   * Loads the application configuration using the configuration service.
+   * The loaded configuration is then set within the service for use throughout the application.
+   */
   return configService.loadConfig().pipe(
     tap(config &#x3D;&gt; configService.setConfig(config))
   );

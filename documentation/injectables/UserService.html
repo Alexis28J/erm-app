@@ -148,6 +148,15 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>This service is responsible for managing user-related operations within the application.
+It provides methods to retrieve, update, and manage user data, including fetching
+user details, employees, and associated refund request information.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -243,12 +252,14 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/core/services/user.service.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/core/services/user.service.ts:34</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Injection of HttpClient via the constructor</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -306,21 +317,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="44"
-                                    class="link-to-prism">src/app/core/services/user.service.ts:44</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="82"
+                                    class="link-to-prism">src/app/core/services/user.service.ts:82</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE I DIPENDENTI (EMPLOYEES)</p>
+                        <div class="io-description"><p>This method retrieves all users with the role of employee, excluding system configuration users.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="../interfaces/User.html" target="_self" >Observable&lt;User[]&gt;</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An observable containing an array of employee users.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -345,15 +360,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="63"
-                                    class="link-to-prism">src/app/core/services/user.service.ts:63</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="113"
+                                    class="link-to-prism">src/app/core/services/user.service.ts:113</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE I DETTAGLI DI UNA RICHIESTA CON I DATI DELL&#39;UTENTE ASSOCIATO</p>
+                        <div class="io-description"><p>This method retrieves the details of a refund request along with the associated user data.</p>
 </div>
 
                             <div class="io-description">
@@ -365,6 +380,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -379,6 +395,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the refund request to retrieve.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -388,7 +408,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing the refund request with the associated user data.</p>
+
                             </div>
                 </td>
             </tr>
@@ -414,15 +435,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="36"
-                                    class="link-to-prism">src/app/core/services/user.service.ts:36</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/app/core/services/user.service.ts:70</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL&#39;EMAIL</p>
+                        <div class="io-description"><p>This method retrieves a user by their email address.</p>
 </div>
 
                             <div class="io-description">
@@ -434,6 +455,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -448,6 +470,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The email of the user to retrieve.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -457,7 +483,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing the user with the specified email, or undefined if not found.</p>
+
                             </div>
                 </td>
             </tr>
@@ -483,15 +510,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="30"
-                                    class="link-to-prism">src/app/core/services/user.service.ts:30</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="59"
+                                    class="link-to-prism">src/app/core/services/user.service.ts:59</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL&#39;ID</p>
+                        <div class="io-description"><p>This method retrieves a user by their ID.</p>
 </div>
 
                             <div class="io-description">
@@ -503,6 +530,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -517,6 +545,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the user to retrieve.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -526,7 +558,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing the user with the specified ID.</p>
+
                             </div>
                 </td>
             </tr>
@@ -552,21 +585,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/app/core/services/user.service.ts:22</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/app/core/services/user.service.ts:46</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE TUTTI GLI UTENTI</p>
+                        <div class="io-description"><p>This method retrieves all users, excluding those marked as system configuration users.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="../interfaces/User.html" target="_self" >Observable&lt;User[]&gt;</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An observable containing an array of all non-system configuration users.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -591,15 +628,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="54"
-                                    class="link-to-prism">src/app/core/services/user.service.ts:54</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/core/services/user.service.ts:99</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER AGGIORNARE UN UTENTE</p>
+                        <div class="io-description"><p>This method updates an existing user by their ID.
+It sends a PUT request to the API with the updated user data.</p>
 </div>
 
                             <div class="io-description">
@@ -611,6 +649,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -625,6 +664,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the user to update.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>user</td>
@@ -637,6 +680,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The updated user data.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -646,7 +693,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing the updated user.</p>
+
                             </div>
                 </td>
             </tr>
@@ -685,10 +733,17 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/core/services/user.service.ts:16</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/core/services/user.service.ts:34</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The base URL for the users API endpoint used to manage user data.
+It is constructed using the environment&#39;s API URL.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -699,13 +754,26 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
-import { environment } from &#x27;../../../environments/environment.development&#x27;;
 import { HttpClient } from &#x27;@angular/common/http&#x27;;
+
+/** RXJS */
 import { map, Observable, switchMap } from &#x27;rxjs&#x27;;
+
+/** Environment configuration */
+import { environment } from &#x27;../../../environments/environment.development&#x27;;
+
+/** Interfaces */
 import { RequestWithUser, User } from &#x27;../interfaces/user&#x27;;
 import { UserRole } from &#x27;../interfaces/enum&#x27;;
 import { RefundRequest } from &#x27;../interfaces/refund-request&#x27;;
 
+////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * This service is responsible for managing user-related operations within the application.
+ * It provides methods to retrieve, update, and manage user data, including fetching
+ * user details, employees, and associated refund request information.
+ */
 
 @Injectable({
   providedIn: &#x27;root&#x27;,
@@ -713,12 +781,22 @@ import { RefundRequest } from &#x27;../interfaces/refund-request&#x27;;
 
 export class UserService {
 
+  /**
+   * The base URL for the users API endpoint used to manage user data.
+   * It is constructed using the environment&#x27;s API URL.
+   */
   private readonly apiUrl &#x3D; &#x60;${environment.apiUrl}/users&#x60;;
 
+
+  /** Injection of HttpClient via the constructor */
   constructor(private http: HttpClient) { }
 
 
-  /** METODO PER OTTENERE TUTTI GLI UTENTI */
+  /**
+   * This method retrieves all users, excluding those marked as system configuration users.
+   * 
+   * @returns An observable containing an array of all non-system configuration users.
+   */
   getUsers(): Observable&lt;User[]&gt; {
     return this.http.get&lt;User[]&gt;(this.apiUrl).pipe(
       map(users &#x3D;&gt; users.filter(user &#x3D;&gt; !user.systemConfig))
@@ -726,13 +804,23 @@ export class UserService {
   }
 
 
-  /** METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL&#x27;ID */
+  /**
+   * This method retrieves a user by their ID.
+   * 
+   * @param id The ID of the user to retrieve.
+   * @returns An observable containing the user with the specified ID.
+   */
   getUserById(id: string): Observable&lt;User&gt; {
     return this.http.get&lt;User&gt;(&#x60;${this.apiUrl}/${id}&#x60;);
   }
 
 
-  /** METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL&#x27;EMAIL */
+  /**
+   * This method retrieves a user by their email address.
+   * 
+   * @param email The email of the user to retrieve.
+   * @returns An observable containing the user with the specified email, or undefined if not found.
+   */
   getUserByEmail(email: string): Observable&lt;User | undefined&gt; {
     return this.http
       .get&lt;User[]&gt;(&#x60;${this.apiUrl}?email&#x3D;${email}&#x60;)
@@ -740,7 +828,11 @@ export class UserService {
   }
 
 
-  /** METODO PER OTTENERE I DIPENDENTI (EMPLOYEES) */
+  /**
+   * This method retrieves all users with the role of employee, excluding system configuration users.
+   * 
+   * @returns An observable containing an array of employee users.
+   */
   getEmployees(): Observable&lt;User[]&gt; {
     return this.getUsers().pipe(
       map(users &#x3D;&gt;
@@ -750,7 +842,14 @@ export class UserService {
   }
 
 
-  /** METODO PER AGGIORNARE UN UTENTE */
+  /**
+   * This method updates an existing user by their ID.
+   * It sends a PUT request to the API with the updated user data.
+   * 
+   * @param id The ID of the user to update.
+   * @param user The updated user data.
+   * @returns An observable containing the updated user.
+   */
   updateUser(id: string, user: User): Observable&lt;User&gt; {
     return this.http.put&lt;User&gt;(
       &#x60;${this.apiUrl}/${id}&#x60;,
@@ -759,7 +858,12 @@ export class UserService {
   }
 
 
-  /** METODO PER OTTENERE I DETTAGLI DI UNA RICHIESTA CON I DATI DELL&#x27;UTENTE ASSOCIATO */
+  /**
+   * This method retrieves the details of a refund request along with the associated user data.
+   * 
+   * @param requestId The ID of the refund request to retrieve.
+   * @returns An observable containing the refund request with the associated user data.
+   */
   getRequestDetails(requestId: string): Observable&lt;RequestWithUser&gt; {
 
     return this.http.get&lt;RefundRequest&gt;(&#x60;${environment.apiUrl}/refundRequests/${requestId}&#x60;).pipe(

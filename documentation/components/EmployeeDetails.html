@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>EmployeeDetails component displays detailed information about a specific employee.
+It retrieves the employee ID from the route parameters and fetches the corresponding
+employee details from the UserService. It also includes subcomponents for displaying
+employee statistics and request history.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -353,13 +368,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:56</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER I DETTAGLI DELL&#39;IMPIEGATO</p>
+                    <div class="io-description"><p>Signal for the employee details retrieved from the user service</p>
 </div>
                 </td>
             </tr>
@@ -397,13 +412,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:45</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER L&#39;ID DELL&#39;IMPIEGATO</p>
+                    <div class="io-description"><p>Signal for the employee ID extracted from the route parameters</p>
 </div>
                 </td>
             </tr>
@@ -435,13 +450,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:24</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:40</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Activated route and user service injections</p>
 </div>
                 </td>
             </tr>
@@ -473,7 +488,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:25</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/hr/employee-details/employee-details.ts:41</a></div>
                         </td>
                     </tr>
 
@@ -488,15 +503,30 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
 import { ActivatedRoute, RouterLink } from &#x27;@angular/router&#x27;;
-import { UserService } from &#x27;../../../core/services/user.service&#x27;;
 import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
-import { map, switchMap } from &#x27;rxjs&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+
+/** RxJS operators */
+import { map, switchMap } from &#x27;rxjs&#x27;;
+
+/** Services */
+import { UserService } from &#x27;../../../core/services/user.service&#x27;;
+
+/** Subcomponents */
 import { EmployeeStatistics } from &#x27;./employee-statistics/employee-statistics&#x27;;
 import { EmployeeRequestHistory } from &#x27;./employee-request-history/employee-request-history&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * EmployeeDetails component displays detailed information about a specific employee.
+ * It retrieves the employee ID from the route parameters and fetches the corresponding
+ * employee details from the UserService. It also includes subcomponents for displaying
+ * employee statistics and request history.
+ */
 
 @Component({
   imports: [CommonModule, MatCardModule, RouterLink,
@@ -508,12 +538,12 @@ import { EmployeeRequestHistory } from &#x27;./employee-request-history/employee
 })
 export class EmployeeDetails {
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Activated route and user service injections */
   private route &#x3D; inject(ActivatedRoute);
   private userService &#x3D; inject(UserService);
 
 
-  /** SIGNAL PER L&#x27;ID DELL&#x27;IMPIEGATO */
+  /** Signal for the employee ID extracted from the route parameters */
   employeeId &#x3D; toSignal(
     this.route.paramMap.pipe(
       map(params &#x3D;&gt; params.get(&#x27;id&#x27;) ?? &#x27;&#x27;)
@@ -524,7 +554,7 @@ export class EmployeeDetails {
   );
 
 
-  /** SIGNAL PER I DETTAGLI DELL&#x27;IMPIEGATO */
+  /** Signal for the employee details retrieved from the user service */
   employee &#x3D; toSignal(
     this.route.paramMap.pipe(
       switchMap(params &#x3D;&gt;

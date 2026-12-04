@@ -148,6 +148,15 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service for managing the application&#39;s language settings.
+It provides methods for setting, toggling, and observing the current language.
+For now, it supports toggling between Italian (&#39;it&#39;) and English (&#39;en&#39;).</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -252,15 +261,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="28"
-                                    class="link-to-prism">src/app/core/services/language.service.ts:28</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="50"
+                                    class="link-to-prism">src/app/core/services/language.service.ts:50</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER IMPOSTARE LA LINGUA CORRENTE</p>
+                        <div class="io-description"><p>Sets the current language. It updates both the local storage and the internal signal.</p>
 </div>
 
                             <div class="io-description">
@@ -272,6 +281,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -286,6 +296,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The new language to be set.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -321,15 +335,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="35"
-                                    class="link-to-prism">src/app/core/services/language.service.ts:35</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="60"
+                                    class="link-to-prism">src/app/core/services/language.service.ts:60</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER TOGGLE LA LINGUA CORRENTE</p>
+                        <div class="io-description"><p>Toggles the current language between &#39;it&#39; and &#39;en&#39;.
+If the current language is &#39;it&#39;, it switches to &#39;en&#39;, and vice versa.</p>
 </div>
 
                         <div class="io-description">
@@ -375,13 +390,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/core/services/language.service.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/core/services/language.service.ts:25</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL CHE CONTIENE LA LINGUA CORRENTE</p>
+                    <div class="io-description"><p>Signal that stores the current language setting.</p>
 </div>
                 </td>
             </tr>
@@ -415,13 +430,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/services/language.service.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/core/services/language.service.ts:41</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL CHE CONTIENE IL DIZIONARIO DELLA LINGUA CORRENTE</p>
+                    <div class="io-description"><p>Signal that contains the dictionary of the current language.
+It provides the translations for the current language setting.</p>
 </div>
                 </td>
             </tr>
@@ -453,13 +469,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/core/services/language.service.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/core/services/language.service.ts:34</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PUBBLICA CHE ESPONE LA LINGUA CORRENTE COME READONLY</p>
+                    <div class="io-description"><p>Signal that exposes as readonly the current language setting.
+It provides a way to observe the current language without allowing direct modification.</p>
 </div>
                 </td>
             </tr>
@@ -473,8 +490,18 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { computed, Injectable, signal } from &#x27;@angular/core&#x27;;
+
+/** i18n modules */
 import { Language } from &#x27;../i18n/language.type&#x27;;
 import { translations } from &#x27;../i18n/translations&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Service for managing the application&#x27;s language settings.
+ * It provides methods for setting, toggling, and observing the current language.
+ * For now, it supports toggling between Italian (&#x27;it&#x27;) and English (&#x27;en&#x27;).
+ */
 
 @Injectable({
     providedIn: &quot;root&quot;
@@ -482,30 +509,44 @@ import { translations } from &#x27;../i18n/translations&#x27;;
 
 export class LanguageService {
 
-    /** SIGNAL CHE CONTIENE LA LINGUA CORRENTE */
+    /**
+     * Signal that stores the current language setting.
+     */
     private readonly _language &#x3D; signal&lt;Language&gt;(
         (localStorage.getItem(&#x27;language&#x27;) as Language) ?? &#x27;it&#x27;
     );
 
 
-    /** SIGNAL PUBBLICA CHE ESPONE LA LINGUA CORRENTE COME READONLY */
+    /**
+     * Signal that exposes as readonly the current language setting.
+     * It provides a way to observe the current language without allowing direct modification.
+     */
     readonly language &#x3D; this._language.asReadonly();
 
 
-    /** SIGNAL CHE CONTIENE IL DIZIONARIO DELLA LINGUA CORRENTE */
+    /**
+     * Signal that contains the dictionary of the current language.
+     * It provides the translations for the current language setting.
+     */
     readonly dictionary &#x3D; computed(
         () &#x3D;&gt; translations[this.language()]
     );
 
 
-    /** METODO PER IMPOSTARE LA LINGUA CORRENTE */
+    /**
+     * Sets the current language. It updates both the local storage and the internal signal.
+     * @param language The new language to be set.
+     */
     setLanguage(language: Language): void {
         localStorage.setItem(&#x27;language&#x27;, language);
         this._language.set(language);
     }
 
 
-    /** METODO PER TOGGLE LA LINGUA CORRENTE */
+    /**
+     * Toggles the current language between &#x27;it&#x27; and &#x27;en&#x27;.
+     * If the current language is &#x27;it&#x27;, it switches to &#x27;en&#x27;, and vice versa.
+     */
     toggleLanguage(): void {
         this.setLanguage(
             this.language() &#x3D;&#x3D;&#x3D; &#x27;it&#x27;

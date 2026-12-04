@@ -1,19 +1,30 @@
+/** Angular modules */
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+
+/** Services */
 import { AuthService } from '../services/auth.service';
+
+///////////////////////////////////////////////////////////////////////////////////////
+
 
 export const authGuard: CanActivateFn = () => {
 
-  /** INIETTA I SERVIZI NECESSARI */
+  /** Injection of the necessary services */
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  /** VERIFICA SE L'UTENTE È LOGGATO */
+
+  /** 
+   * This guard checks if the user is logged in and allows (returns true)
+   *  or denies (returns false or a UrlTree) access accordingly 
+   */
   if (authService.isLoggedIn()) {
     return true;
   }
 
-  /** REINDIRIZZA L'UTENTE ALLA PAGINA DI LOGIN SE NON È LOGGATO */
+
+  /**  Redirects the user to the login page if they are not logged in */
   return router.createUrlTree(['/login']);
 
 };

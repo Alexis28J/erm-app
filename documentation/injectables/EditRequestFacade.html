@@ -148,6 +148,22 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Facade responsible for the Edit Request workflow.</p>
+<p>This facade coordinates:</p>
+<ul>
+<li>loading request data provided by the resolver</li>
+<li>populating the request form</li>
+<li>saving draft changes</li>
+<li>submitting the edited request</li>
+</ul>
+<p>It acts as an intermediary between the component and the underlying services,
+i.e., it handles the business logic while the component focuses on the UI.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -274,7 +290,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:37</a></div>
                             </td>
                         </tr>
 
@@ -309,15 +325,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="71"
-                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:71</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="115"
+                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:115</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PRIVATO PER COSTRUIRE LA STRUTTURA DELLA RICHIESTA AGGIORNATA</p>
+                        <div class="io-description"><p>Creates an updated RefundRequest object using the current form values.
+The original request data is preserved while editable fields are replaced
+with the current form state.</p>
 </div>
 
                             <div class="io-description">
@@ -329,6 +347,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -343,6 +362,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Target request status.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -352,7 +375,15 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Updated RefundRequest object.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error when the request is not loaded.</p>
+</li>
+                                </ul>
                             </div>
                 </td>
             </tr>
@@ -378,15 +409,18 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="55"
-                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:55</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="98"
+                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:98</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER INIZIALIZZARE IL FACADE CON LA RICHIESTA CARICATA DAL RESOLVER</p>
+                        <div class="io-description"><p>Method that resets the form.
+Calls populateExpenses with an empty array.
+Resets the initialized flag.
+Updates the request signal with the existing request loaded by the resolver (request-resolver).</p>
 </div>
 
                             <div class="io-description">
@@ -398,6 +432,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -412,6 +447,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Request loaded by the resolver.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -447,21 +486,26 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="103"
-                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:103</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:152</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER SALVARE LA RICHIESTA COME BOZZA</p>
+                        <div class="io-description"><p>Saves the current request as a draft.
+The request remains editable (by the employee) and is stored with &quot;draft&quot; status.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Observable returned by the updateRequest method of the RefundRequestService.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -486,21 +530,32 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="113"
-                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:113</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="167"
+                                    class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:167</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER INVIARE LA RICHIESTA</p>
+                        <div class="io-description"><p>The request status is changed to &quot;pending&quot; and can no longer be edited.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Observable returned by the updateRequest method of the RefundRequestService.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error when the user is not found or the form is invalid.</p>
+</li>
+                                </ul>
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -537,7 +592,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:45</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:72</a></div>
                         </td>
                     </tr>
 
@@ -569,13 +624,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:44</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:71</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DEI SERVIZI E VARIABILI NECESSARIE PER LA MODIFICA DELLA RICHIESTA</p>
+                    <div class="io-description"><p>Injection of required services</p>
 </div>
                 </td>
             </tr>
@@ -607,10 +662,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:47</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:77</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Flag indicating whether the form has been initialized</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -639,7 +700,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:73</a></div>
                         </td>
                     </tr>
 
@@ -671,13 +732,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:51</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/core/services/facades/edit-request.facade.ts:87</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SEGNALE PER MEMORIZZARE LA RICHIESTA CARICATA DAL RESOLVER</p>
+                    <div class="io-description"><p>Signal that contains the request (RefundRequest object) loaded
+by the resolver (request-resolver).</p>
+<p>When the signal changes, the form is automatically
+populated through the initialization effect.</p>
 </div>
                 </td>
             </tr>
@@ -691,24 +755,50 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { effect, inject, Injectable, signal } from &#x27;@angular/core&#x27;;
+
+/** RXJS */
+import { throwError } from &#x27;rxjs&#x27;;
+
+/** Facades */
 import { RequestFormFacade } from &#x27;./request-form.facade&#x27;;
+
+/** Services */
 import { AuthService } from &#x27;../auth.service&#x27;;
 import { RefundRequestService } from &#x27;../refund-request.service&#x27;;
+
+/** Interfaces */
 import { RequestStatus } from &#x27;../../interfaces/enum&#x27;;
 import { RefundRequest } from &#x27;../../interfaces/refund-request&#x27;;
 import { Expense } from &#x27;../../interfaces/expense&#x27;;
-import { throwError } from &#x27;rxjs&#x27;;
 
+//////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Facade responsible for the Edit Request workflow.
+ *
+ * This facade coordinates:
+ * - loading request data provided by the resolver
+ * - populating the request form
+ * - saving draft changes
+ * - submitting the edited request
+ *
+ * It acts as an intermediary between the component and the underlying services,
+ * i.e., it handles the business logic while the component focuses on the UI.
+ */
 
 @Injectable({
     providedIn: &#x27;root&#x27;
 })
-
 export class EditRequestFacade {
 
     constructor() {
 
-        /** EFFETTO PER POPOLARE IL FORM QUANDO LA RICHIESTA VIENE CARICATA */
+        /**
+         * Effect that populates the form when the request is loaded.
+         * It checks if the request exists and if the form has not been initialized yet.
+         * If both conditions are met, it patches the form with the request data and populates the expenses.
+         * Finally, it sets the initialized flag to true.
+         */
         effect(() &#x3D;&gt; {
 
             const request &#x3D; this.request();
@@ -732,18 +822,34 @@ export class EditRequestFacade {
     }
 
 
-    /** INIEZIONE DEI SERVIZI E VARIABILI NECESSARIE PER LA MODIFICA DELLA RICHIESTA */
+    /** Injection of required services */
     readonly formFacade &#x3D; inject(RequestFormFacade);
     private authService &#x3D; inject(AuthService);
     private refundRequestService &#x3D; inject(RefundRequestService);
+
+
+    /** Flag indicating whether the form has been initialized */
     private initialized &#x3D; false;
 
 
-    /** SEGNALE PER MEMORIZZARE LA RICHIESTA CARICATA DAL RESOLVER */
+    /** 
+     * Signal that contains the request (RefundRequest object) loaded 
+     * by the resolver (request-resolver).
+     * 
+     * When the signal changes, the form is automatically 
+     * populated through the initialization effect.
+    */
     readonly request &#x3D; signal&lt;RefundRequest | null&gt;(null);
 
 
-    /** METODO PER INIZIALIZZARE IL FACADE CON LA RICHIESTA CARICATA DAL RESOLVER */
+    /**
+     * Method that resets the form.
+     * Calls populateExpenses with an empty array.
+     * Resets the initialized flag.
+     * Updates the request signal with the existing request loaded by the resolver (request-resolver).
+     * 
+     * @param request Request loaded by the resolver.
+     */
     initialize(request: RefundRequest): void {
         this.formFacade.requestForm.reset();
         this.formFacade.populateExpenses([]);
@@ -751,15 +857,16 @@ export class EditRequestFacade {
         this.request.set(request);
     }
 
-    /** Quindi, il flusso per ottenere la richiesta aggiornata nel form è il seguente:
-     * 1. Il resolver carica la richiesta dal backend tramite il RefundRequestService.
-     * 2. Il componente (EditRequest) chiama il metodo initialize del facade con la richiesta caricata.
-     * 3. Il signal request viene aggiornato e tramite, l&#x27;effetto definito nel costruttore, 
-     * il form viene popolato con i dati della richiesta.
+
+    /**  
+     * Creates an updated RefundRequest object using the current form values.
+     * The original request data is preserved while editable fields are replaced 
+     * with the current form state.
+     * 
+     * @param status Target request status.
+     * @returns Updated RefundRequest object.
+     * @throws Error when the request is not loaded.
      */
-
-
-    /** METODO PRIVATO PER COSTRUIRE LA STRUTTURA DELLA RICHIESTA AGGIORNATA */
     private buildRequest(
         status: RequestStatus
     ): RefundRequest {
@@ -791,7 +898,12 @@ export class EditRequestFacade {
     }
 
 
-    /** METODO PER SALVARE LA RICHIESTA COME BOZZA */
+    /**
+     * Saves the current request as a draft.
+     * The request remains editable (by the employee) and is stored with &quot;draft&quot; status.
+     * 
+     * @returns Observable returned by the updateRequest method of the RefundRequestService.
+     */
     saveDraft() {
 
         const request &#x3D; this.buildRequest(RequestStatus.DRAFT);
@@ -801,7 +913,12 @@ export class EditRequestFacade {
     }
 
 
-    /** METODO PER INVIARE LA RICHIESTA */
+    /**
+     * The request status is changed to &quot;pending&quot; and can no longer be edited.
+     * 
+     * @returns Observable returned by the updateRequest method of the RefundRequestService.
+     * @throws Error when the user is not found or the form is invalid.
+     */
     submitRequest() {
 
         const currentUser &#x3D; this.authService.getCurrentUser();

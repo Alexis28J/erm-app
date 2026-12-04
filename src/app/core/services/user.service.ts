@@ -1,11 +1,19 @@
+/** Angular modules */
 import { Injectable } from '@angular/core';
-import { environment } from '../../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
+
+/** RXJS */
 import { map, Observable, switchMap } from 'rxjs';
+
+/** Environment configuration */
+import { environment } from '../../../environments/environment.development';
+
+/** Interfaces */
 import { RequestWithUser, User } from '../interfaces/user';
 import { UserRole } from '../interfaces/enum';
 import { RefundRequest } from '../interfaces/refund-request';
 
+////////////////////////////////////////////////////////////////////////////////////////
 
 /**
  * This service is responsible for managing user-related operations within the application.
@@ -13,15 +21,12 @@ import { RefundRequest } from '../interfaces/refund-request';
  * user details, employees, and associated refund request information.
  */
 
-
 @Injectable({
   providedIn: 'root',
 })
 
 export class UserService {
 
-
-  /** URL API PER GLI UTENTI */
   /**
    * The base URL for the users API endpoint used to manage user data.
    * It is constructed using the environment's API URL.
@@ -29,12 +34,12 @@ export class UserService {
   private readonly apiUrl = `${environment.apiUrl}/users`;
 
 
+  /** Injection of HttpClient via the constructor */
   constructor(private http: HttpClient) { }
 
 
-  /** METODO PER OTTENERE TUTTI GLI UTENTI */
   /**
-   * Retrieves all users, excluding those marked as system configuration users.
+   * This method retrieves all users, excluding those marked as system configuration users.
    * 
    * @returns An observable containing an array of all non-system configuration users.
    */
@@ -45,9 +50,8 @@ export class UserService {
   }
 
 
-  /** METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL'ID */
   /**
-   * Retrieves a user by their ID.
+   * This method retrieves a user by their ID.
    * 
    * @param id The ID of the user to retrieve.
    * @returns An observable containing the user with the specified ID.
@@ -57,9 +61,8 @@ export class UserService {
   }
 
 
-  /** METODO PER OTTENERE UN UTENTE SPECIFICO IN BASE ALL'EMAIL */
   /**
-   * Retrieves a user by their email address.
+   * This method retrieves a user by their email address.
    * 
    * @param email The email of the user to retrieve.
    * @returns An observable containing the user with the specified email, or undefined if not found.
@@ -71,9 +74,8 @@ export class UserService {
   }
 
 
-  /** METODO PER OTTENERE I DIPENDENTI (EMPLOYEES) */
   /**
-   * Retrieves all users with the role of employee, excluding system configuration users.
+   * This method retrieves all users with the role of employee, excluding system configuration users.
    * 
    * @returns An observable containing an array of employee users.
    */
@@ -86,10 +88,9 @@ export class UserService {
   }
 
 
-  /** METODO PER AGGIORNARE UN UTENTE */
   /**
-   * Updates an existing user by their ID.
-   * Sends a PUT request to the API with the updated user data.
+   * This method updates an existing user by their ID.
+   * It sends a PUT request to the API with the updated user data.
    * 
    * @param id The ID of the user to update.
    * @param user The updated user data.
@@ -103,9 +104,8 @@ export class UserService {
   }
 
 
-  /** METODO PER OTTENERE I DETTAGLI DI UNA RICHIESTA CON I DATI DELL'UTENTE ASSOCIATO */
   /**
-   * Retrieves the details of a refund request along with the associated user data.
+   * This method retrieves the details of a refund request along with the associated user data.
    * 
    * @param requestId The ID of the refund request to retrieve.
    * @returns An observable containing the refund request with the associated user data.

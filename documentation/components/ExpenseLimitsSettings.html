@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Expense Limits Settings Component
+This component allows HR users to view and manage expense limits.
+It provides a reactive form interface for modifying expense limits and
+saving the changes to the HR configuration.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -403,7 +418,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:45</a></div>
                             </td>
                         </tr>
 
@@ -442,15 +457,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="254"
-                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:254</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="297"
+                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:297</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA</p>
+                        <div class="io-description"><p>This method builds a FormArray for the expense limits form based on the provided limits array.
+It allows dynamic creation of form controls for each expense limit,
+facilitating form management and validation.</p>
 </div>
 
                             <div class="io-description">
@@ -462,6 +479,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -476,6 +494,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The array of expense limits to be used for building the form.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -485,7 +507,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>A FormArray containing FormGroup instances for each expense limit.</p>
+
                             </div>
                 </td>
             </tr>
@@ -511,15 +534,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="133"
-                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:133</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="169"
+                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:169</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL</p>
+                        <div class="io-description"><p>This method imports expense limits from an Excel file and updates the HR configuration accordingly.
+The Excel file should contain the expense limits with columns for Name, MaxAmount, and ReceiptRequired.
+Because, otherwise, the validation of the imported data willfail.</p>
 </div>
 
                             <div class="io-description">
@@ -531,6 +556,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -545,6 +571,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The file input change event containing the selected Excel file.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -580,15 +610,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="103"
-                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:103</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:133</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR</p>
+                        <div class="io-description"><p>This method saves the current state of the expense limits form to the HR configuration.
+The HR user can modify the expense limits and save the changes to the configuration.</p>
 </div>
 
                         <div class="io-description">
@@ -632,13 +663,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:75</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="93" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:93</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIETTAZIONE DEL CHANGE DETECTOR REF</p>
+                    <div class="io-description"><p>Injection of the ChangeDetectorRef service</p>
 </div>
                 </td>
             </tr>
@@ -670,13 +701,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:87</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:105</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR</p>
+                    <div class="io-description"><p>Signal containing the System configuration</p>
 </div>
                 </td>
             </tr>
@@ -709,13 +740,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:63</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:81</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR</p>
+                    <div class="io-description"><p>Injection of the HR configuration service</p>
 </div>
                 </td>
             </tr>
@@ -750,13 +781,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:79</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:97</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE</p>
+                    <div class="io-description"><p>Columns to display in the expense limits table</p>
 </div>
                 </td>
             </tr>
@@ -789,13 +820,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:59</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:77</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIETTAZIONE DEL FORM BUILDER</p>
+                    <div class="io-description"><p>Injection of the FormBuilder service</p>
 </div>
                 </td>
             </tr>
@@ -828,13 +859,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="91" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:91</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="113" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:113</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIZIALIZZAZIONE DEL FORM REATTIVO</p>
+                    <div class="io-description"><p>Initialization of the reactive form.
+This form contains the reactive array for managing expense limits i.e.
+the &#39;expenseLimits&#39; FormArray.</p>
 </div>
                 </td>
             </tr>
@@ -867,13 +900,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:67</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:85</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIETTAZIONE DEL SERVIZIO DI NOTIFICHE</p>
+                    <div class="io-description"><p>Injection of the notification service</p>
 </div>
                 </td>
             </tr>
@@ -906,13 +939,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:71</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:89</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIETTAZIONE DEL ROUTER</p>
+                    <div class="io-description"><p>Injection of the Router service</p>
 </div>
                 </td>
             </tr>
@@ -941,14 +974,17 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:97</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="124" class="link-to-prism">src/app/features/hr/expense-limits-settings/expense-limits-settings.ts:124</a></div>
                                 </td>
                             </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-description"><p>GETTER PER L&#39;ARRAY REATTIVO DEI LIMITI DI SPESE</p>
+                                <div class="io-description"><p>Getter for the reactive array of expense limits.
+It retrieves the current FormArray of expense limits from the reactive form</p>
 </div>
 
+                                <div>
+                                </div>
                                 <div class="io-description">
                                     <b>Returns : </b>    <code>FormArray&lt;any&gt;</code>
 
@@ -964,12 +1000,8 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, effect, inject } from &#x27;@angular/core&#x27;;
-import { AppConfig } from &#x27;../../../core/interfaces/app-config&#x27;;
 import { Router } from &#x27;@angular/router&#x27;;
 import { FormBuilder, FormArray } from &#x27;@angular/forms&#x27;;
-import { ConfigService } from &#x27;../../../core/services/config-service&#x27;;
-import { ExpenseLimit } from &#x27;../../../core/interfaces/expense-limit&#x27;;
-import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
@@ -980,8 +1012,26 @@ import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
+
+/** Excel library for importing/exporting data */
 import * as XLSX from &#x27;xlsx&#x27;;
 
+/** Interfaces */
+import { AppConfig } from &#x27;../../../core/interfaces/app-config&#x27;;
+import { ExpenseLimit } from &#x27;../../../core/interfaces/expense-limit&#x27;;
+
+/** Services */
+import { ConfigService } from &#x27;../../../core/services/config-service&#x27;;
+import { Notification } from &#x27;../../../shared/notification-service/notification&#x27;;
+
+///////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Expense Limits Settings Component
+ * This component allows HR users to view and manage expense limits.
+ * It provides a reactive form interface for modifying expense limits and 
+ * saving the changes to the HR configuration.
+ */
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, MatCardModule,
@@ -996,8 +1046,11 @@ export class ExpenseLimitsSettings {
 
   constructor() {
 
-    /** EFFECT CHE OSSERVA IL SIGNAL DELLA CONFIGURAZIONE HR 
-     * E AGGIORNA I LIMITI DI SPESA DI CONSEGUENZA */
+    /** 
+     * This effect monitors the HR configuration signal and 
+     * updates the expense limits form accordingly.
+     * It ensures that the form always reflects the latest configuration.
+     */
     effect(() &#x3D;&gt; {
 
       const config &#x3D; this.config();
@@ -1020,27 +1073,27 @@ export class ExpenseLimitsSettings {
   }
 
 
-  /** INIETTAZIONE DEL FORM BUILDER */
+  /** Injection of the FormBuilder service */
   private readonly fb &#x3D; inject(FormBuilder);
 
 
-  /** INIETTAZIONE DEL SERVIZIO DI CONFIGURAZIONE HR */
+  /** Injection of the HR configuration service */
   private readonly configService &#x3D; inject(ConfigService);
 
 
-  /** INIETTAZIONE DEL SERVIZIO DI NOTIFICHE */
+  /** Injection of the notification service */
   private readonly notification &#x3D; inject(Notification);
 
 
-  /** INIETTAZIONE DEL ROUTER */
+  /** Injection of the Router service */
   private readonly router &#x3D; inject(Router);
 
 
-  /** INIETTAZIONE DEL CHANGE DETECTOR REF */
+  /** Injection of the ChangeDetectorRef service */
   private readonly cdr &#x3D; inject(ChangeDetectorRef);
 
 
-  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEI LIMITI DI SPESE */
+  /** Columns to display in the expense limits table */
   displayedColumns &#x3D; [
     &#x27;category&#x27;,
     &#x27;maxAmount&#x27;,
@@ -1048,23 +1101,35 @@ export class ExpenseLimitsSettings {
   ]
 
 
-  /** SIGNAL CHE CONTIENE LA CONFIGURAZIONE HR */
+  /** Signal containing the System configuration */
   readonly config &#x3D; this.configService.config;
 
 
-  /** INIZIALIZZAZIONE DEL FORM REATTIVO */
+  /** 
+   * Initialization of the reactive form.
+   * This form contains the reactive array for managing expense limits i.e. 
+   * the &#x27;expenseLimits&#x27; FormArray.
+  */
   form &#x3D; this.fb.group({
     expenseLimits: this.fb.array([])
   });
 
 
-  /** GETTER PER L&#x27;ARRAY REATTIVO DEI LIMITI DI SPESE */
+  /** 
+   * Getter for the reactive array of expense limits.
+   * It retrieves the current FormArray of expense limits from the reactive form 
+   * 
+   * @returns The FormArray containing the expense limits.
+   */
   get expenseLimits(): FormArray&lt;any&gt; {
     return this.form.controls.expenseLimits;
   }
 
 
-  /** METODO PER SALVARE LE MODIFICHE ALLA CONFIGURAZIONE HR */
+  /** 
+   * This method saves the current state of the expense limits form to the HR configuration.
+   * The HR user can modify the expense limits and save the changes to the configuration.
+   */
   save(): void {
 
     const currentConfig &#x3D; this.config();
@@ -1094,7 +1159,13 @@ export class ExpenseLimitsSettings {
   }
 
 
-  /** METODO PER IMPORTARE I LIMITI DI SPESE DA UN FILE EXCEL */
+  /** 
+   * This method imports expense limits from an Excel file and updates the HR configuration accordingly.
+   * The Excel file should contain the expense limits with columns for Name, MaxAmount, and ReceiptRequired.
+   * Because, otherwise, the validation of the imported data willfail.
+   * 
+   * @param event The file input change event containing the selected Excel file.
+   */
   importExpenseLimits(
     event: Event
   ): void {
@@ -1114,7 +1185,7 @@ export class ExpenseLimitsSettings {
     }
 
 
-    /** Lettura del file Excel */
+    /** Create a FileReader to read the selected Excel file */
     const reader &#x3D; new FileReader();
 
     reader.onload &#x3D; (e) &#x3D;&gt; {
@@ -1130,7 +1201,7 @@ export class ExpenseLimitsSettings {
         const rawData &#x3D; XLSX.utils.sheet_to_json(worksheet);
 
 
-        /** Conversione dei dati raw in oggetti di tipo ExpenseLimit */
+        /** Convert the raw data into ExpenseLimit objects */
         const limits: ExpenseLimit[] &#x3D;
           rawData.map((row: any) &#x3D;&gt; {
 
@@ -1149,7 +1220,7 @@ export class ExpenseLimitsSettings {
           });
 
 
-        /** Validazione dei limiti di spese importati */
+        /** Validate the imported expense limits */
         const hasInvalidRows &#x3D; limits.some(limit &#x3D;&gt; !limit.name || isNaN(limit.maxAmount) ||
           limit.maxAmount &lt; 0);
 
@@ -1159,7 +1230,7 @@ export class ExpenseLimitsSettings {
         }
 
 
-        /** Aggiornamento config */
+        /** Update the configuration with the imported limits */
         const mergedLimits &#x3D; config.expenseLimits.map(
 
           existingLimit &#x3D;&gt; {
@@ -1184,7 +1255,7 @@ export class ExpenseLimitsSettings {
         );
 
 
-        /** Creazione config aggiornata */
+        /** Create the updated configuration object */
         const updatedConfig: AppConfig &#x3D; {
           ...config,
           expenseLimits: mergedLimits
@@ -1215,7 +1286,14 @@ export class ExpenseLimitsSettings {
   };
 
 
-  /** METODO PER COSTRUIRE IL FORM DEI LIMITI DI SPESA */
+  /** 
+   * This method builds a FormArray for the expense limits form based on the provided limits array.
+   * It allows dynamic creation of form controls for each expense limit, 
+   * facilitating form management and validation.
+   * 
+   * @param limits The array of expense limits to be used for building the form.
+   * @returns A FormArray containing FormGroup instances for each expense limit.
+   */
   private buildExpenseLimitForm(
     limits: ExpenseLimit[]
   ): FormArray {

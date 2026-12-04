@@ -1,3 +1,4 @@
+/** Angular and Material Design modules */
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -7,13 +8,32 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { CommonModule } from '@angular/common';
-import { TotalProgressBar } from '../../../shared/total-progress-bar/total-progress-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { ExpenseEditor } from '../../../shared/expense-editor/expense-editor';
-import { RequestDetailsCard } from '../../../shared/request-details-card/request-details-card';
+
+/** Services */
+import { Notification } from '../../../shared/notification-service/notification';
 import { NewRequestFacade } from '../../../core/services/facades/new-request.facade';
 import { RequestFormFacade } from '../../../core/services/facades/request-form.facade';
-import { Notification } from '../../../shared/notification-service/notification';
+
+/** Shared components */
+import { TotalProgressBar } from '../../../shared/total-progress-bar/total-progress-bar';
+import { ExpenseEditor } from '../../../shared/expense-editor/expense-editor';
+import { RequestDetailsCard } from '../../../shared/request-details-card/request-details-card';
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * New request component for employees to create new refund requests.
+ * It provides a form for entering request details and handles saving as "draft"
+ * or submitting the request.
+ * 
+ * This component uses the NewRequestFacade to manage the state and operations 
+ * related to creating a new request and the RequestFormFacade which manages 
+ * the form state and validation.
+ * 
+ * In this way, it separates the presentation logic from the business logic, 
+ * making the component easier to maintain and test.
+ */
 
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatButtonModule,
@@ -28,25 +48,27 @@ import { Notification } from '../../../shared/notification-service/notification'
 
 export class NewRequest {
 
-
-  /** INIEZIONE DEL FACADE PER LA CREAZIONE DI UNA NUOVA RICHIESTA */
+  /** Injection of the facade for creating a new request */
   newRequestFacade = inject(NewRequestFacade);
 
 
-  /** FACADE PROTETTO PER LA CREAZIONE DI UNA NUOVA RICHIESTA */
+  /** Protected facade for creating a new request */
   protected readonly newFacade = this.newRequestFacade.formFacade;
 
 
-  /** INIEZIONE DEL ROUTER E DEL SERVIZIO DI NOTIFICA */
+  /** Injection of the router and the notification service */
   private router = inject(Router);
   private notificationService = inject(Notification);
 
 
-  /** VARIABILE PER MEMORIZZARE EVENTUALI ERRORI DEL FORM */
+  /** Variable to store any form errors */
   formError = '';
 
 
-  /** METODO PER SALVARE LA RICHIESTA COME BOZZA (tramite il facade della nuova richiesta) */
+  /**
+   * This method saves the current request as a draft using the new request facade.
+   * It also handles success and error notifications accordingly.
+   */
   saveDraft(): void {
 
     this.formError = '';
@@ -71,7 +93,10 @@ export class NewRequest {
   }
 
 
-  /** METODO PER INVIARE LA RICHIESTA (tramite il facade della nuova richiesta) */
+  /**
+   * This method submits the current request using the new request facade.
+   * It also handles success and error notifications accordingly.
+   */
   submitRequest(): void {
 
     this.formError = '';

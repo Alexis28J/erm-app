@@ -1,7 +1,8 @@
-import { ChangeDetectorRef, Component, computed, effect, inject, signal, ViewChild } from '@angular/core';
-import { UserService } from '../../../core/services/user.service';
-import { User } from '../../../core/interfaces/user';
-import { Notification } from '../../../shared/notification-service/notification';
+/** Angular modules */
+import {
+  ChangeDetectorRef, Component, computed,
+  effect, inject, signal, ViewChild
+} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -9,9 +10,6 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import * as XLSX from 'xlsx';
-import { UserRole } from '../../../core/interfaces/enum';
-import { forkJoin } from 'rxjs';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
@@ -22,6 +20,27 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { CommonModule } from '@angular/common';
 
+/** RxJS modules */
+import { forkJoin } from 'rxjs';
+
+/** SheetJS (XLSX) library */
+import * as XLSX from 'xlsx';
+
+/** Interfaces */
+import { UserRole } from '../../../core/interfaces/enum';
+import { User } from '../../../core/interfaces/user';
+
+/** Services */
+import { UserService } from '../../../core/services/user.service';
+import { Notification } from '../../../shared/notification-service/notification';
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * User Management Component
+ * Handles the display, sorting, filtering, and management of users within the HR area.
+ * Provides functionalities for importing, updating, and managing user data efficiently.
+ */
 @Component({
   imports: [MatCardModule, MatIconModule, MatTableModule,
     MatSlideToggleModule, MatButtonModule, RouterLink,
@@ -36,30 +55,36 @@ export class UserManagement {
 
   constructor() {
 
+    /** Load the initial list of users every time the component is initialized */
     this.loadUsers()
 
-    /** Sottoscrizione ai cambiamenti del controllo di ricerca 
-     * per aggiornare il filtro degli utenti in tempo reale */
+    /** 
+     * It subscribes to changes (value changes) in the search control and updates 
+     * the search signal accordingly.
+     */
     this.searchControl.valueChanges.subscribe(value => {
       this.search.set(value ?? '');
     })
 
 
-    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA */
+    /** 
+     * This effect updates the table data whenever the filtered list of users changes.
+     * It ensures that the table's sorting and pagination are correctly set up and applied.
+     */
     effect(() => {
 
-      /** Aggiorna i dati della tabella in base al filtro di ricerca corrente */
+      /** Update the table's data source with the filtered list of users */
       this.dataSource.data = this.filteredEmployees();
 
-      /** Se non ci sono risultati filtrati, esci dall'effetto */
+      /** If there are no filtered results, exit the effect */
       if (!this.filteredEmployees() || this.filteredEmployees().length === 0) {
         return;
       }
 
-      /** Forza l'aggiornamento della vista per riflettere i cambiamenti nei dati della tabella */
+      /** Force the view to update to reflect changes in the table data */
       this.cdr.detectChanges();
 
-      /** Se il sortingDataAccessor non è ancora stato impostato, impostalo ora */
+      /** If the sortingDataAccessor has not been set yet, set it now */
       if (!this.dataSource.sortingDataAccessor) {
 
         this.dataSource.sortingDataAccessor = (item, property) => {
@@ -73,17 +98,17 @@ export class UserManagement {
 
       }
 
-      /** Imposta il sorting della tabella se non è già stato impostato */
+      /** Set the table sorting if it has not been set yet */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
       }
 
-      /** Imposta il paginatore della tabella se non è già stato impostato */
+      /** Set the table paginator if it has not been set yet */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
-      /** Applica il sorting iniziale della tabella se il sorting è già stato impostato */
+      /** Apply the initial table sorting if sorting has already been set */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: "employeeCode", start: "asc", disableClear: false })
       }
@@ -93,26 +118,26 @@ export class UserManagement {
   };
 
 
-  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
+  /** References to the table components (sort and paginator) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** DATA SOURCE DELLA TABELLA */
+  /** Data source for the table for displaying users */
   dataSource = new MatTableDataSource<User>();
 
 
-  /** INIEZIONE DEI SERVIZI NECESSARI */
+  /** Injection of the necessary services */
   private readonly userService = inject(UserService);
   private readonly notification = inject(Notification);
   private cdr = inject(ChangeDetectorRef);
 
 
-  /** SEGNALE CHE CONTIENE LA LISTA DEGLI UTENTI FILTRATI */
+  /** Signal that contains the filtered list of users */
   users = signal<User[]>([]);
 
 
-  /** SEGNALE CHE CONTIENE LA LISTA COMPLETA DEGLI UTENTI OTTENUTI DAL SERVIZIO */
+  /** Signal that contains the complete list of users obtained from the service */
   usersResource = toSignal(
     this.userService.getUsers(),
     {
@@ -121,15 +146,21 @@ export class UserManagement {
   );
 
 
-  /** CONTROLLO DI RICERCA (CATTURA QUELLO CHE L'UTENTE DIGITA) */
+  /** Search control (captures what the user types) */
   searchControl = new FormControl('');
 
 
-  /** SEGNALE DI RICERCA (MEMORIZZA IL TERMINE DI RICERCA DIGITATO DALL'UTENTE) */
+  /** Search signal (stores the search term entered by the user) */
   search = signal('');
 
 
-  /** COMPUTED CHE RESTITUISCE LA LISTA DEGLI UTENTI FILTRATI IN BASE ALLA RICERCA */
+  /** 
+   * Computes the list of users filtered based on the search term entered by the user.
+   * It filters the users based on the search term matching their name, surname, or email.
+   * It uses the method toLowerCase() to perform a case-insensitive search.
+   * 
+   * @returns The list of users that match the search term.
+   */
   filteredEmployees = computed(() => {
     const term = this.search().toLowerCase();
 
@@ -141,7 +172,12 @@ export class UserManagement {
   });
 
 
-  /** METODO PER CARICARE GLI UTENTI DAL SERVIZIO */
+  /** 
+   * Loads the list of users from the service and updates the users signal 
+   * with the filtered list of employees.
+   * 
+   * It filters out system-configured users and only includes employees.
+   */
   loadUsers(): void {
 
     this.userService
@@ -155,7 +191,13 @@ export class UserManagement {
   }
 
 
-  /** METODO PER ATTIVARE/DISATTIVARE GLI UTENTI */
+  /** 
+   * Toggles the active status of a user.
+   * It updates the user's active property and sends the update to the service.
+   * Upon successful update, it updates the users signal with the modified user.
+   * 
+   * @param user The user whose active status is to be toggled.
+   */
   toggleUsers(user: User): void {
 
     const updateUser: User = {
@@ -178,7 +220,7 @@ export class UserManagement {
   }
 
 
-  /** COLONNE DA VISUALIZZARE NELLA TABELLA DEGLI UTENTI */
+  /** Columns to display in the user table */
   displayedColumns = [
     'employeeCode',
     'name',
@@ -187,8 +229,14 @@ export class UserManagement {
   ]
 
 
-  /** METODO PER IMPORTARE GLI UTENTI ATTIVI DA UN FILE EXCEL 
-  * (VERSIONE CON forkJoin PER AGGIORNARE TUTTI GLI UTENTI INSIEME) */
+  /** Method to import active users from an Excel file
+  * (Version with forkJoin to update all users together) */
+  /**
+   * This method handles the import of active users from an Excel file, 
+   * validates the data, and updates the existing users accordingly.
+   * 
+   * @param event The file input change event containing the Excel file.
+   */
   importActiveUsers(event: Event): void {
 
     const file = (event.target as HTMLInputElement).files?.[0];
@@ -221,7 +269,7 @@ export class UserManagement {
         );
 
 
-        /** CONVERSIONE: Trasforma i dati grezzi del foglio Excel in oggetti utente con proprietà specifiche */
+        /** CONVERSION: Converts raw Excel data into user objects with specific properties */
         const importedUsers = rawData.map(
           (row: any) => ({
 
@@ -232,7 +280,7 @@ export class UserManagement {
         );
 
 
-        /** VALIDAZIONE: Controlla che tutti gli utenti importati abbiano codice dipendente e nome completo validi */
+        /** VALIDATION: Checks that all imported users have valid employee code and full name */
         const hasInvalidRows = importedUsers.some(
           user =>
             !user.employeeCode ||
@@ -245,7 +293,7 @@ export class UserManagement {
         }
 
 
-        /** VALIDAZIONE: Controlla che tutti gli utenti importati esistano già nel sistema */
+        /** VALIDATION: Checks that all imported users already exist in the system */
         const unknownEmployees = importedUsers.filter(
           imported => !this.users().some(
             existing => existing.employeeCode === imported.employeeCode &&
@@ -259,7 +307,7 @@ export class UserManagement {
         }
 
 
-        /** MERGE: Aggiorna lo stato degli utenti esistenti con i dati importati */
+        /** MERGE: Updates the status of existing users with the imported data */
         const usersToUpdate = this.users()
           .map(existingUser => {
 
@@ -282,9 +330,9 @@ export class UserManagement {
           .filter(Boolean) as User[];
 
 
-        /** CHIAMATE HTTP: Invia richieste di aggiornamento per gli utenti modificati
-         * PREPARAZIONE (updatedRequests): Crea un array di richieste HTTP per aggiornare gli utenti modificati
-         * updatedRequests conterrà le chiamate HTTP per aggiornare ciascun utente modificato
+        /** HTTP CALLS: Sends update requests for modified users
+         * PREPARATION (updatedRequests): Creates an array of HTTP requests to update the modified users
+         * updatedRequests will contain the HTTP calls to update each modified user
          */
         const updatedRequests = usersToUpdate.map(
           user =>
@@ -302,8 +350,8 @@ export class UserManagement {
         }
 
 
-        /** ESECUZIONE: Invia tutte le richieste di aggiornamento in parallelo e gestisce il risultato
-         * forkJoin: Combina tutte le richieste HTTP in un'unica osservabile che emette quando tutte le richieste sono completate
+        /** EXECUTION: Sends all update requests in parallel and handles the result
+         * forkJoin: Combines all HTTP requests into a single observable that emits when all requests are completed
          */
         forkJoin(updatedRequests)
           .subscribe({
@@ -343,4 +391,4 @@ export class UserManagement {
 
 
 
-// VS Code Counter: 221 code lines (28/10/2026)
+// VS Code Counter: 224 code lines (04/12/2026)

@@ -148,6 +148,22 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Shared facade responsible for managing the refund request form.</p>
+<p>This facade provides:</p>
+<ul>
+<li>form creation</li>
+<li>expense management</li>
+<li>attachment management</li>
+<li>validation logic - computes totals and checks limits</li>
+</ul>
+<p>Both NewRequestFacade and EditRequestFacade depend on this shared facade
+for form management.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -347,15 +363,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="53"
-                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:53</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="88"
+                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:88</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER AGGIUNGERE UNA NUOVA SPESA AL FORM</p>
+                        <div class="io-description"><p>This method adds a new empty expense to the form.</p>
 </div>
 
                         <div class="io-description">
@@ -388,15 +404,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="37"
-                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:37</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:70</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PRIVATO PER CREARE UN FORM GROUP PER UNA SINGOLA SPESA</p>
+                        <div class="io-description"><p>This method creates a FormGroup representing a single expense.</p>
+<p>Existing values are used when populating the form with an existing expense,
+otherwise default values are assigned.</p>
 </div>
 
                             <div class="io-description">
@@ -408,6 +426,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -422,6 +441,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Optional expense data used to populate the form.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -431,7 +454,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>expense FormGroup representing the single expense.</p>
+
                             </div>
                 </td>
             </tr>
@@ -459,15 +483,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="168"
-                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:168</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="245"
+                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:245</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER GESTIRE LA SELEZIONE DEI FILE ALLEGATI PER LE SPESE</p>
+                        <div class="io-description"><p>This method converts uploaded files into attachments and associates them with
+the specified expense.</p>
 </div>
 
                             <div class="io-description">
@@ -479,6 +504,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -493,6 +519,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>File input change event containing the selected files.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>expendeIndex</td>
@@ -505,6 +535,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Target expense index to associate the attachments with.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -540,15 +574,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="67"
-                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:67</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:112</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER POPOLARE LE SPESE NEL FORM</p>
+                        <div class="io-description"><p>This method replaces all current expenses with the provided list of expenses.</p>
+<p>This is used when loading an existing request.</p>
 </div>
 
                             <div class="io-description">
@@ -560,6 +595,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -574,6 +610,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>List of expenses to populate the form with.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -609,15 +649,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="197"
-                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:197</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="279"
+                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:279</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER RIMUOVERE UN FILE ALLEGATO (PER OGNI SINGOLA SPESA)</p>
+                        <div class="io-description"><p>This method removes an attachment from the specified expense.</p>
 </div>
 
                             <div class="io-description">
@@ -629,6 +669,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -643,6 +684,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Index of the expense from which to remove the attachment.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>attachmentIndex</td>
@@ -655,6 +700,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Index of the attachment to be removed.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -690,15 +739,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="61"
-                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:61</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="100"
+                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:100</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER RIMUOVERE UNA SPESA DAL FORM</p>
+                        <div class="io-description"><p>This method removes an expense from the form.</p>
 </div>
 
                             <div class="io-description">
@@ -710,6 +759,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -724,6 +774,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Position of the expense to remove.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -759,21 +813,26 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="151"
-                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:151</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="222"
+                                    class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:222</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER VALIDARE IL FORM (CONTROLLA CHE TUTTI I CAMPI RICHIESTI SIANO COMPILATI E CHE CI SIA ALMENO UNA SPESA)</p>
+                        <div class="io-description"><p>This method validates the refund request form.
+It checks that all required fields are filled and that there is at least one expense added.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>    <code>string | null</code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Validation error message if the form is invalid, otherwise null.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -810,7 +869,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:40</a></div>
                         </td>
                     </tr>
 
@@ -842,13 +901,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="95" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:95</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="148" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:148</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER LA CONFIGURAZIONE DELL&#39;APPLICAZIONE</p>
+                    <div class="io-description"><p>This signal contains the current configuration of the application
+loaded from the config service.</p>
+<p>When the configuration changes, this signal will automatically update.</p>
 </div>
                 </td>
             </tr>
@@ -880,7 +941,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:39</a></div>
                         </td>
                     </tr>
 
@@ -914,13 +975,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="99" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:99</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="157" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:157</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED DELLE CATEGORIE DI SPESA</p>
+                    <div class="io-description"><p>This computed signal returns the list of limits for each expense category.
+It reflects the current expense limits based on the configuration.</p>
+<p>If no expense limits are defined or available, it will return an empty array.</p>
 </div>
                 </td>
             </tr>
@@ -960,13 +1023,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:105</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="167" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:167</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER OTTENERE I DATI DI PROGRESSO DELLE SPESE (CATEGORIA E IMPORTO RICHIESTO)</p>
+                    <div class="io-description"><p>This computed signal returns the progress data for each expense.
+Each entry i.e., each item in the array, represents an expense with its category
+and the requested amount.</p>
 </div>
                 </td>
             </tr>
@@ -1005,13 +1070,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:84</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="132" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:132</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SIGNAL PER TENERE TRACCIA DEI VALORI DELLE SPESE (IMPORTO RICHIESTO, CATEGORIA, ETC.)</p>
+                    <div class="io-description"><p>This signal contains and tracks the current values of the expenses in the form.
+It&#39;s read-only and reflects the current state of the expenses in the form.</p>
 </div>
                 </td>
             </tr>
@@ -1043,13 +1109,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:17</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:38</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Injection of required services</p>
 </div>
                 </td>
             </tr>
@@ -1085,13 +1151,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:23</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:44</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>VARIABILE CHE RAPPRESENTA IL FORM REATTIVO PER LA RICHIESTA DI RIMBORSO</p>
+                    <div class="io-description"><p>Main reactive form used to create and edit refund requests.</p>
 </div>
                 </td>
             </tr>
@@ -1137,14 +1203,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="133" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:133</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="199" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:199</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER OTTENERE L&#39;IMPORTO MASSIMO CONSENTITO PER LE SPESE
-(SOMMA DEI MASSIMI PER CATEGORIA O TOTALE MASSIMO CONSENTITO)</p>
+                    <div class="io-description"><p>This computed signal calculates the maximum reimbursable amount
+according to configured expense limits.</p>
 </div>
                 </td>
             </tr>
@@ -1186,13 +1252,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="117" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:117</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="182" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:182</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED PER OTTENERE L&#39;IMPORTO TOTALE RICHIESTO PER LE SPESE</p>
+                    <div class="io-description"><p>This computed signal calculates the total requested amount for all expenses.
+Returns the sum of all requested amounts for the expenses.</p>
 </div>
                 </td>
             </tr>
@@ -1221,14 +1288,16 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:31</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/core/services/facades/request-form.facade.ts:56</a></div>
                                 </td>
                             </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-description"><p>GETTER PER L&#39;ARRAY DELLE SPESE DEL FORM</p>
+                                <div class="io-description"><p>This getter returns the expenses FormArray contained in the request form.</p>
 </div>
 
+                                <div>
+                                </div>
                                 <div class="io-description">
                                     <b>Returns : </b>        <code><a href="https://angular.dev/api/forms/FormArray" target="_blank" >FormArray</a></code>
 
@@ -1245,12 +1314,32 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { computed, inject, Injectable } from &#x27;@angular/core&#x27;;
 import { FormArray, FormBuilder, Validators } from &#x27;@angular/forms&#x27;;
-import { AttachmentService } from &#x27;../attachment.service&#x27;;
-import { Expense } from &#x27;../../interfaces/expense&#x27;;
 import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
+
+/** RXJS */
 import { startWith } from &#x27;rxjs&#x27;;
+
+/** Services */
+import { AttachmentService } from &#x27;../attachment.service&#x27;;
 import { ConfigService } from &#x27;../config-service&#x27;;
 
+/** Interfaces */
+import { Expense } from &#x27;../../interfaces/expense&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Shared facade responsible for managing the refund request form.
+ * 
+ * This facade provides: 
+ * - form creation
+ * - expense management
+ * - attachment management
+ * - validation logic - computes totals and checks limits
+ * 
+ * Both NewRequestFacade and EditRequestFacade depend on this shared facade 
+ * for form management.
+ */
 
 @Injectable({
     providedIn: &#x27;root&#x27;
@@ -1258,13 +1347,13 @@ import { ConfigService } from &#x27;../config-service&#x27;;
 
 export class RequestFormFacade {
 
-    /** INIEZIONE DELLE DIPENDENZE */
+    /** Injection of required services */
     private fb &#x3D; inject(FormBuilder);
     private configService &#x3D; inject(ConfigService);
     private attachmentService &#x3D; inject(AttachmentService);
 
 
-    /** VARIABILE CHE RAPPRESENTA IL FORM REATTIVO PER LA RICHIESTA DI RIMBORSO */
+    /** Main reactive form used to create and edit refund requests. */
     readonly requestForm &#x3D; this.fb.group({
         referenceMonth: [&#x27;&#x27;, Validators.required],
         noteEmployee: [&#x27;&#x27;],
@@ -1272,13 +1361,25 @@ export class RequestFormFacade {
     });
 
 
-    /** GETTER PER L&#x27;ARRAY DELLE SPESE DEL FORM */
+    /** 
+     * This getter returns the expenses FormArray contained in the request form.
+     * 
+     * @returns FormArray of expenses (each representing a single expense).
+    */
     get expenses(): FormArray {
         return this.requestForm.controls.expenses;
     }
 
 
-    /** METODO PRIVATO PER CREARE UN FORM GROUP PER UNA SINGOLA SPESA */
+    /**
+     * This method creates a FormGroup representing a single expense. 
+     * 
+     * Existing values are used when populating the form with an existing expense,
+     * otherwise default values are assigned.
+     * 
+     * @param expense Optional expense data used to populate the form.
+     * @returns expense FormGroup representing the single expense.
+     */
     private createExpenseForm(
         expense?: Partial&lt;Expense&gt;
     ) {
@@ -1294,7 +1395,9 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER AGGIUNGERE UNA NUOVA SPESA AL FORM */
+    /**
+     * This method adds a new empty expense to the form.
+     */
     addExpense(): void {
         this.expenses.push(
             this.createExpenseForm()
@@ -1302,13 +1405,23 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER RIMUOVERE UNA SPESA DAL FORM */
+    /**
+     * This method removes an expense from the form.
+     * 
+     * @param index Position of the expense to remove.
+     */
     removeExpense(index: number) {
         this.expenses.removeAt(index);
     }
 
 
-    /** METODO PER POPOLARE LE SPESE NEL FORM */
+    /**
+     * This method replaces all current expenses with the provided list of expenses.
+     * 
+     * This is used when loading an existing request.
+     * 
+     * @param expenses List of expenses to populate the form with.
+     */
     populateExpenses(
         expenses: Expense[]
     ): void {
@@ -1325,7 +1438,10 @@ export class RequestFormFacade {
     }
 
 
-    /** SIGNAL PER TENERE TRACCIA DEI VALORI DELLE SPESE (IMPORTO RICHIESTO, CATEGORIA, ETC.) */
+    /**
+     * This signal contains and tracks the current values of the expenses in the form.
+     * It&#x27;s read-only and reflects the current state of the expenses in the form.
+     */
     readonly expensesValue &#x3D; toSignal(
         this.expenses.valueChanges.pipe(
             startWith(this.expenses.getRawValue())
@@ -1336,17 +1452,31 @@ export class RequestFormFacade {
     );
 
 
-    /** SIGNAL PER LA CONFIGURAZIONE DELL&#x27;APPLICAZIONE */
+    /**
+     * This signal contains the current configuration of the application 
+     * loaded from the config service.
+     * 
+     * When the configuration changes, this signal will automatically update.
+     */
     readonly config &#x3D; this.configService.config;
 
 
-    /** COMPUTED DELLE CATEGORIE DI SPESA */
+    /**
+     * This computed signal returns the list of limits for each expense category.
+     * It reflects the current expense limits based on the configuration.
+     * 
+     * If no expense limits are defined or available, it will return an empty array.
+     */
     readonly expenseCategories &#x3D; computed(
         () &#x3D;&gt; this.config()?.expenseLimits ?? []
     );
 
 
-    /** COMPUTED PER OTTENERE I DATI DI PROGRESSO DELLE SPESE (CATEGORIA E IMPORTO RICHIESTO) */
+    /**
+     * This computed signal returns the progress data for each expense.
+     * Each entry i.e., each item in the array, represents an expense with its category 
+     * and the requested amount.
+     */
     readonly expenseProgressData &#x3D; computed(
         () &#x3D;&gt;
             this.expensesValue().map(
@@ -1358,7 +1488,10 @@ export class RequestFormFacade {
     );
 
 
-    /** COMPUTED PER OTTENERE L&#x27;IMPORTO TOTALE RICHIESTO PER LE SPESE */
+    /**
+     * This computed signal calculates the total requested amount for all expenses.
+     * Returns the sum of all requested amounts for the expenses.
+     */
     readonly totalRequestedAmount &#x3D; computed(
         () &#x3D;&gt; {
             const expenses &#x3D; this.expensesValue();
@@ -1372,8 +1505,9 @@ export class RequestFormFacade {
     );
 
 
-    /** COMPUTED PER OTTENERE L&#x27;IMPORTO MASSIMO CONSENTITO PER LE SPESE 
-     * (SOMMA DEI MASSIMI PER CATEGORIA O TOTALE MASSIMO CONSENTITO)
+    /** 
+     * This computed signal calculates the maximum reimbursable amount 
+     * according to configured expense limits.
      */
     readonly totalAllowedAmount &#x3D; computed(
         () &#x3D;&gt; {
@@ -1392,7 +1526,12 @@ export class RequestFormFacade {
     );
 
 
-    /** METODO PER VALIDARE IL FORM (CONTROLLA CHE TUTTI I CAMPI RICHIESTI SIANO COMPILATI E CHE CI SIA ALMENO UNA SPESA) */
+    /**
+     * This method validates the refund request form.
+     * It checks that all required fields are filled and that there is at least one expense added.
+     * 
+     * @returns Validation error message if the form is invalid, otherwise null.
+     */
     validateForm(): string | null {
 
         if (this.requestForm.invalid) {
@@ -1409,7 +1548,13 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER GESTIRE LA SELEZIONE DEI FILE ALLEGATI PER LE SPESE */
+    /**
+     * This method converts uploaded files into attachments and associates them with 
+     * the specified expense.
+     * 
+     * @param event File input change event containing the selected files.
+     * @param expendeIndex Target expense index to associate the attachments with.
+     */
     async onFilesSelected(
         event: Event,
         expendeIndex: number
@@ -1438,7 +1583,12 @@ export class RequestFormFacade {
     }
 
 
-    /** METODO PER RIMUOVERE UN FILE ALLEGATO (PER OGNI SINGOLA SPESA) */
+    /**
+     * This method removes an attachment from the specified expense.
+     * 
+     * @param expenseIndex Index of the expense from which to remove the attachment.
+     * @param attachmentIndex Index of the attachment to be removed.
+     */
     removeAttachment(
         expenseIndex: number,
         attachmentIndex: number

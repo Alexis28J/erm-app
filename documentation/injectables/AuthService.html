@@ -148,6 +148,15 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service for handling authentication and authorization within the application.
+It provides methods for logging in, logging out, and checking the current user&#39;s role
+and authentication status.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -243,12 +252,15 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/services/auth.service.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/core/services/auth.service.ts:35</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
+                            <div class="io-description"><p>Injection of user service through the constructor.
+It allows the AuthService to interact with user-related data.</p>
+</div>
                             <div>
                                     <b>Parameters :</b>
                                     <table class="params">
@@ -306,21 +318,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="53"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:53</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="94"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:94</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE L&#39;UTENTE CORRENTE DAL LOCALSTORAGE</p>
+                        <div class="io-description"><p>This method retrieves the current user&#39;s information from localStorage.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="../interfaces/User.html" target="_self" >User | null</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>The current user as a User object if available, or null if no user is logged in.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -345,21 +361,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="84"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:84</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:137</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER CONTROLLARE SE L&#39;UTENTE CORRENTE È DIPENDENTE NORMALE (EMPLOYEE)</p>
+                        <div class="io-description"><p>This method checks if the currently logged-in user has the Employee role.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>True if the current user is an Employee, false otherwise.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -384,21 +404,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="74"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:74</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:123</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER CONTROLLARE SE L&#39;UTENTE CORRENTE È HR</p>
+                        <div class="io-description"><p>This method checks if the currently logged-in user has the HR role.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>True if the current user is an HR, false otherwise.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -423,21 +447,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="68"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:68</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="113"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:113</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER VERIFICARE SE L&#39;UTENTE È LOGGATO</p>
+                        <div class="io-description"><p>This method checks if there is a currently logged-in user.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>True if a user is logged in, false otherwise.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -462,15 +490,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="19"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:19</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="53"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:53</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER LOGGARSI</p>
+                        <div class="io-description"><p>This method allows the user to log in using their respective email and password.</p>
+<p>or undefined if the login fails.</p>
 </div>
 
                             <div class="io-description">
@@ -482,6 +511,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -496,6 +526,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The email of the user attempting to log in.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>password</td>
@@ -508,6 +542,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The password of the user attempting to log in.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -517,7 +555,9 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable that emits the authenticated user if the login is successful, 
+or undefined if the login fails.</p>
+
                             </div>
                 </td>
             </tr>
@@ -543,15 +583,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="45"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:45</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="82"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:82</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER LOGOUT</p>
+                        <div class="io-description"><p>This method logs out the current user by removing their information from localStorage.
+It effectively ends the user&#39;s session within the application.</p>
 </div>
 
                         <div class="io-description">
@@ -595,10 +636,19 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/services/auth.service.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/core/services/auth.service.ts:35</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Key used to store the current user&#39;s information in localStorage.
+This key is used to persist the current user&#39;s information in the browser&#39;s localStorage.
+Is useful for checking the current user&#39;s authentication status and role
+within the application.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -609,11 +659,25 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+
+/** Services */
 import { UserService } from &#x27;./user.service&#x27;;
+
+/** RXJS */
 import { map, tap } from &#x27;rxjs/operators&#x27;;
+import { Observable } from &#x27;rxjs&#x27;;
+
+/** Interfaces */
 import { User } from &#x27;../interfaces/user&#x27;;
 import { UserRole } from &#x27;../interfaces/enum&#x27;;
-import { Observable } from &#x27;rxjs&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Service for handling authentication and authorization within the application.
+ * It provides methods for logging in, logging out, and checking the current user&#x27;s role 
+ * and authentication status.
+ */
 
 @Injectable({
     providedIn: &#x27;root&#x27;
@@ -621,11 +685,30 @@ import { Observable } from &#x27;rxjs&#x27;;
 
 export class AuthService {
 
+    /**
+     * Key used to store the current user&#x27;s information in localStorage.
+     * This key is used to persist the current user&#x27;s information in the browser&#x27;s localStorage.
+     * Is useful for checking the current user&#x27;s authentication status and role 
+     * within the application.
+     */
     private readonly STORAGE_KEY &#x3D; &#x27;currentUser&#x27;;
 
+
+    /** 
+     * Injection of user service through the constructor. 
+     * It allows the AuthService to interact with user-related data. 
+     */
     constructor(private userService: UserService) { }
 
-    /** METODO PER LOGGARSI */
+
+    /**
+     * This method allows the user to log in using their respective email and password.
+     * 
+     * @param email The email of the user attempting to log in.
+     * @param password The password of the user attempting to log in.
+     * @returns An observable that emits the authenticated user if the login is successful, 
+     * or undefined if the login fails.
+     */
     login(email: string, password: string): Observable&lt;User | undefined&gt; {
 
         return this.userService.getUsers()
@@ -651,7 +734,10 @@ export class AuthService {
     }
 
 
-    /** METODO PER LOGOUT */
+    /** 
+     * This method logs out the current user by removing their information from localStorage.
+     * It effectively ends the user&#x27;s session within the application.
+    */
     logout() {
         localStorage.removeItem(
             this.STORAGE_KEY
@@ -659,7 +745,11 @@ export class AuthService {
     }
 
 
-    /** METODO PER OTTENERE L&#x27;UTENTE CORRENTE DAL LOCALSTORAGE */
+    /**
+     * This method retrieves the current user&#x27;s information from localStorage.
+     * 
+     * @returns The current user as a User object if available, or null if no user is logged in.
+     */
     getCurrentUser(): User | null {
 
         const user &#x3D;
@@ -674,13 +764,21 @@ export class AuthService {
     }
 
 
-    /** METODO PER VERIFICARE SE L&#x27;UTENTE È LOGGATO */
+    /**
+     * This method checks if there is a currently logged-in user.
+     * 
+     * @returns True if a user is logged in, false otherwise.
+     */
     isLoggedIn(): boolean {
         return !!this.getCurrentUser();
     }
 
 
-    /** METODO PER CONTROLLARE SE L&#x27;UTENTE CORRENTE È HR */
+    /**
+     * This method checks if the currently logged-in user has the HR role.
+     * 
+     * @returns True if the current user is an HR, false otherwise.
+     */
     isHr(): boolean {
 
         const user &#x3D; this.getCurrentUser();
@@ -690,7 +788,11 @@ export class AuthService {
     }
 
 
-    /** METODO PER CONTROLLARE SE L&#x27;UTENTE CORRENTE È DIPENDENTE NORMALE (EMPLOYEE) */
+    /**
+     * This method checks if the currently logged-in user has the Employee role.
+     * 
+     * @returns True if the current user is an Employee, false otherwise.
+     */
     isEmployee(): boolean {
 
         const user &#x3D; this.getCurrentUser();

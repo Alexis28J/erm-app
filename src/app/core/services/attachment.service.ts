@@ -13,10 +13,6 @@ import { ExpenseAttachment } from '../interfaces/expense';
 export class AttachmentService {
 
     /**
-     * METODO PER CONVERTIRE UN FILE IN UN OGGETTO ExpenseAttachment
-     */
-    /**
-     * Converts a file into an ExpenseAttachment object.
      * Converts the file into a base64-encoded string and wraps it in an ExpenseAttachment object.
      * @param file The file to be converted.
      * @returns A promise that resolves to an ExpenseAttachment object 

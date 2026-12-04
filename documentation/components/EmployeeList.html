@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Employee List Component
+This component displays a list of employees in a table with sorting, filtering, and pagination capabilities.
+It also provides functionality to export the employee list to an Excel file.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -402,7 +416,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:28</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:42</a></div>
                             </td>
                         </tr>
 
@@ -439,15 +453,17 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="152"
-                                    class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:152</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="188"
+                                    class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:188</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL</p>
+                        <div class="io-description"><p>Method to export the list of employees to an Excel file.
+The export file will contain names, emails,
+and active status of the employees.</p>
 </div>
 
                         <div class="io-description">
@@ -478,15 +494,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="146"
-                                    class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:146</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="178"
+                                    class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:178</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER DIRIGERSI ALLA PAGINA &quot;DETTAGLI DEL DIPENDENTE&quot;</p>
+                        <div class="io-description"><p>Method to navigate to the &quot;Employee Details&quot; page.</p>
 </div>
 
                             <div class="io-description">
@@ -498,6 +514,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -512,6 +529,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the employee to view details for.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -559,7 +580,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="99" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:99</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="120" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:120</a></div>
                         </td>
                     </tr>
 
@@ -590,13 +611,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="93" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:93</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="114" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:114</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>DATASOURCE PER LA TABELLA</p>
+                    <div class="io-description"><p>Data source for the table.
+It holds the list of employees to be displayed</p>
 </div>
                 </td>
             </tr>
@@ -633,13 +655,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="136" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:136</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="164" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:164</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COLONNE VISUALIZZATE NELLA TABLE</p>
+                    <div class="io-description"><p>Displayed columns in the table</p>
 </div>
                 </td>
             </tr>
@@ -675,13 +697,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="113" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:113</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="136" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:136</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SEGNALE CHE CONTIENE LA LISTA DEGLI IMPIEGATI</p>
+                    <div class="io-description"><p>Reactive signal that contains the list of employees</p>
 </div>
                 </td>
             </tr>
@@ -713,7 +735,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="100" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:100</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="121" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:121</a></div>
                         </td>
                     </tr>
 
@@ -754,13 +776,15 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="122" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:122</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:150</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>COMPUTED CHE RESTITUISCE LA LISTA FILTRATA DEGLI IMPIEGATI</p>
+                    <div class="io-description"><p>This computed signal returns the filtered list of employees based on the search term.
+It checks the employee&#39;s name, surname, and email against the search term.
+The method toLowerCase() is used to perform a case-insensitive search.</p>
 </div>
                 </td>
             </tr>
@@ -796,7 +820,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:89</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="107" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:107</a></div>
                         </td>
                     </tr>
 
@@ -828,7 +852,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:98</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="119" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:119</a></div>
                         </td>
                     </tr>
 
@@ -859,14 +883,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="109" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:109</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="132" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:132</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>SEGNALE DI RICERCA (MEMORIZZA IL VALORE DIGITATO NELL&#39;INPUT searchControl
-PER POTER FILTRARE LA LISTA)</p>
+                    <div class="io-description"><p>Search signal (stores the value typed in the searchControl input
+to filter the list)</p>
 </div>
                 </td>
             </tr>
@@ -897,13 +921,13 @@ PER POTER FILTRARE LA LISTA)</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="104" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:104</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:125</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>CONTROLLO DI RICERCA (CATTURA IL VALORE DIGITATO NELL&#39;INPUT)</p>
+                    <div class="io-description"><p>Search control (captures the value typed in the input)</p>
 </div>
                 </td>
             </tr>
@@ -939,13 +963,13 @@ PER POTER FILTRARE LA LISTA)</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:88</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:106</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR)</p>
+                    <div class="io-description"><p>References to the table components (sort and paginator)</p>
 </div>
                 </td>
             </tr>
@@ -977,13 +1001,13 @@ PER POTER FILTRARE LA LISTA)</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:97</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="118" class="link-to-prism">src/app/features/hr/employee-list/employee-list.ts:118</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Dependency injections</p>
 </div>
                 </td>
             </tr>
@@ -996,8 +1020,10 @@ PER POTER FILTRARE LA LISTA)</p>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, computed, effect, inject, signal, ViewChild } from &#x27;@angular/core&#x27;;
-import { UserService } from &#x27;../../../core/services/user.service&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  ChangeDetectorRef, Component, computed,
+  effect, inject, signal, ViewChild
+} from &#x27;@angular/core&#x27;;
 import { FormControl } from &#x27;@angular/forms&#x27;;
 import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
@@ -1005,14 +1031,25 @@ import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
 import { MatInputModule } from &#x27;@angular/material/input&#x27;;
 import { ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
 import { MatTableModule, MatColumnDef, MatTableDataSource } from &#x27;@angular/material/table&#x27;;
+import { MatPaginator, MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { Router, RouterLink } from &#x27;@angular/router&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatSort, MatSortModule } from &#x27;@angular/material/sort&#x27;;
+
+/** Services */
+import { UserService } from &#x27;../../../core/services/user.service&#x27;;
 import { User } from &#x27;../../../core/interfaces/user&#x27;;
-import { MatPaginator, MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
 import { ExcelExportService } from &#x27;../../../core/services/excel-export.service&#x27;;
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee List Component
+ * This component displays a list of employees in a table with sorting, filtering, and pagination capabilities.
+ * It also provides functionality to export the employee list to an Excel file.
+ */
 
 @Component({
   imports: [MatCardModule, MatFormFieldModule, MatInputModule,
@@ -1027,22 +1064,26 @@ export class EmployeeList {
 
   constructor() {
 
-    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO CAMBIANO I DATI O IL FILTRO DI RICERCA */
+    /** 
+     * This effect updates the table data whenever the search filter changes 
+     * or the underlying data changes.
+     * Also handles sorting and pagination setup for the table.
+     */
     effect(() &#x3D;&gt; {
 
-      // Aggiorna i dati della tabella in base al filtro di ricerca corrente
+      /** It updates the table data based on the current search filter */
       this.dataSource.data &#x3D; this.filteredEmployees();
 
 
-      /** Se non ci sono risultati filtrati, esci dall&#x27;effetto */
+      /** If there are no filtered results, exit the effect */
       if (!this.filteredEmployees() || this.filteredEmployees().length &#x3D;&#x3D;&#x3D; 0) return;
 
 
-      /** Forza l&#x27;aggiornamento della vista per riflettere i cambiamenti nei dati della tabella */
+      /** Force the view to update to reflect changes in the table data */
       this.cdr.detectChanges();
 
 
-      /** Se il sortingDataAccessor non è ancora stato impostato, impostalo ora */
+      /** If the sortingDataAccessor has not been set yet, set it now */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor &#x3D; (item, property) &#x3D;&gt; {
 
@@ -1056,25 +1097,25 @@ export class EmployeeList {
       }
 
 
-      /** Imposta il sorting della tabella se non è già stato impostato */
+      /** Set the table sorting if it has not been set yet */
       if (this.sortComponent &amp;&amp; !this.dataSource.sort) {
         this.dataSource.sort &#x3D; this.sortComponent;
       }
 
 
-      /** Imposta il paginatore della tabella se non è già stato impostato */
+      /** Set the table paginator if it has not been set yet */
       if (this.paginatorComponent &amp;&amp; !this.dataSource.paginator) {
         this.dataSource.paginator &#x3D; this.paginatorComponent;
       }
 
 
-      /** Applica il sorting iniziale della tabella se il sorting è già stato impostato */
+      /** Apply the initial table sorting if sorting has already been set */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: &quot;employeeCode&quot;, start: &quot;asc&quot;, disableClear: false });
       }
     })
 
-    /** Sottoscrizione ai cambiamenti del controllo di ricerca */
+    /** Subscribe to changes in the search control */
     this.searchControl.valueChanges.subscribe(value &#x3D;&gt; {
       this.search.set(value ?? &#x27;&#x27;);
     });
@@ -1082,32 +1123,37 @@ export class EmployeeList {
   };
 
 
-  /** REFERENZE AI COMPONENTI DELLA TABELLA (SORT E PAGINATOR) */
+  /** References to the table components (sort and paginator) */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** DATASOURCE PER LA TABELLA */
+  /** 
+   * Data source for the table. 
+   * It holds the list of employees to be displayed 
+   * */
   dataSource &#x3D; new MatTableDataSource&lt;User&gt;();
 
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Dependency injections */
   private userService &#x3D; inject(UserService);
   private router &#x3D; inject(Router);
   private cdr &#x3D; inject(ChangeDetectorRef);
   private excelExportService &#x3D; inject(ExcelExportService);
 
 
-  /** CONTROLLO DI RICERCA (CATTURA IL VALORE DIGITATO NELL&#x27;INPUT) */
+  /** Search control (captures the value typed in the input) */
   searchControl &#x3D; new FormControl(&#x27;&#x27;);
 
 
-  /** SEGNALE DI RICERCA (MEMORIZZA IL VALORE DIGITATO NELL&#x27;INPUT searchControl
-   * PER POTER FILTRARE LA LISTA) */
+  /** 
+   * Search signal (stores the value typed in the searchControl input 
+   * to filter the list) 
+  */
   search &#x3D; signal(&#x27;&#x27;);
 
 
-  /** SEGNALE CHE CONTIENE LA LISTA DEGLI IMPIEGATI */
+  /** Reactive signal that contains the list of employees */
   employees &#x3D; toSignal(
     this.userService.getEmployees(),
     {
@@ -1116,7 +1162,12 @@ export class EmployeeList {
   );
 
 
-  /** COMPUTED CHE RESTITUISCE LA LISTA FILTRATA DEGLI IMPIEGATI */
+  /** 
+   * This computed signal returns the filtered list of employees based on the search term.
+   * It checks the employee&#x27;s name, surname, and email against the search term.
+   * The method toLowerCase() is used to perform a case-insensitive search.
+   * 
+   */
   filteredEmployees &#x3D; computed(() &#x3D;&gt; {
 
     const term &#x3D; this.search().toLowerCase();
@@ -1130,7 +1181,7 @@ export class EmployeeList {
   });
 
 
-  /** COLONNE VISUALIZZATE NELLA TABLE */
+  /** Displayed columns in the table */
   displayedColumns &#x3D; [
     &#x27;employeeCode&#x27;,
     &#x27;name&#x27;,
@@ -1140,13 +1191,21 @@ export class EmployeeList {
   ];
 
 
-  /** METODO PER DIRIGERSI ALLA PAGINA &quot;DETTAGLI DEL DIPENDENTE&quot; */
+  /** 
+   * Method to navigate to the &quot;Employee Details&quot; page.
+   * 
+   * @param employeeId The ID of the employee to view details for.
+   * */
   viewDetails(employeeId: string): void {
     this.router.navigate([&#x27;/hr/employee-details&#x27;, employeeId]);
   };
 
 
-  /** METODO PER ESPORTARE GLI UTENTI IN UN FILE EXCEL */
+  /** 
+   * Method to export the list of employees to an Excel file.
+   * The export file will contain names, emails, 
+   * and active status of the employees.
+   */
   exportEmployees(): void {
     this.excelExportService
       .exportEmployees(
@@ -1158,7 +1217,7 @@ export class EmployeeList {
 
 
 
-// VS Code Counter: 96 code lines (23/10/2026)</code></pre>
+// VS Code Counter: 99 code lines (04/12/2026)</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">

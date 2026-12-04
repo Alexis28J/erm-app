@@ -1,8 +1,14 @@
+/** Angular Modules */
 import { inject, Injectable, signal } from '@angular/core';
-import { environment } from '../../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
+
+/** Environment Configuration */
+import { environment } from '../../../environments/environment.development';
+
+/** Interfaces */
 import { AppConfig } from '../interfaces/app-config';
 
+//////////////////////////////////////////////////////////////////////////////////////////////
 
 /** 
  * Note on config record: Within the User resource, the record identified as config 
@@ -15,15 +21,12 @@ import { AppConfig } from '../interfaces/app-config';
  * ensuring it is managed separately from standard user accounts.
  */
 
-
 @Injectable({
     providedIn: 'root'
 })
 
 export class ConfigService {
 
-
-    /** URL API PER LA CONFIGURAZIONE DEL SISTEMA */
     /**  
      * The URL endpoint for accessing the system configuration record.
      * It uses the base API URL defined in the environment configuration.
@@ -31,10 +34,10 @@ export class ConfigService {
     private readonly apiUrl = `${environment.apiUrl}/users/config`;
 
 
+    /** HttpClient instance injected using Angular's inject function */
     private readonly http = inject(HttpClient);
 
 
-    /** SIGNAL CHE MEMORIZZA LA CONFIGURAZIONE DEL SISTEMA */
     /** 
      * Signal used to store the system configuration (type AppConfig) retrieved from the API.
      * Initially set to null until the configuration is loaded from the API.
@@ -42,7 +45,6 @@ export class ConfigService {
     readonly config = signal<AppConfig | null>(null);
 
 
-    /** METODO PER AGGIORNARE LA CONFIGURAZIONE DEL SISTEMA */
     /** 
      * Updates the system configuration by sending a PUT request to the API.
      * 
@@ -56,7 +58,6 @@ export class ConfigService {
     }
 
 
-    /** METODO PER CARICARE LA CONFIGURAZIONE DEL SISTEMA */
     /** 
      * Loads the system configuration by sending a GET request to the API.
      * 
@@ -67,7 +68,6 @@ export class ConfigService {
     }
 
 
-    /** METODO PER IMPOSTARE LA CONFIGURAZIONE DEL SISTEMA */
     /** 
      * Sets the system configuration in the signal.
      * 

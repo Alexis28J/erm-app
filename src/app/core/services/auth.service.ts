@@ -1,17 +1,24 @@
+/** Angular Modules */
 import { Injectable } from '@angular/core';
+
+/** Services */
 import { UserService } from './user.service';
+
+/** RXJS */
 import { map, tap } from 'rxjs/operators';
-import { User } from '../interfaces/user';
-import { UserRole } from '../interfaces/enum';
 import { Observable } from 'rxjs';
 
+/** Interfaces */
+import { User } from '../interfaces/user';
+import { UserRole } from '../interfaces/enum';
+
+//////////////////////////////////////////////////////////////////////////////////////////////////
 
 /**
  * Service for handling authentication and authorization within the application.
  * It provides methods for logging in, logging out, and checking the current user's role 
  * and authentication status.
  */
-
 
 @Injectable({
     providedIn: 'root'
@@ -22,20 +29,26 @@ export class AuthService {
     /**
      * Key used to store the current user's information in localStorage.
      * This key is used to persist the current user's information in the browser's localStorage.
-     * Is useful for checking the current user's authentication status and role within the application.
+     * Is useful for checking the current user's authentication status and role 
+     * within the application.
      */
     private readonly STORAGE_KEY = 'currentUser';
 
 
+    /** 
+     * Injection of user service through the constructor. 
+     * It allows the AuthService to interact with user-related data. 
+     */
     constructor(private userService: UserService) { }
 
-    /** METODO PER LOGGARSI */
+
     /**
-     * This method attempts to authenticate the user. 
-     * It allows the user to log in (initialize a session) using their respective email and password.
+     * This method allows the user to log in using their respective email and password.
+     * 
      * @param email The email of the user attempting to log in.
      * @param password The password of the user attempting to log in.
-     * @returns An observable that emits the authenticated user if the login is successful, or undefined if the login fails.
+     * @returns An observable that emits the authenticated user if the login is successful, 
+     * or undefined if the login fails.
      */
     login(email: string, password: string): Observable<User | undefined> {
 
@@ -62,7 +75,6 @@ export class AuthService {
     }
 
 
-    /** METODO PER LOGOUT */
     /** 
      * This method logs out the current user by removing their information from localStorage.
      * It effectively ends the user's session within the application.
@@ -74,7 +86,6 @@ export class AuthService {
     }
 
 
-    /** METODO PER OTTENERE L'UTENTE CORRENTE DAL LOCALSTORAGE */
     /**
      * This method retrieves the current user's information from localStorage.
      * 
@@ -94,7 +105,6 @@ export class AuthService {
     }
 
 
-    /** METODO PER VERIFICARE SE L'UTENTE È LOGGATO */
     /**
      * This method checks if there is a currently logged-in user.
      * 
@@ -105,7 +115,6 @@ export class AuthService {
     }
 
 
-    /** METODO PER CONTROLLARE SE L'UTENTE CORRENTE È HR */
     /**
      * This method checks if the currently logged-in user has the HR role.
      * 
@@ -120,7 +129,6 @@ export class AuthService {
     }
 
 
-    /** METODO PER CONTROLLARE SE L'UTENTE CORRENTE È DIPENDENTE NORMALE (EMPLOYEE) */
     /**
      * This method checks if the currently logged-in user has the Employee role.
      * 

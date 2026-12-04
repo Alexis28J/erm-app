@@ -148,6 +148,16 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service responsible for handling refund requests within the application.
+Provides methods to create, retrieve, update, and delete refund requests.
+This service acts as an intermediary between the application and the backend API
+for refund requests.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -243,13 +253,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/services/refund-request.service.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/core/services/refund-request.service.ts:34</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>INIEZIONE DELLE DIPENDENZE TRAMITE IL COSTRUTTORE</p>
+                            <div class="io-description"><p>Injection of HttpClient via the constructor</p>
 </div>
                             <div>
                                     <b>Parameters :</b>
@@ -308,15 +318,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="44"
-                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:44</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="83"
+                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:83</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER CREARE UNA NUOVA RICHIESTA DI RIMBORSO</p>
+                        <div class="io-description"><p>This method creates a new refund request. It sends a POST request
+to the API with the request data.</p>
 </div>
 
                             <div class="io-description">
@@ -328,6 +339,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -342,6 +354,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The refund request data to be created.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -351,7 +367,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing the created refund request.</p>
+
                             </div>
                 </td>
             </tr>
@@ -377,15 +394,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="65"
-                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:65</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:117</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO</p>
+                        <div class="io-description"><p>This method deletes a refund request by its ID.
+Sends a DELETE request to the API to remove the specified refund request.</p>
 </div>
 
                             <div class="io-description">
@@ -397,6 +415,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -411,6 +430,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the refund request to delete.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -420,7 +443,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable indicating the completion of the delete operation.</p>
+
                             </div>
                 </td>
             </tr>
@@ -446,15 +470,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="28"
-                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:28</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:57</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE UNA RICHIESTA TRAMITE ID</p>
+                        <div class="io-description"><p>This method retrieves a refund request by its ID.</p>
 </div>
 
                             <div class="io-description">
@@ -466,6 +490,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -480,6 +505,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the refund request to retrieve.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -489,7 +518,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing the refund request with the specified ID.</p>
+
                             </div>
                 </td>
             </tr>
@@ -515,21 +545,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:22</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:46</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE TUTTE LE RICHIESTE DI RIMBORSO</p>
+                        <div class="io-description"><p>This method retrieves all refund requests. Doesn&#39;t filter by user or any other criteria.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="../interfaces/RefundRequest.html" target="_self" >Observable&lt;RefundRequest[]&gt;</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>An observable containing an array of all refund requests.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -554,16 +588,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="36"
-                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:36</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:69</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER OTTENERE 1 O PIÙ RICHIESTE DI UN UTENTE TRAMITE IL SUO ID
-Nota: Qui un dipendente può avere più richieste</p>
+                        <div class="io-description"><p>This method retrieves one or more refund requests for a specific user by their ID.
+Note: An employee can have multiple refund requests.</p>
 </div>
 
                             <div class="io-description">
@@ -575,6 +609,7 @@ Nota: Qui un dipendente può avere più richieste</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -589,6 +624,10 @@ Nota: Qui un dipendente può avere più richieste</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the user whose refund requests are to be retrieved.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -598,7 +637,8 @@ Nota: Qui un dipendente può avere più richieste</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing an array of refund requests for the specified user.</p>
+
                             </div>
                 </td>
             </tr>
@@ -624,15 +664,16 @@ Nota: Qui un dipendente può avere più richieste</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="53"
-                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:53</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/core/services/refund-request.service.ts:99</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER AGGIORNARE UNA RICHIESTA DI RIMBORSO</p>
+                        <div class="io-description"><p>This method updates an existing refund request by its ID.
+Sends a PUT request to the API with the updated request data.</p>
 </div>
 
                             <div class="io-description">
@@ -644,6 +685,7 @@ Nota: Qui un dipendente può avere più richieste</p>
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -658,6 +700,10 @@ Nota: Qui un dipendente può avere più richieste</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The ID of the refund request to update.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>request</td>
@@ -670,6 +716,10 @@ Nota: Qui un dipendente può avere più richieste</p>
                                             </td>
 
 
+                                            <td>
+                                                    <p>The updated refund request data.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -679,7 +729,8 @@ Nota: Qui un dipendente può avere più richieste</p>
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>An observable containing the updated refund request.</p>
+
                             </div>
                 </td>
             </tr>
@@ -718,10 +769,17 @@ Nota: Qui un dipendente può avere più richieste</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/services/refund-request.service.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/core/services/refund-request.service.ts:34</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The URL endpoint for accessing refund requests.
+It uses the base API URL defined in the environment configuration.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -732,39 +790,71 @@ Nota: Qui un dipendente può avere più richieste</p>
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
-import { environment } from &#x27;../../../environments/environment.development&#x27;;
 import { HttpClient } from &#x27;@angular/common/http&#x27;;
-import { RefundRequest } from &#x27;../interfaces/refund-request&#x27;;
+
+/** RXJS */
 import { Observable } from &#x27;rxjs&#x27;;
+
+/** Environment configuration */
+import { environment } from &#x27;../../../environments/environment.development&#x27;;
+
+/** Interfaces */
+import { RefundRequest } from &#x27;../interfaces/refund-request&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Service responsible for handling refund requests within the application.
+ * Provides methods to create, retrieve, update, and delete refund requests.
+ * This service acts as an intermediary between the application and the backend API 
+ * for refund requests.
+ */
 
 @Injectable({
   providedIn: &#x27;root&#x27;,
 })
 
-/** Responsabile delle richieste di rimborso */
+
 export class RefundRequestService {
 
+  /**
+   * The URL endpoint for accessing refund requests.
+   * It uses the base API URL defined in the environment configuration.
+   */
   private readonly apiUrl &#x3D; &#x60;${environment.apiUrl}/refundRequests&#x60;;
 
 
-  /** INIEZIONE DELLE DIPENDENZE TRAMITE IL COSTRUTTORE */
+  /** Injection of HttpClient via the constructor */
   constructor(private http: HttpClient) { }
 
 
-  /** METODO PER OTTENERE TUTTE LE RICHIESTE DI RIMBORSO */
+  /**
+   * This method retrieves all refund requests. Doesn&#x27;t filter by user or any other criteria.
+   * 
+   * @returns An observable containing an array of all refund requests.
+   */
   getRequests(): Observable&lt;RefundRequest[]&gt; {
     return this.http.get&lt;RefundRequest[]&gt;(this.apiUrl);
   }
 
 
-  /** METODO PER OTTENERE UNA RICHIESTA TRAMITE ID */
+  /**
+   * This method retrieves a refund request by its ID.
+   * 
+   * @param id The ID of the refund request to retrieve.
+   * @returns An observable containing the refund request with the specified ID.
+   */
   getRequestById(id: string): Observable&lt;RefundRequest&gt; {
     return this.http.get&lt;RefundRequest&gt;(&#x60;${this.apiUrl}/${id}&#x60;);
   }
 
 
-  /** METODO PER OTTENERE 1 O PIÙ RICHIESTE DI UN UTENTE TRAMITE IL SUO ID
-   * Nota: Qui un dipendente può avere più richieste
+  /**
+   * This method retrieves one or more refund requests for a specific user by their ID.
+   * Note: An employee can have multiple refund requests.
+   * 
+   * @param userId The ID of the user whose refund requests are to be retrieved.
+   * @returns An observable containing an array of refund requests for the specified user.
    */
   getRequestsByUserId(userId: string): Observable&lt;RefundRequest[]&gt; {
     return this.http.get&lt;RefundRequest[]&gt;
@@ -773,7 +863,13 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER CREARE UNA NUOVA RICHIESTA DI RIMBORSO */
+  /**
+   * This method creates a new refund request. It sends a POST request 
+   * to the API with the request data.
+   * 
+   * @param request The refund request data to be created.
+   * @returns An observable containing the created refund request.
+   */
   createRequest(request: RefundRequest): Observable&lt;RefundRequest&gt; {
     return this.http.post&lt;RefundRequest&gt;(
       this.apiUrl,
@@ -782,7 +878,14 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER AGGIORNARE UNA RICHIESTA DI RIMBORSO */
+  /**
+   * This method updates an existing refund request by its ID.
+   * Sends a PUT request to the API with the updated request data.
+   * 
+   * @param id The ID of the refund request to update.
+   * @param request The updated refund request data.
+   * @returns An observable containing the updated refund request.
+   */
   updateRequest(
     id: string,
     request: RefundRequest
@@ -794,7 +897,13 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO */
+  /**
+   * This method deletes a refund request by its ID.
+   * Sends a DELETE request to the API to remove the specified refund request.
+   * 
+   * @param id The ID of the refund request to delete.
+   * @returns An observable indicating the completion of the delete operation.
+   */
   deleteRequest(
     id: string
   ): Observable&lt;void&gt; {

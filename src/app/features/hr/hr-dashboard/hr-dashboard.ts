@@ -1,12 +1,30 @@
+/** Angular modules */
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../../core/services/auth.service';
-import { User } from '../../../core/interfaces/user';
 import { MatAnchor } from "@angular/material/button";
-import { MatCardModule, MatCardHeader, MatCardTitle, MatCardContent } from "@angular/material/card";
+import {
+  MatCardModule, MatCardHeader,
+  MatCardTitle, MatCardContent
+} from "@angular/material/card";
 import { RouterLink } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
+
+/** Services */
+import { AuthService } from '../../../core/services/auth.service';
+
+/** Interfaces */
+import { User } from '../../../core/interfaces/user';
+
+/** Pipes */
 import { TranslatePipe } from '../../../shared/pipes/translate-pipe';
+
+/////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * HR Dashboard component
+ * This component represents the HR dashboard view.
+ * It offers an overview of HR-related information and functionalities.
+ */
 
 @Component({
   imports: [MatAnchor, MatCardModule, MatCardHeader,
@@ -22,11 +40,15 @@ export class HrDashboard {
   private authService = inject(AuthService);
 
 
-  /** VARIABILE CHE CONTIENE L'UTENTE CORRENTE (OTTENUTO DAL SERVIZIO DI AUTENTICAZIONE) */
+  /** 
+   * Current logged-in user
+   * This property holds the currently logged-in user obtained 
+   * from the authentication service.
+  */
   currentUser: User | null = this.authService.getCurrentUser();
 
 }
 
 
 
-// VS Code Counter: 21 code lines (13/11/2026)
+// VS Code Counter: 24 code lines (04/12/2026)

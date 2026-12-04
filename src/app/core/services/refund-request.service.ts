@@ -1,9 +1,17 @@
+/** Angular modules */
 import { Injectable } from '@angular/core';
-import { environment } from '../../../environments/environment.development';
 import { HttpClient } from '@angular/common/http';
-import { RefundRequest } from '../interfaces/refund-request';
+
+/** RXJS */
 import { Observable } from 'rxjs';
 
+/** Environment configuration */
+import { environment } from '../../../environments/environment.development';
+
+/** Interfaces */
+import { RefundRequest } from '../interfaces/refund-request';
+
+////////////////////////////////////////////////////////////////////////////////////////
 
 /**
  * Service responsible for handling refund requests within the application.
@@ -12,16 +20,13 @@ import { Observable } from 'rxjs';
  * for refund requests.
  */
 
-
 @Injectable({
   providedIn: 'root',
 })
 
-/** Responsabile delle richieste di rimborso */
+
 export class RefundRequestService {
 
-
-  /** URL API PER LE RICHIESTE DI RIMBORSO */
   /**
    * The URL endpoint for accessing refund requests.
    * It uses the base API URL defined in the environment configuration.
@@ -29,13 +34,12 @@ export class RefundRequestService {
   private readonly apiUrl = `${environment.apiUrl}/refundRequests`;
 
 
-  /** INIEZIONE DELLE DIPENDENZE TRAMITE IL COSTRUTTORE */
+  /** Injection of HttpClient via the constructor */
   constructor(private http: HttpClient) { }
 
 
-  /** METODO PER OTTENERE TUTTE LE RICHIESTE DI RIMBORSO */
   /**
-   * Retrieves all refund requests. Doesn't filter by user or any other criteria.
+   * This method retrieves all refund requests. Doesn't filter by user or any other criteria.
    * 
    * @returns An observable containing an array of all refund requests.
    */
@@ -44,9 +48,8 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER OTTENERE UNA RICHIESTA TRAMITE ID */
   /**
-   * Retrieves a refund request by its ID.
+   * This method retrieves a refund request by its ID.
    * 
    * @param id The ID of the refund request to retrieve.
    * @returns An observable containing the refund request with the specified ID.
@@ -56,9 +59,8 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER OTTENERE 1 O PIÙ RICHIESTE DI UN UTENTE TRAMITE IL SUO ID */
   /**
-   * Retrieves one or more refund requests for a specific user by their ID.
+   * This method retrieves one or more refund requests for a specific user by their ID.
    * Note: An employee can have multiple refund requests.
    * 
    * @param userId The ID of the user whose refund requests are to be retrieved.
@@ -71,9 +73,8 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER CREARE UNA NUOVA RICHIESTA DI RIMBORSO */
   /**
-   * Creates a new refund request. This method sends a POST request 
+   * This method creates a new refund request. It sends a POST request 
    * to the API with the request data.
    * 
    * @param request The refund request data to be created.
@@ -87,9 +88,8 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER AGGIORNARE UNA RICHIESTA DI RIMBORSO */
   /**
-   * Updates an existing refund request by its ID.
+   * This method updates an existing refund request by its ID.
    * Sends a PUT request to the API with the updated request data.
    * 
    * @param id The ID of the refund request to update.
@@ -107,9 +107,8 @@ export class RefundRequestService {
   }
 
 
-  /** METODO PER ELIMINARE UNA RICHIESTA DI RIMBORSO */
   /**
-   * Deletes a refund request by its ID.
+   * This method deletes a refund request by its ID.
    * Sends a DELETE request to the API to remove the specified refund request.
    * 
    * @param id The ID of the refund request to delete.

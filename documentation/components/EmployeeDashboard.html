@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Employee dashboard component for displaying the current user&#39;s information
+and providing navigation options.
+It uses the authentication service to retrieve the current user.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -346,13 +360,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/features/employee/employee-dashboard/employee-dashboard.ts:21</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/employee/employee-dashboard/employee-dashboard.ts:40</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONI DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Injection of the authentication service</p>
 </div>
                 </td>
             </tr>
@@ -383,13 +397,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/features/employee/employee-dashboard/employee-dashboard.ts:25</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/features/employee/employee-dashboard/employee-dashboard.ts:44</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>UTENTE CORRENTE</p>
+                    <div class="io-description"><p>Variable to store the current user retrieved from the authentication service</p>
 </div>
                 </td>
             </tr>
@@ -403,13 +417,30 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
-import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
-import { RouterLink } from &#x27;@angular/router&#x27;;
-import { User } from &#x27;../../../core/interfaces/user&#x27;;
 import { MatAnchor } from &quot;@angular/material/button&quot;;
-import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardSubtitle } from &quot;@angular/material/card&quot;;
 import { MatIconModule } from &quot;@angular/material/icon&quot;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import {
+  MatCard, MatCardHeader, MatCardTitle,
+  MatCardContent, MatCardSubtitle
+} from &quot;@angular/material/card&quot;;
+
+/** Services */
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
+
+/** Interfaces */
+import { User } from &#x27;../../../core/interfaces/user&#x27;;
+
+/** Translation pipe */
 import { TranslatePipe } from &#x27;../../../shared/pipes/translate-pipe&#x27;;
+
+//////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Employee dashboard component for displaying the current user&#x27;s information 
+ * and providing navigation options.
+ * It uses the authentication service to retrieve the current user.
+ */
 
 @Component({
   imports: [MatAnchor, MatCard, MatCardHeader,
@@ -419,20 +450,21 @@ import { TranslatePipe } from &#x27;../../../shared/pipes/translate-pipe&#x27;;
   styleUrls: [&#x27;./employee-dashboard.scss&#x27;],
   templateUrl: &#x27;./employee-dashboard.html&#x27;,
 })
+
 export class EmployeeDashboard {
 
-  /** INIEZIONI DELLE DIPENDENZE */
+  /** Injection of the authentication service */
   private authService &#x3D; inject(AuthService);
 
 
-  /** UTENTE CORRENTE */
+  /** Variable to store the current user retrieved from the authentication service */
   currentUser: User | null &#x3D; this.authService.getCurrentUser();
 
 }
 
 
 
-// VS Code counter: 20 code lines (13/11/2026)
+// VS Code counter: 23 code lines (04/12/2026)
 </code></pre>
     </div>
 

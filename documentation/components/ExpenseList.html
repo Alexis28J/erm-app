@@ -151,9 +151,24 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Expense list component is a Request detail sub-component that handles the display
+and management of expense items.
+This sub-component is responsible for rendering the list of expenses
+and managing their approval amounts.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -389,13 +404,13 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:52</a></div>
                             </td>
                         </tr>
 
                 <tr>
                     <td class="col-md-4">
-                            <div class="io-description"><p>COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FOCUS SULLA CARD</p>
+                            <div class="io-description"><p>Constructor that initializes the focus on the card element</p>
 </div>
                     </td>
                 </tr>
@@ -426,7 +441,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:64</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:79</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -452,7 +467,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:62</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:77</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -478,12 +493,12 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:58</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:73</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>INPUTS</p>
+                        <div class="io-description"><p>Inputs</p>
 </div>
                     </td>
                 </tr>
@@ -510,7 +525,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:60</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:75</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -535,12 +550,12 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:68</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:83</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>OUTPUTS</p>
+                        <div class="io-description"><p>Outputs</p>
 </div>
                     </td>
                 </tr>
@@ -575,15 +590,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="75"
-                                    class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:75</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="96"
+                                    class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:96</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO DI SUPPORTO SOLO UI</p>
+                        <div class="io-description"><p>This method retrieves the maximum allowed amount for a given expense category.
+UI-only support method</p>
 </div>
 
                             <div class="io-description">
@@ -595,6 +611,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -609,6 +626,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The name of the expense category</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -618,7 +639,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>The maximum allowed amount for the given category</p>
+
                             </div>
                 </td>
             </tr>
@@ -656,13 +678,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:50</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:65</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>RIFERIMENTO ALLA FOCUS CARD (ELEMENTO DEL DOM)</p>
+                    <div class="io-description"><p>Reference to the focus card (DOM element)</p>
 </div>
                 </td>
             </tr>
@@ -694,13 +716,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:54</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/features/hr/request-detail/expense-list/expense-list.ts:69</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE SERVIZIO FOCUS</p>
+                    <div class="io-description"><p>Focus service injection</p>
 </div>
                 </td>
             </tr>
@@ -713,24 +735,38 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { afterNextRender, Component, ElementRef, inject, input, output, viewChild } from &#x27;@angular/core&#x27;;
-
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  afterNextRender, Component, ElementRef,
+  inject, input, output, viewChild
+} from &#x27;@angular/core&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
-
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatDividerModule } from &#x27;@angular/material/divider&#x27;;
 import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
 import { MatInputModule } from &#x27;@angular/material/input&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { A11yModule } from &#x27;@angular/cdk/a11y&#x27;;
 
+/** Services */
+import { FocusService } from &#x27;../../../../shared/focus-service/focus.service&#x27;;
+
+/** Interfaces */
+import { RefundRequest } from &#x27;../../../../core/interfaces/refund-request&#x27;;
+import { ExpenseLimit } from &#x27;../../../../core/interfaces/expense-limit&#x27;;
+
+/** Shared components */
 import { ProgressBar } from &#x27;../../../../shared/progress-bar/progress-bar&#x27;;
 import { AttachmentList } from &#x27;../../../../shared/attachment-list/attachment-list&#x27;;
 
-import { RefundRequest } from &#x27;../../../../core/interfaces/refund-request&#x27;;
-import { ExpenseLimit } from &#x27;../../../../core/interfaces/expense-limit&#x27;;
-import { FocusService } from &#x27;../../../../shared/focus-service/focus.service&#x27;;
-import { A11yModule } from &#x27;@angular/cdk/a11y&#x27;;
+////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Expense list component is a Request detail sub-component that handles the display 
+ * and management of expense items.
+ * This sub-component is responsible for rendering the list of expenses 
+ * and managing their approval amounts.
+ */
 
 @Component({
   selector: &#x27;app-expense-list&#x27;,
@@ -751,7 +787,7 @@ import { A11yModule } from &#x27;@angular/cdk/a11y&#x27;;
 })
 export class ExpenseList {
 
-  /** COSTRUTTORE DEL COMPONENTE CHE INIZIALIZZA IL FOCUS SULLA CARD */
+  /** Constructor that initializes the focus on the card element */
   constructor() {
 
     afterNextRender(() &#x3D;&gt; {
@@ -761,15 +797,15 @@ export class ExpenseList {
   }
 
 
-  /** RIFERIMENTO ALLA FOCUS CARD (ELEMENTO DEL DOM) */
+  /** Reference to the focus card (DOM element) */
   private focusCard &#x3D; viewChild.required&lt;ElementRef&lt;HTMLElement&gt;&gt;(&#x27;focusCard&#x27;);
 
 
-  /** INIEZIONE SERVIZIO FOCUS */
+  /** Focus service injection */
   private focusService &#x3D; inject(FocusService);
 
 
-  /** INPUTS */
+  /** Inputs */
   request &#x3D; input.required&lt;RefundRequest&gt;();
 
   reviewMode &#x3D; input(false);
@@ -779,14 +815,20 @@ export class ExpenseList {
   expenseLimits &#x3D; input.required&lt;ExpenseLimit[]&gt;();
 
 
-  /** OUTPUTS */
+  /** Outputs */
   approvedAmountChanged &#x3D; output&lt;{
     expenseId: string;
     value: number;
   }&gt;();
 
 
-  /** METODO DI SUPPORTO SOLO UI */
+  /**
+   * This method retrieves the maximum allowed amount for a given expense category.
+   * UI-only support method
+   * 
+   * @param categoryName The name of the expense category
+   * @returns The maximum allowed amount for the given category
+   */
   getMaxAmount(categoryName: string): number {
 
     return this.expenseLimits()
@@ -799,7 +841,7 @@ export class ExpenseList {
 
 
 
-// VS Code Counter: 53 code lines (29/10/2026)</code></pre>
+// VS Code Counter: 56 code lines (04/12/2026)</code></pre>
     </div>
 
     <div class="tab-pane fade " id="templateData">

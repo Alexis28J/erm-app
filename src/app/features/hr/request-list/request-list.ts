@@ -1,8 +1,10 @@
-import { ChangeDetectorRef, Component, effect, inject, signal, ViewChild } from '@angular/core';
+/** Angular modules */
+import {
+  ChangeDetectorRef, Component, effect,
+  inject, signal, ViewChild
+} from '@angular/core';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
-import { RefundRequest } from '../../../core/interfaces/refund-request';
-import { RefundRequestService } from '../../../core/services/refund-request.service';
 import { Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from "@angular/material/icon";
@@ -14,8 +16,21 @@ import { RouterLink } from '@angular/router';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+
+/** Services */
 import { ExcelExportService } from '../../../core/services/excel-export.service';
 import { UserService } from '../../../core/services/user.service';
+import { RefundRequestService } from '../../../core/services/refund-request.service';
+
+/** Interfaces */
+import { RefundRequest } from '../../../core/interfaces/refund-request';
+
+////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Component to display and manage the list of refund requests.
+ * It includes features such as filtering, sorting, pagination, and exporting to Excel.
+ */
 
 @Component({
   imports: [MatIconModule, MatCardModule, MatTableModule,
@@ -30,7 +45,13 @@ export class RequestList {
 
   constructor() {
 
-    /** DEFINIZIONE DEL FILTRO DI RICERCA PERSONALIZZATO PER LA TABELLA */
+    /** 
+     * Define a custom filter predicate i.e. 
+     * how the table should filter its rows based on the search input 
+     * 
+     * In this case, it concatenates several properties of the request 
+     * into a single string and checks if the filter text is included in it.
+    */
     this.dataSource.filterPredicate = (request, filter) => {
       const searchableText = [
         request.referenceMonth,
@@ -43,7 +64,11 @@ export class RequestList {
     };
 
 
-    /** EFFECT PER AGGIORNARE LA TABELLA QUANDO LA RISORSA DELLE RICHIESTE DI RIMBORSO CAMBIA */
+    /** 
+     * Effect to update the table whenever the refund request resource changes.
+     * It filters out requests with the status 'DRAFT' and updates the table accordingly.
+     * It also applies sorting and pagination to the table.
+     */
     effect(() => {
 
       const currentRequests = this.requestResource();
@@ -54,23 +79,23 @@ export class RequestList {
         ));
 
 
-      /** Aggiorno i dati del dataSource con le richieste filtrate */
+      /** Update the dataSource with the filtered requests */
       this.dataSource.data = this.requests();
 
 
-      /** Applico il filtro al dataSource */
+      /** Apply the filter to the dataSource */
       this.dataSource.filter = this.filterValue().trim().toLowerCase();
 
 
-      /** Se non ci sono richieste, esco dalla funzione */
+      /** If there are no requests, exit the function */
       if (!this.requests() || this.requests().length === 0) return;
 
 
-      /** Forzo il rilevamento (cioè il refresh) delle modifiche per aggiornare la vista della tabella */
+      /** Force change detection to refresh the table view */
       this.cdr.detectChanges();
 
 
-      /** Imposto l'accessor per l'ordinamento dei dati nella tabella */
+      /** Set the accessor for sorting the data in the table */
       if (!this.dataSource.sortingDataAccessor) {
         this.dataSource.sortingDataAccessor = (item, property) => {
           switch (property) {
@@ -82,8 +107,8 @@ export class RequestList {
         };
       }
 
-      /** Controllo se il componente di ordinamento è presente 
-       * e se il dataSource non ha ancora un ordinamento assegnato
+      /** Check if the sort component is present 
+       * and if the dataSource does not yet have a sort assigned
        */
       if (this.sortComponent && !this.dataSource.sort) {
         this.dataSource.sort = this.sortComponent;
@@ -93,16 +118,16 @@ export class RequestList {
       }
 
 
-      /** Controllo se il componente di paginazione è presente 
-       * e se il dataSource non ha ancora un paginatore assegnato
+      /** Check if the paginator component is present 
+       * and if the dataSource does not yet have a paginator assigned
        */
       if (this.paginatorComponent && !this.dataSource.paginator) {
         this.dataSource.paginator = this.paginatorComponent;
       }
 
 
-      /** Controllo se il dataSource ha un ordinamento assegnato e, 
-       * in tal caso, applico l'ordinamento iniziale
+      /** Check if the dataSource has a sort assigned and, 
+       * if so, apply the initial sort
        */
       if (this.dataSource.sort) {
         this.dataSource.sort.sort({ id: "creationDate", start: "desc", disableClear: false });
@@ -111,18 +136,18 @@ export class RequestList {
     });
 
   };
-  
 
-  /** RIFERIMENTI AI COMPONENTI DI ORDINAMENTO E PAGINAZIONE */
+
+  /** References to the sort and paginator components */
   @ViewChild(MatSort) sortComponent!: MatSort;
   @ViewChild(MatPaginator) paginatorComponent!: MatPaginator;
 
 
-  /** FONTE DEI DATI PER LA TABELLA DELLE RICHIESTE DI RIMBORSO */
+  /** Data source for the refund requests table */
   dataSource = new MatTableDataSource<RefundRequest>();
 
 
-  /** INIEZIONI DI SERVIZI */
+  /** Service injections */
   private refundRequestService = inject(RefundRequestService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
@@ -130,11 +155,11 @@ export class RequestList {
   private userService = inject(UserService);
 
 
-  /** SEGNALE PER MEMORIZZARE LE RICHIESTE DI RIMBORSO */
+  /** Signal to store refund requests */
   requests = signal<RefundRequest[]>([]);
 
 
-  /** SEGNALE PER MEMORIZZARE LA RISORSA DELLE RICHIESTE DI RIMBORSO */
+  /** Readonly signal to store the refund requests resource */
   requestResource = toSignal(
     this.refundRequestService.getRequests(),
     {
@@ -143,7 +168,11 @@ export class RequestList {
   );
 
 
-  /** METODO PER VISUALIZZARE I DETTAGLI DI UNA RICHIESTA DI RIMBORSO */
+  /** 
+   * Method to view the details of a refund request
+   * 
+   * @param id The ID of the refund request to view
+   */
   viewDetails(id: string): void {
 
     this.router.navigate([
@@ -153,7 +182,7 @@ export class RequestList {
   }
 
 
-  /** COLONNE DELLA TABELLA */
+  /** Columns displayed in the refund requests table */
   displayedColumns = [
     'referenceMonth',
     'creationDate',
@@ -163,11 +192,15 @@ export class RequestList {
   ];
 
 
-  /** SEGNALE PER MEMORIZZARE IL VALORE DEL FILTRO DI RICERCA */
+  /** Signal to store the value of the search filter */
   filterValue = signal('');
 
 
-  /** METODO PER AGGIORNARE IL FILTRO DI RICERCA */
+  /** 
+   * Method to update the search filter value
+   * 
+   * @param event The input event containing the new filter value
+   */
   updateFilter(event: Event): void {
 
     this.filterValue.set(
@@ -177,7 +210,7 @@ export class RequestList {
   }
 
 
-  /** SEGNALE PER MEMORIZZARE GLI UTENTI */
+  /** Signal to store the users */
   users = toSignal(
     this.userService.getUsers(),
     {
@@ -186,7 +219,11 @@ export class RequestList {
   )
 
 
-  /** METODO PER ESPORTARE LE RICHIESTE DI RIMBORSO IN UN FILE EXCEL */
+  /** 
+   * Method to export the refund requests to an Excel file
+   * Exports the refund requests to an Excel file using the ExcelExportService
+   * The exported file will include the refund requests and associated user information.
+   */
   exportRequests(): void {
 
     this.excelExportService
@@ -201,4 +238,4 @@ export class RequestList {
 
 
 
-// VS Code Counter: 118 code lines (27/11/2026)
+// VS Code Counter: 121 code lines (04/12/2026)

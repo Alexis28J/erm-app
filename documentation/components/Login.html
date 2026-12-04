@@ -151,9 +151,22 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Login component is responsible for handling user authentication, including login form submission,
+validation, and redirection based on user roles.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -389,15 +402,18 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="48"
-                                    class="link-to-prism">src/app/features/login/login/login.ts:48</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">src/app/features/login/login/login.ts:69</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>METODO PER GESTIRE L&#39;INVIO DEL FORM DI LOGIN</p>
+                        <div class="io-description"><p>Method to handle login form submission.
+Validates the form and attempts to log in the user.
+Redirects the user based on their role if login is successful.</p>
+<p>Sets the error message if login fails or the user is inactive.</p>
 </div>
 
                         <div class="io-description">
@@ -428,8 +444,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="99"
-                                    class="link-to-prism">src/app/features/login/login/login.ts:99</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/features/login/login/login.ts:123</a></div>
                         </td>
                     </tr>
 
@@ -477,7 +493,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/features/login/login/login.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/login/login/login.ts:43</a></div>
                         </td>
                     </tr>
 
@@ -509,7 +525,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/login/login/login.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/features/login/login/login.ts:45</a></div>
                         </td>
                     </tr>
 
@@ -540,13 +556,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/login/login/login.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/login/login/login.ts:49</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>MESSAGGIO DI ERRORE (INIZIALMENTE VUOTO)</p>
+                    <div class="io-description"><p>Error message (initially empty)</p>
 </div>
                 </td>
             </tr>
@@ -578,13 +594,13 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/features/login/login/login.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/features/login/login/login.ts:42</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>INIEZIONE DELLE DIPENDENZE</p>
+                    <div class="io-description"><p>Dependency injection</p>
 </div>
                 </td>
             </tr>
@@ -615,13 +631,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">src/app/features/login/login/login.ts:97</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="121" class="link-to-prism">src/app/features/login/login/login.ts:121</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>METODO PER MOSTRARE/NASCONDERE LA PASSWORD</p>
+                    <div class="io-description"><p>Toggles the visibility of the password field
+changing the boolean flag <code>hidePassword</code>.</p>
 </div>
                 </td>
             </tr>
@@ -655,13 +672,14 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/login/login/login.ts:41</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/features/login/login/login.ts:56</a></div>
                         </td>
                     </tr>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>DEFINIZIONE DEL FORM DI LOGIN</p>
+                    <div class="io-description"><p>Login form initialization
+This form contains the email and password fields for user login.</p>
 </div>
                 </td>
             </tr>
@@ -693,7 +711,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/login/login/login.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/features/login/login/login.ts:44</a></div>
                         </td>
                     </tr>
 
@@ -709,12 +727,8 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
 import { Router } from &#x27;@angular/router&#x27;;
 import { FormBuilder, ReactiveFormsModule, Validators } from &#x27;@angular/forms&#x27;;
-import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
-import { UserRole } from &#x27;../../../core/interfaces/enum&#x27;;
-
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
-
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatInputModule } from &#x27;@angular/material/input&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
@@ -722,7 +736,22 @@ import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
 import { MatIconModule } from &quot;@angular/material/icon&quot;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
 import { ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+
+/** Services */
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
+
+/** Enums */
+import { UserRole } from &#x27;../../../core/interfaces/enum&#x27;;
+
+/** Pipes */
 import { TranslatePipe } from &#x27;../../../shared/pipes/translate-pipe&#x27;;
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Login component is responsible for handling user authentication, including login form submission, 
+ * validation, and redirection based on user roles.
+*/
 
 @Component({
   imports: [ReactiveFormsModule, CommonModule, MatCardModule,
@@ -734,25 +763,34 @@ import { TranslatePipe } from &#x27;../../../shared/pipes/translate-pipe&#x27;;
 })
 export class Login {
 
-  /** INIEZIONE DELLE DIPENDENZE */
+  /** Dependency injection */
   private fb &#x3D; inject(FormBuilder);
   private authService &#x3D; inject(AuthService);
   private router &#x3D; inject(Router);
   private cdr &#x3D; inject(ChangeDetectorRef);
 
 
-  /** MESSAGGIO DI ERRORE (INIZIALMENTE VUOTO) */
+  /** Error message (initially empty) */
   errorMessage &#x3D; &#x27;&#x27;;
 
 
-  /** DEFINIZIONE DEL FORM DI LOGIN */
+  /** 
+   * Login form initialization
+   * This form contains the email and password fields for user login.
+   */
   loginForm &#x3D; this.fb.group({
     email: [&#x27;&#x27;, [Validators.required, Validators.email]],
     password: [&#x27;&#x27;, [Validators.required]]
   });
 
 
-  /** METODO PER GESTIRE L&#x27;INVIO DEL FORM DI LOGIN */
+  /** 
+   * Method to handle login form submission.
+   * Validates the form and attempts to log in the user.
+   * Redirects the user based on their role if login is successful.
+   * 
+   * Sets the error message if login fails or the user is inactive.
+   */
   onSubmit(): void {
 
     if (this.loginForm.invalid) {
@@ -767,14 +805,14 @@ export class Login {
     )
       .subscribe(user &#x3D;&gt; {
 
-        /** Controllo se l&#x27;utente esiste */
+        /** Check if the user exists */
         if (!user) {
           this.errorMessage &#x3D; &quot;Invalid email or password&quot;;
           this.cdr.detectChanges();
           return;
         }
 
-        /** Controllo se l&#x27;utente è attivo */
+        /** Check if the user is active */
         if (user.active &#x3D;&#x3D;&#x3D; false) {
           this.errorMessage &#x3D; &#x27;Your account has been disabled.&#x27;;
           this.cdr.detectChanges();
@@ -785,7 +823,7 @@ export class Login {
         this.errorMessage &#x3D; &#x27;&#x27;;
 
 
-        /** Reindirizzamento in base al ruolo dell&#x27;utente */
+        /** Redirect based on the user&#x27;s role */
         if (user.role &#x3D;&#x3D;&#x3D; UserRole.HR) {
           this.router.navigate(
             [&#x27;/hr/dashboard&#x27;]
@@ -801,7 +839,10 @@ export class Login {
   }
 
 
-  /** METODO PER MOSTRARE/NASCONDERE LA PASSWORD */
+  /** 
+   * Toggles the visibility of the password field 
+   * changing the boolean flag &#x60;hidePassword&#x60;.
+   */
   hidePassword &#x3D; true;
 
   togglePasswordVisibility(): void {

@@ -155,6 +155,16 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Interface definitions for expenses and expense attachments.</p>
+<p>ExpenseAttachment: Represents a file attached to an expense.</p>
+<p>Expense: Represents an employee&#39;s expense with details such as category, date,
+description, amounts, and attachments.</p>
+
+            </p>
 
 
             </div>
@@ -228,7 +238,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="6" class="link-to-prism">src/app/core/interfaces/expense.ts:6</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/core/interfaces/expense.ts:15</a></div>
                                 </td>
                             </tr>
 
@@ -267,7 +277,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="5" class="link-to-prism">src/app/core/interfaces/expense.ts:5</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/interfaces/expense.ts:14</a></div>
                                 </td>
                             </tr>
 
@@ -306,7 +316,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/app/core/interfaces/expense.ts:7</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/core/interfaces/expense.ts:16</a></div>
                                 </td>
                             </tr>
 
@@ -318,6 +328,15 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ExpenseCategoryName } from &#x27;./enum&#x27;;
+
+/**
+ * Interface definitions for expenses and expense attachments.
+ * 
+ * ExpenseAttachment: Represents a file attached to an expense.
+ * 
+ * Expense: Represents an employee&#x27;s expense with details such as category, date, 
+ * description, amounts, and attachments.
+ */
 
 export interface ExpenseAttachment {
     // id: string;  

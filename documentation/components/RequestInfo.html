@@ -151,9 +151,23 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Request Info component is a Request detail sub-component that handles the display
+of basic request information related to a refund request.
+It serves as a summary view for the request, providing key details at a glance.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -308,9 +322,20 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/features/hr/request-detail/request-info/request-info.ts:17</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/hr/request-detail/request-info/request-info.ts:33</a></div>
                             </td>
                         </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Inputs for the Request Info component</p>
+<ul>
+<li>request: The RefundRequest object containing the request details</li>
+<li>reviewMode: Boolean indicating if the component is in review mode</li>
+<li>requestData: Additional request data, can be of any type or null</li>
+</ul>
+</div>
+                    </td>
+                </tr>
             </tbody>
         </table>
         <table class="table table-sm table-bordered">
@@ -334,7 +359,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/features/hr/request-detail/request-info/request-info.ts:21</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/hr/request-detail/request-info/request-info.ts:37</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -360,7 +385,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/features/hr/request-detail/request-info/request-info.ts:19</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/hr/request-detail/request-info/request-info.ts:35</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -377,26 +402,41 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, input } from &#x27;@angular/core&#x27;;
-import { RefundRequest } from &#x27;../../../../core/interfaces/refund-request&#x27;;
 import { MatCardModule } from &#x27;@angular/material/card&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 
+/** Interfaces */
+import { RefundRequest } from &#x27;../../../../core/interfaces/refund-request&#x27;;
+
+////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * Request Info component is a Request detail sub-component that handles the display 
+ * of basic request information related to a refund request.
+ * It serves as a summary view for the request, providing key details at a glance.
+ */
+
 @Component({
-  imports: [MatCardModule, MatIconModule, CommonModule ],
+  imports: [MatCardModule, MatIconModule, CommonModule],
   selector: &#x27;app-request-info&#x27;,
   styleUrls: [&#x27;./request-info.scss&#x27;],
   templateUrl: &#x27;./request-info.html&#x27;,
 })
 export class RequestInfo {
 
-  // INPUTS
+  /** 
+   * Inputs for the Request Info component
+   * - request: The RefundRequest object containing the request details
+   * - reviewMode: Boolean indicating if the component is in review mode
+   * - requestData: Additional request data, can be of any type or null
+   */
 
-  request &#x3D; input.required&lt;RefundRequest&gt;();  
+  request &#x3D; input.required&lt;RefundRequest&gt;();
 
-  reviewMode &#x3D; input(false);  
+  reviewMode &#x3D; input(false);
 
-  requestData &#x3D; input&lt;any | null&gt;(null);  
+  requestData &#x3D; input&lt;any | null&gt;(null);
 
 }
 
